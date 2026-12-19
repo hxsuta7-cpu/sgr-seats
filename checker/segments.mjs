@@ -21,7 +21,7 @@ const FIND = `(() => { const ty = [...document.querySelectorAll('select')].find(
 async function openForm(page) {
   for (let n = 0; n < 3; n++) {
     const resp = await page.goto(SITE, { waitUntil: 'domcontentloaded', timeout: 30000 });
-    if (resp && resp.status() >= 400) throw new Error(`site answered HTTP ${resp.status()}`);
+    if (resp && resp.status() >= 400) throw new Error(`site answered HTTP ${resp.status()} (server: ${resp.headers()['server'] || 'unknown'})`);
     if (!/simultaneous bookings/i.test(await page.innerText('body'))) return;
     await sleep(1500);
   }
@@ -94,7 +94,7 @@ async function search(page, from, to, date) {
 }
 
 const browser = await chromium.launch();
-const page = await (await browser.newContext({ timezoneId: 'Africa/Nairobi', locale: 'en-GB' })).newPage();
+const page = await (await browser.newContext({ timezoneId: 'Africa/Nairobi', locale: 'en-GB', userAgent: process.env.UA || 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36' })).newPage();
 page.setDefaultTimeout(15000);
 const segments = [], errors = [];
 const start = nairobiToday();

@@ -131,7 +131,7 @@ async function withRetry(fn, tries = 3) {
 }
 
 const browser = await chromium.launch();
-const ctx = await browser.newContext({ timezoneId: 'Africa/Nairobi', locale: 'en-GB' });
+const ctx = await browser.newContext({ timezoneId: 'Africa/Nairobi', locale: 'en-GB', userAgent: process.env.UA || 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36' });
 const page = await ctx.newPage();
 page.setDefaultTimeout(15000);
 const results = [];
