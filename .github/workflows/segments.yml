@@ -8,7 +8,19 @@ permissions: { contents: write }
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { day: 0, dir: down }
+          - { day: 0, dir: up }
+          - { day: 1, dir: down }
+          - { day: 1, dir: up }
+          - { day: 2, dir: down }
+          - { day: 2, dir: up }
+          - { day: 3, dir: down }
+          - { day: 3, dir: up }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -16,13 +28,30 @@ jobs:
       - run: npm install
       - run: for i in 1 2 3; do npx playwright install --with-deps chromium && break; sleep 10; done
       - run: node checker/segments.mjs
-        env: { SEG_DAYS: '3' }
-      - name: Save results
+        env: { BUDGET_MIN: '11', DAY: '${{ matrix.day }}', DIR: '${{ matrix.dir }}', OUT: 'seg_${{ matrix.day }}_${{ matrix.dir }}.json' }
+      - uses: actions/upload-artifact@v4
         if: always()
+        with: { name: 'seg-${{ matrix.day }}-${{ matrix.dir }}', path: 'seg_${{ matrix.day }}_${{ matrix.dir }}.json', retention-days: 1, if-no-files-found: ignore }
+  publish:
+    needs: check
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with: { path: segparts, pattern: 'seg-*', merge-multiple: true }
+      - run: node checker/segmerge.mjs
+        env:
+          SHARDS: '[{"day":0,"dir":"down"},{"day":0,"dir":"up"},{"day":1,"dir":"down"},{"day":1,"dir":"up"},{"day":2,"dir":"down"},{"day":2,"dir":"up"},{"day":3,"dir":"down"},{"day":3,"dir":"up"}]'
+      - name: Save results
         run: |
           git config user.name "seat-checker"
           git config user.email "seat-checker@users.noreply.github.com"
-          git add -f segments.json segments_status.json 2>/dev/null || git add segments_status.json
+          git add -f segments.json segments_status.json
           git diff --cached --quiet && exit 0
           git commit -q -m "Update segments"
           for i in 1 2 3 4; do git pull --rebase -X theirs -q origin main && git push -q && break; sleep 4; done

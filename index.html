@@ -84,13 +84,12 @@ footer{font-size:11px;color:var(--mute);text-align:center;padding:6px 16px 22px}
  </div>
  <div id="detail"></div>
 
- <details class="card">
-  <summary>Inter-County with changes</summary>
-  <p class="meta">Looks for journeys made of several Inter-County tickets, for example Mombasa to Voi, then Voi to Nairobi. Only seats read from the KRC site are used.</p>
-  <div class="row"><div><div class="lbl">From</div><select id="cfrom"></select></div><div><div class="lbl">To</div><select id="cto"></select></div></div>
-  <div class="row"><div><div class="lbl">Day</div><select id="cday"></select></div><div><div class="lbl">Seat class</div><select id="ccoach"><option value="economy">Economy</option><option value="first">First Class</option></select></div></div>
+ <div class="card">
+  <div style="font-weight:700;color:var(--m)">Inter-County: direct or with changes</div>
+  <p class="meta" style="margin:4px 0 8px">For the route chosen above. If no direct train has seats, this lists combinations of tickets that still get you there, for example Mombasa to Voi, then Voi to Nairobi. Seats are only those the KRC site showed.</p>
+  <div class="lbl">Day</div><select id="cday"></select>
   <div id="cstatus" style="margin-top:10px"></div><div id="clist"></div>
- </details>
+ </div>
  <a class="btn" href="https://metickets.krc.co.ke/" target="_blank" rel="noopener">Book on the official site</a>
 </main>
 <footer>Unofficial viewer. It only repeats what the KRC site showed at the time stated, so confirm and pay on the official site. Help line: 0709 388 887.</footer>
@@ -180,7 +179,7 @@ function renderDetail(){
   if(!withSeats.length){$('detail').innerHTML='<div class="card"><div class="none">No trains with these seats found for this period.</div></div>';return}
   $('detail').innerHTML=withSeats.map(d=>'<div class="card">'+dayBlock(d,t)+'</div>').join('');
 }
-function render(){renderStatus();renderNext();$('calbox').style.display=S.view==='cal'?'':'none';$('listctl').style.display=S.view==='list'?'':'none';if(S.view==='cal')renderCal();renderDetail()}
+function render(){if(typeof renderCombo==='function')try{renderCombo()}catch(e){};renderStatus();renderNext();$('calbox').style.display=S.view==='cal'?'':'none';$('listctl').style.display=S.view==='list'?'':'none';if(S.view==='cal')renderCal();renderDetail()}
 
 function seg(id,key,num){$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;[...$(id).children].forEach(x=>x.classList.toggle('on',x===b));S[key]=num?+b.dataset.v:b.dataset.v;render()})}
 seg('route','route');seg('coach','coach');seg('type','type');seg('view','view');seg('win','win',true);
@@ -194,32 +193,42 @@ function load(){
 }
 load();setInterval(load,120000);
 
-/* Inter-County with changes: stations are those listed by the KRC site for Inter-County */
-const STN=['Nairobi Terminus','Athi River','Emali','Kibwezi','Mtito Andei','Voi','Miaseny','Mariakani','Mombasa Terminus'];
-function initCombo(){
-  $('cfrom').innerHTML=$('cto').innerHTML=STN.map(x=>'<option>'+x+'</option>').join('');
-  $('cfrom').value='Mombasa Terminus';$('cto').value='Nairobi Terminus';
-  const t=nbo();$('cday').innerHTML=[0,1,2].map(n=>'<option value="'+add(t,n)+'">'+dlabel(add(t,n))+'</option>').join('');
-  ['cfrom','cto','cday','ccoach'].forEach(i=>$(i).addEventListener('change',renderCombo));
+/* Inter-County combinations, built only from segments read on the KRC site */
+const ENDS={'MBA-NBO':['Mombasa Terminus','Nairobi Terminus'],'NBO-MBA':['Nairobi Terminus','Mombasa Terminus']};
+function initCombo(){const t=nbo();$('cday').innerHTML=[0,1,2,3].map(n=>'<option value="'+add(t,n)+'">'+dlabel(add(t,n))+'</option>').join('');$('cday').addEventListener('change',renderCombo)}
+function legHtml(l,i,p){
+  const nxt=p[i+1];let tail='';
+  if(nxt)tail=nxt.train===l.train?' · stay on the train, buy a separate ticket':' · '+(nxt.d-l.a)+' min to change trains';
+  return '<div class="meta" style="margin-top:3px">'+l.from+' '+hm(l.d)+' → '+l.to+' '+hm(l.a)+' · Train '+l.train+' · '+l.seats+' seat'+(l.seats===1?'':'s')+tail+'</div>';
 }
 function renderCombo(){
-  if(!SEG||!SEG.segments||!SEG.segments.length){$('cstatus').innerHTML='<div class="note warn">No connection data yet.</div>';$('clist').innerHTML='';return}
-  const from=$('cfrom').value,to=$('cto').value,day=$('cday').value,coach=$('ccoach').value;
-  const seats=r=>coach==='first'?r.first:r.economy;
-  const legs=SEG.segments.filter(r=>r.date===day&&seats(r)>0).map(r=>{const d=tm(r.departs);let a=tm(r.arrives);if(a!==null&&a<d)a+=1440;return {...r,d,a}}).filter(l=>l.d!==null&&l.a!==null);
-  const age=(Date.now()-new Date(SEG.generatedAt))/60000;
-  $('cstatus').innerHTML='<div class="note '+(age>90?'warn':'fresh')+'">Read from the KRC site '+eat(SEG.generatedAt)+' (EAT).'+(age>90?' This is old.':'')+'</div>';
-  if(from===to){$('clist').innerHTML='';return}
+  const box=$('clist'),st=$('cstatus');
+  if(!SEG||!SEG.segments||!SEG.segments.length){st.innerHTML='<div class="note warn">Connection data is not available yet. It appears after the combinations checker has completed a run.</div>';box.innerHTML='';return}
+  const [from,to]=ENDS[S.route],day=$('cday').value,coach=S.coach==='first'?'first':'economy';
+  const sh=(SEG.shards||[]).filter(x=>x.date===day&&x.checkedAt);
+  const age=sh.length?(Date.now()-Math.min(...sh.map(x=>new Date(x.checkedAt))))/60000:null;
+  if(!sh.length){st.innerHTML='<div class="note warn">This day has not been read yet.</div>';box.innerHTML='';return}
+  st.innerHTML='<div class="note '+(age>90?'warn':'fresh')+'">Read from the KRC site at '+eat(new Date(Math.min(...sh.map(x=>new Date(x.checkedAt)))).toISOString())+' (EAT).'+(age>90?' This is old.':'')+'</div>';
+  const legs=SEG.segments.filter(r=>r.date===day).map(r=>({...r,seats:coach==='first'?r.first:r.economy,d:tm(r.departs),a:tm(r.arrives)})).filter(l=>l.seats>0&&l.d!==null&&l.a!==null).map(l=>(l.a<l.d?{...l,a:l.a+1440}:l));
   const res=[];
-  (function go(st,t,path,seen){
+  (function go(station,t,path,seen,train){
     if(path.length>3)return;
-    for(const l of legs){if(l.from!==st||seen.has(l.to))continue;if(path.length&&l.d<t+30)continue;const np=path.concat(l);
-      if(l.to===to)res.push(np);else go(l.to,l.a,np,new Set([...seen,l.to]))}
+    for(const l of legs){
+      if(l.from!==station||seen.has(l.to))continue;
+      if(path.length){const prev=path[path.length-1];if(!(prev.train===l.train?l.d>=t:l.d>=t+30))continue}
+      const np=path.concat(l);
+      if(l.to===to)res.push(np);else go(l.to,l.a,np,new Set([...seen,l.to]))
+    }
   })(from,0,[],new Set([from]));
-  if(!res.length){$('clist').innerHTML='<div class="none">No journey with these seats found for this day.</div>';return}
-  res.sort((x,y)=>x.length-y.length||x[x.length-1].a-y[y.length-1].a);
-  $('clist').innerHTML=res.slice(0,15).map(p=>'<div class="t" style="display:block"><div class="time">'+hm(p[0].d)+' to '+hm(p[p.length-1].a)+' <span class="meta">'+(p.length===1?'Direct':(p.length-1)+(p.length===2?' change':' changes'))+'</span></div>'+
-    p.map((l,i)=>'<div class="meta" style="margin-top:3px">'+l.from+' '+hm(l.d)+' → '+l.to+' '+hm(l.a)+' · Train '+l.train+' · '+seats(l)+' seats'+(i<p.length-1?' · '+(p[i+1].d-l.a)+' min to change':'')+'</div>').join('')+'</div>').join('');
+  const direct=res.filter(p=>p.length===1),combos=res.filter(p=>p.length>1);
+  combos.sort((x,y)=>x.length-y.length||x[x.length-1].a-y[y.length-1].a);
+  const card=p=>'<div class="t" style="display:block"><div class="time">'+hm(p[0].d)+' to '+hm(p[p.length-1].a)+' <span class="meta">'+(p.length===1?'Direct':(p.length-1)+(p.length===2?' change':' changes'))+'</span></div>'+p.map((l,i)=>legHtml(l,i,p)).join('')+'</div>';
+  let h='';
+  if(direct.length)h+='<div class="meta" style="margin:8px 0 2px"><b>Direct</b></div>'+direct.map(card).join('');
+  else h+='<div class="meta" style="margin:8px 0 2px">No direct Inter-County seats found for this day.</div>';
+  if(combos.length)h+='<div class="meta" style="margin:10px 0 2px"><b>With changes</b></div>'+combos.slice(0,12).map(card).join('');
+  else h+='<div class="none">No combination of Inter-County tickets with these seats was found either.</div>';
+  box.innerHTML=h;
 }
 function loadCombo(){fetch('segments.json?'+Date.now()).then(r=>r.json()).then(d=>{SEG=d;renderCombo()}).catch(()=>{})}
 initCombo();loadCombo();setInterval(loadCombo,300000);

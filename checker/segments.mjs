@@ -3,7 +3,6 @@ import { chromium } from 'playwright';
 import { writeFileSync } from 'node:fs';
 
 const SITE = process.env.SITE || 'https://metickets.krc.co.ke/';
-const DAYS = parseInt(process.env.SEG_DAYS || '3', 10);
 const STATIONS = process.env.STATIONS ? process.env.STATIONS.split('|') : ['Nairobi Terminus', 'Athi River', 'Emali', 'Kibwezi', 'Mtito Andei', 'Voi', 'Miaseny', 'Mariakani', 'Mombasa Terminus'];
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const iso = (d) => d.toISOString().slice(0, 10);
@@ -93,27 +92,32 @@ async function search(page, from, to, date) {
   return rows;
 }
 
+const DAY = parseInt(process.env.DAY || '0', 10);
+const DIR = process.env.DIR || 'down'; // down = towards Mombasa, up = towards Nairobi
+const OUT = process.env.OUT || 'segpart.json';
+const deadline = Date.now() + parseFloat(process.env.BUDGET_MIN || '11') * 60000;
 const browser = await chromium.launch();
 const page = await (await browser.newContext({ timezoneId: 'Africa/Nairobi', locale: 'en-GB', userAgent: process.env.UA || 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36' })).newPage();
 page.setDefaultTimeout(15000);
 const segments = [], errors = [];
-const start = nairobiToday();
-let searched = 0, fails = 0;
-outer:
-for (let d = 0; d < DAYS; d++) {
-  const date = new Date(start.getTime() + d * 86400000);
-  for (const from of STATIONS) for (const to of STATIONS) {
-    if (from === to) continue;
-    try {
-      const r = await withRetry(() => search(page, from, to, date));
-      if (r) { segments.push(...r); searched++; fails = 0; }
-    } catch (e) { errors.push(`${from}>${to} ${iso(date)}: ${String(e.message).split('\n')[0]}`); fails++; if (searched === 0 && fails >= 5) break outer; }
-    await sleep(600);
+const date = new Date(nairobiToday().getTime() + DAY * 86400000);
+let searched = 0, fails = 0, complete = true;
+const pairs = [];
+for (let i = 0; i < STATIONS.length; i++) for (let j = 0; j < STATIONS.length; j++) {
+  if (i !== j && (DIR === 'down' ? i < j : i > j)) pairs.push([STATIONS[i], STATIONS[j]]);
+}
+for (const [from, to] of pairs) {
+  if (Date.now() > deadline) { complete = false; break; }
+  try {
+    const r = await withRetry(() => search(page, from, to, date), 2);
+    if (r) { segments.push(...r); searched++; fails = 0; }
+  } catch (e) {
+    errors.push(`${from}>${to} ${iso(date)}: ${String(e.message).split('\n')[0]}`); fails++;
+    if (searched === 0 && fails >= 4) { complete = false; break; }
   }
+  await sleep(400);
 }
 await browser.close();
-const ok = searched > 0;
-writeFileSync('segments_status.json', JSON.stringify({ attemptedAt: new Date().toISOString(), ok, searched, errors: errors.slice(0, 10) }, null, 1));
-if (!ok) { console.error('No search succeeded.\n' + errors.join('\n')); process.exit(1); }
-writeFileSync('segments.json', JSON.stringify({ source: 'live', generatedAt: new Date().toISOString(), days: DAYS, segments }, null, 1));
-console.log(`Saved ${segments.length} segment trains from ${searched} searches, ${errors.length} errors`);
+writeFileSync(OUT, JSON.stringify({ source: searched > 0 ? 'live' : 'failed', generatedAt: new Date().toISOString(), day: DAY, dir: DIR, date: iso(date), complete, searched, errors: errors.slice(0, 10), segments }, null, 1));
+console.log(`Day ${DAY} ${DIR}: ${segments.length} segment trains from ${searched} searches, ${errors.length} errors`);
+if (searched === 0) process.exit(1);
