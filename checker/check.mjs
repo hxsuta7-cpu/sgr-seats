@@ -4,6 +4,9 @@ import { writeFileSync } from 'node:fs';
 
 const SITE = 'https://metickets.krc.co.ke/';
 const DAYS = parseInt(process.env.DAYS || '10', 10);
+const START = parseInt(process.env.START || '0', 10);
+const OUT = process.env.OUT || 'data.json';
+const STATUS = process.env.STATUS || 'status.json';
 const ROUTES = [
   { id: 'MBA-NBO', from: 'Mombasa Terminus', to: 'Nairobi Terminus' },
   { id: 'NBO-MBA', from: 'Nairobi Terminus', to: 'Mombasa Terminus' },
@@ -95,7 +98,7 @@ const errors = [];
 const start = nairobiToday();
 
 for (const route of ROUTES) {
-  for (let d = 0; d < DAYS; d++) {
+  for (let d = START; d < START + DAYS; d++) {
     const date = new Date(start.getTime() + d * 86400000);
     for (const type of TYPES) {
       try {
@@ -125,12 +128,10 @@ const trains = [...seen.values()].sort((a, b) => (a.date + a.departs).localeComp
 
 const attemptedAt = new Date().toISOString();
 if (trains.length === 0) {
-  writeFileSync('status.json', JSON.stringify({ attemptedAt, ok: false, errors: errors.slice(0, 10) }, null, 1));
-  console.error('No results parsed. Errors:\n' + errors.join('\n'));
+    console.error('No results parsed. Errors:\n' + errors.join('\n'));
   process.exit(1); // keep the previous data.json
 }
-writeFileSync('status.json', JSON.stringify({ attemptedAt, ok: true, errors: errors.slice(0, 10) }, null, 1));
-writeFileSync('data.json', JSON.stringify({
-  source: 'live', generatedAt: new Date().toISOString(), days: DAYS, errors: errors.slice(0, 20), trains,
+writeFileSync(OUT, JSON.stringify({
+  source: 'live', generatedAt: new Date().toISOString(), days: DAYS, start: START, errors: errors.slice(0, 20), trains,
 }, null, 1));
 console.log(`Saved ${trains.length} trains, ${errors.length} errors`);

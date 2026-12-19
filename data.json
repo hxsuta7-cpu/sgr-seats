@@ -1,15 +1,1 @@
-{
- "source": "manual",
- "generatedAt": "2026-12-19T01:30:00.000Z",
- "days": 10,
- "errors": [],
- "trains": [
-  {"route":"MBA-NBO","date":"2026-12-20","type":"Inter-County","train":"N1","departs":"08:00 am","arrives":"02:10 pm","economy":0,"first":20},
-  {"route":"MBA-NBO","date":"2026-12-20","type":"Express","train":"E1","departs":"03:00 pm","arrives":"08:18 pm","economy":10,"first":0},
-  {"route":"MBA-NBO","date":"2026-12-20","type":"Express","train":"A1","departs":"04:30 pm","arrives":"10:55 pm","economy":0,"first":1},
-  {"route":"MBA-NBO","date":"2026-12-20","type":"Express","train":"E3","departs":"10:00 pm","arrives":"03:55 am","economy":0,"first":37},
-  {"route":"MBA-NBO","date":"2026-12-24","type":"Express","train":"A1","departs":"04:30 pm","arrives":"10:55 pm","economy":499,"first":0},
-  {"route":"MBA-NBO","date":"2026-12-24","type":"Express","train":"E3","departs":"10:00 pm","arrives":"03:55 am","economy":56,"first":85},
-  {"route":"MBA-NBO","date":"2026-12-25","type":"Express","train":"E1","departs":"03:00 pm","arrives":"08:18 pm","economy":630,"first":46}
- ]
-}
+{"source":"none","generatedAt":"2026-01-01T00:00:00.000Z","chunks":[],"trains":[]}
