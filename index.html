@@ -123,10 +123,10 @@ function renderStatus(){
   const ch=DATA.chunks||[];const times=ch.map(c=>c.checkedAt).filter(Boolean).sort();
   const oldest=times[0],ageMin=(Date.now()-new Date(oldest))/60000;
   const failed=ch.some(c=>c.failed)||(ST&&ST.ok===false);
-  const cls=(ageMin>45||failed)?'warn':'fresh';
+  const cls=(ageMin>75||failed)?'warn':'fresh';
   let m='Read from the KRC site. Oldest part of this data: '+eat(oldest)+' (EAT), '+Math.max(1,Math.round(ageMin))+' min ago.';
   if(failed)m+=' The latest run could not refresh every date, so some dates show older data.';
-  else if(ageMin>45)m+=' This is old, so the checker may have stopped.';
+  else if(ageMin>75)m+=' This is old, so the checker may have stopped.';
   $('status').innerHTML='<div class="note '+cls+'">'+m+'</div>';
 }
 function trainRow(r){
