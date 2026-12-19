@@ -28,7 +28,7 @@ function note(msg) { if (diag.samples.length < 8) diag.samples.push(String(msg).
 async function openForm(page) {
   for (let n = 0; n < 3; n++) {
     const resp = await page.goto(SITE, { waitUntil: 'domcontentloaded', timeout: 30000 });
-    if (resp && resp.status() >= 400) throw new Error(`site answered HTTP ${resp.status()}`);
+    if (resp && resp.status() >= 400) throw new Error(`site answered HTTP ${resp.status()} (server: ${resp.headers()['server'] || 'unknown'})`);
     const txt = await page.innerText('body');
     if (!/simultaneous bookings/i.test(txt)) return;
     await sleep(1500);
