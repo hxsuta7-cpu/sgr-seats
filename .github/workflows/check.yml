@@ -22,7 +22,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
       - run: npm install
-      - run: npx playwright install --with-deps chromium
+      - run: for i in 1 2 3; do npx playwright install --with-deps chromium && break; sleep 10; done
       - run: node checker/check.mjs
         env: { START: '${{ matrix.start }}', DAYS: '${{ matrix.days }}', OUT: 'part_${{ matrix.start }}.json' }
       - uses: actions/upload-artifact@v4
