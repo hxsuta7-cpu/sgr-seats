@@ -10,23 +10,26 @@ if (existsSync('parts')) for (const f of readdirSync('parts', { recursive: true 
 }
 const trains = [], chunks = [], errors = [];
 let anyNew = false;
+const diagAll = [];
 for (const c of CHUNKS) {
   const lo = addDays(today, c.start), hi = addDays(today, c.start + c.days - 1);
   const p = parts[c.start];
-  if (p && p.source === 'live' && p.trains.length) {
+  if (p && p.source === 'live') {
     anyNew = true;
     trains.push(...p.trains);
     chunks.push({ start: c.start, days: c.days, checkedAt: p.generatedAt, lo, hi });
     errors.push(...(p.errors || []));
   } else {
     // this chunk failed this time: keep the earlier site-read rows for these dates, with their old time stamp
+    if (p && p.errors) errors.push(...p.errors.map((e) => `[chunk ${c.start}] ${e}`));
+    if (p && p.diag && p.diag.firstError) diagAll.push({ chunk: c.start, ...p.diag });
     const prev = (old.chunks || []).find((x) => x.start === c.start);
     trains.push(...old.trains.filter((r) => r.date >= lo && r.date <= hi));
     chunks.push({ start: c.start, days: c.days, checkedAt: prev ? prev.checkedAt : null, lo, hi, failed: true });
   }
 }
 const attemptedAt = new Date().toISOString();
-writeFileSync('status.json', JSON.stringify({ attemptedAt, ok: anyNew && chunks.every((c) => !c.failed), failedChunks: chunks.filter((c) => c.failed).map((c) => `${c.lo} to ${c.hi}`), errors: errors.slice(0, 10) }, null, 1));
+writeFileSync('status.json', JSON.stringify({ attemptedAt, ok: anyNew && chunks.every((c) => !c.failed), failedChunks: chunks.filter((c) => c.failed).map((c) => `${c.lo} to ${c.hi}`), errors: errors.slice(0, 12), diag: diagAll.slice(0, 2) }, null, 1));
 if (anyNew) {
   trains.sort((a, b) => (a.date + a.departs).localeCompare(b.date + b.departs));
   writeFileSync('data.json', JSON.stringify({ source: 'live', generatedAt: attemptedAt, chunks, trains }, null, 1));
