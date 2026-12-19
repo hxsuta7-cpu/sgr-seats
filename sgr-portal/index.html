@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SGR Seat Finder</title>
+<style>
+:root{--maroon:#7a1426;--orange:#e8541f;--bg:#f6f3ef;--ink:#222;--mute:#6b6b6b;--ok:#1d7a3a;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--maroon);color:#fff;padding:18px 16px}
+header h1{margin:0;font-size:20px}
+header p{margin:4px 0 0;font-size:13px;opacity:.85}
+main{max-width:720px;margin:0 auto;padding:14px}
+.controls{background:var(--card);border-radius:12px;padding:14px;display:grid;gap:10px;box-shadow:0 1px 3px #0002}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{font-size:12px;color:var(--mute);display:block;margin-bottom:3px}
+select{width:100%;padding:10px;border:1px solid #ccc;border-radius:8px;font-size:15px;background:#fff}
+.banner{margin:12px 0;padding:10px 12px;border-radius:8px;font-size:13px}
+.warn{background:#fff3cd;border:1px solid #f0d98a}
+.fresh{background:#e5f4ea;border:1px solid #b6dfc3}
+.day{margin-top:18px}
+.day h2{font-size:15px;margin:0 0 8px;color:var(--maroon)}
+.t{background:var(--card);border-radius:12px;padding:12px 14px;margin-bottom:8px;box-shadow:0 1px 3px #0002;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.time{font-weight:700;font-size:17px}
+.meta{font-size:12px;color:var(--mute)}
+.seats{text-align:right;font-size:13px}
+.seats b{color:var(--ok);font-size:16px}
+.low b{color:var(--orange)}
+.none{padding:22px;text-align:center;color:var(--mute);background:var(--card);border-radius:12px;margin-top:14px}
+a.btn{display:block;text-align:center;margin-top:16px;padding:12px;background:var(--orange);color:#fff;border-radius:10px;text-decoration:none;font-weight:600}
+footer{font-size:11px;color:var(--mute);text-align:center;padding:18px}
+</style>
+</head>
+<body>
+<header><h1>SGR Seat Finder</h1><p>Madaraka Express trains with seats available, by route</p></header>
+<main>
+ <div class="controls">
+  <div><label for="route">Route</label>
+   <select id="route"><option value="MBA-NBO">Mombasa to Nairobi</option><option value="NBO-MBA">Nairobi to Mombasa</option></select></div>
+  <div class="row">
+   <div><label for="coach">Seat class</label>
+    <select id="coach"><option value="economy">Economy</option><option value="first">First Class</option><option value="any">Any seat</option></select></div>
+   <div><label for="win">Period</label>
+    <select id="win"><option value="7">Next 7 days</option><option value="3">Next 3 days</option><option value="14">Next 14 days</option></select></div>
+  </div>
+ </div>
+ <div id="status"></div>
+ <div id="list"></div>
+ <a class="btn" href="https://metickets.krc.co.ke/" target="_blank" rel="noopener">Open official booking site</a>
+</main>
+<footer>Unofficial tool. Seat numbers change quickly, so confirm and pay on the official site. Help line: 0709 388 887.</footer>
+<script>
+const $=id=>document.getElementById(id);
+let DATA=null;
+const fmtDay=s=>new Date(s+'T00:00:00Z').toLocaleDateString('en-GB',{weekday:'long',day:'2-digit',month:'2-digit',year:'numeric',timeZone:'UTC'});
+const todayNbo=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Nairobi'}).format(new Date());
+function addDays(s,n){const d=new Date(s+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)}
+function render(){
+  if(!DATA)return;
+  const route=$('route').value,coach=$('coach').value,win=+$('win').value;
+  const t0=todayNbo(),t1=addDays(t0,win-1);
+  const ageMin=(Date.now()-new Date(DATA.generatedAt))/60000;
+  const when=new Date(DATA.generatedAt).toLocaleString('en-GB',{timeZone:'Africa/Nairobi',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
+  let msg,cls;
+  if(DATA.source!=='live'){cls='warn';msg='Showing a manual check from '+when+' (EAT). The automatic checker is not running yet, so this list is incomplete.';}
+  else if(ageMin>60){cls='warn';msg='Last checked '+when+' (EAT). This is more than an hour old, so the checker may have stopped.';}
+  else{cls='fresh';msg='Last checked '+when+' (EAT), about '+Math.max(1,Math.round(ageMin))+' min ago.';}
+  $('status').innerHTML='<div class="banner '+cls+'">'+msg+'</div>';
+  const rows=DATA.trains.filter(r=>r.route===route&&r.date>=t0&&r.date<=t1).filter(r=>{
+    const e=r.economy>0,f=r.first>0;return coach==='economy'?e:coach==='first'?f:(e||f)});
+  if(!rows.length){$('list').innerHTML='<div class="none">No trains with '+({economy:'Economy',first:'First Class',any:'any'}[coach])+' seats found for this period.</div>';return}
+  const by={};rows.forEach(r=>(by[r.date]=by[r.date]||[]).push(r));
+  $('list').innerHTML=Object.keys(by).sort().map(d=>'<div class="day"><h2>'+fmtDay(d)+'</h2>'+by[d].map(r=>{
+    const n=coach==='first'?r.first:coach==='economy'?r.economy:r.economy+r.first;
+    const low=n<=10?' low':'';
+    return '<div class="t'+low+'"><div><div class="time">'+r.departs+'</div><div class="meta">'+r.type+' · Train '+r.train+' · arrives '+r.arrives+'</div></div>'+
+    '<div class="seats">'+(coach!=='first'&&r.economy?'Economy <b>'+r.economy+'</b><br>KES 1,500':'')+(coach!=='economy'&&r.first?(coach==='any'&&r.economy?'<br>':'')+'First Class <b>'+r.first+'</b><br>KES 4,500':'')+'</div></div>'}).join('')+'</div>').join('');
+}
+['route','coach','win'].forEach(i=>$(i).addEventListener('change',render));
+fetch('data.json?'+Date.now()).then(r=>r.json()).then(d=>{DATA=d;render()}).catch(()=>{$('status').innerHTML='<div class="banner warn">Could not load seat data.</div>'});
+setInterval(()=>fetch('data.json?'+Date.now()).then(r=>r.json()).then(d=>{DATA=d;render()}).catch(()=>{}),120000);
+</script>
+</body>
+</html>
