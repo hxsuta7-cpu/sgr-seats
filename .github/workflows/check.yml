@@ -18,8 +18,9 @@ jobs:
       - run: node checker/check.mjs
         env: { DAYS: '10' }
       - name: Save results
+        if: always()
         run: |
           git config user.name "seat-checker"
           git config user.email "seat-checker@users.noreply.github.com"
-          git add data.json
-          git diff --cached --quiet || (git commit -m "Update seats" && git push)
+          git add -f data.json status.json 2>/dev/null || git add data.json
+          git diff --cached --quiet || (git commit -m "Update seats" && git pull --rebase -q origin main && git push)

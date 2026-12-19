@@ -79,6 +79,14 @@ async function searchOnce(page, type, route, date, time) {
   return { times, rows: parseResults(text, route, date, type), booked: /fully booked/i.test(text) };
 }
 
+async function withRetry(fn, tries = 3) {
+  let last;
+  for (let n = 1; n <= tries; n++) {
+    try { return await fn(); } catch (e) { last = e; await sleep(2000 * n); }
+  }
+  throw last;
+}
+
 const browser = await chromium.launch();
 const ctx = await browser.newContext({ timezoneId: 'Africa/Nairobi', locale: 'en-GB' });
 const page = await ctx.newPage();
@@ -91,12 +99,12 @@ for (const route of ROUTES) {
     const date = new Date(start.getTime() + d * 86400000);
     for (const type of TYPES) {
       try {
-        const first = await searchOnce(page, type, route, date, null);
+        const first = await withRetry(() => searchOnce(page, type, route, date, null));
         if (first.times.length === 0) {
           results.push(...first.rows);
         } else {
           for (const t of first.times) {
-            const r = await searchOnce(page, type, route, date, t);
+            const r = await withRetry(() => searchOnce(page, type, route, date, t));
             results.push(...r.rows);
             await sleep(700);
           }
@@ -115,10 +123,13 @@ const seen = new Map();
 for (const r of results) seen.set(`${r.route}|${r.date}|${r.type}|${r.train}|${r.departs}`, r);
 const trains = [...seen.values()].sort((a, b) => (a.date + a.departs).localeCompare(b.date + b.departs));
 
+const attemptedAt = new Date().toISOString();
 if (trains.length === 0) {
+  writeFileSync('status.json', JSON.stringify({ attemptedAt, ok: false, errors: errors.slice(0, 10) }, null, 1));
   console.error('No results parsed. Errors:\n' + errors.join('\n'));
   process.exit(1); // keep the previous data.json
 }
+writeFileSync('status.json', JSON.stringify({ attemptedAt, ok: true, errors: errors.slice(0, 10) }, null, 1));
 writeFileSync('data.json', JSON.stringify({
   source: 'live', generatedAt: new Date().toISOString(), days: DAYS, errors: errors.slice(0, 20), trains,
 }, null, 1));

@@ -52,7 +52,7 @@ footer{font-size:11px;color:var(--mute);text-align:center;padding:18px}
 <footer>Unofficial tool. Seat numbers change quickly, so confirm and pay on the official site. Help line: 0709 388 887.</footer>
 <script>
 const $=id=>document.getElementById(id);
-let DATA=null;
+let DATA=null,STATUS=null;
 const fmtDay=s=>new Date(s+'T00:00:00Z').toLocaleDateString('en-GB',{weekday:'long',day:'2-digit',month:'2-digit',year:'numeric',timeZone:'UTC'});
 const todayNbo=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Nairobi'}).format(new Date());
 function addDays(s,n){const d=new Date(s+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)}
@@ -66,7 +66,10 @@ function render(){
   if(DATA.source!=='live'){cls='warn';msg='Showing a manual check from '+when+' (EAT). The automatic checker is not running yet, so this list is incomplete.';}
   else if(ageMin>60){cls='warn';msg='Last checked '+when+' (EAT). This is more than an hour old, so the checker may have stopped.';}
   else{cls='fresh';msg='Last checked '+when+' (EAT), about '+Math.max(1,Math.round(ageMin))+' min ago.';}
-  $('status').innerHTML='<div class="banner '+cls+'">'+msg+'</div>';
+  const fmt=iso=>new Date(iso).toLocaleString('en-GB',{timeZone:'Africa/Nairobi',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+  let att='';
+  if(STATUS&&STATUS.attemptedAt){att='<br><small>Last attempt: '+fmt(STATUS.attemptedAt)+' (EAT), '+(STATUS.ok?'successful':'<b>failed</b>, showing the last good data')+'.</small>';if(!STATUS.ok)cls='warn';}
+  $('status').innerHTML='<div class="banner '+cls+'">'+msg+att+'</div>';
   const rows=DATA.trains.filter(r=>r.route===route&&r.date>=t0&&r.date<=t1).filter(r=>{
     const e=r.economy>0,f=r.first>0;return coach==='economy'?e:coach==='first'?f:(e||f)});
   if(!rows.length){$('list').innerHTML='<div class="none">No trains with '+({economy:'Economy',first:'First Class',any:'any'}[coach])+' seats found for this period.</div>';return}
@@ -78,8 +81,11 @@ function render(){
     '<div class="seats">'+(coach!=='first'&&r.economy?'Economy <b>'+r.economy+'</b><br>KES 1,500':'')+(coach!=='economy'&&r.first?(coach==='any'&&r.economy?'<br>':'')+'First Class <b>'+r.first+'</b><br>KES 4,500':'')+'</div></div>'}).join('')+'</div>').join('');
 }
 ['route','coach','win'].forEach(i=>$(i).addEventListener('change',render));
-fetch('data.json?'+Date.now()).then(r=>r.json()).then(d=>{DATA=d;render()}).catch(()=>{$('status').innerHTML='<div class="banner warn">Could not load seat data.</div>'});
-setInterval(()=>fetch('data.json?'+Date.now()).then(r=>r.json()).then(d=>{DATA=d;render()}).catch(()=>{}),120000);
+function load(first){
+  fetch('status.json?'+Date.now()).then(r=>r.ok?r.json():null).catch(()=>null).then(st=>{STATUS=st;
+    return fetch('data.json?'+Date.now()).then(r=>r.json()).then(d=>{DATA=d;render()}).catch(()=>{if(first)$('status').innerHTML='<div class="banner warn">Could not load seat data.</div>'});});
+}
+load(true);setInterval(()=>load(false),120000);
 </script>
 </body>
 </html>
