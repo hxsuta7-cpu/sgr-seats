@@ -153,7 +153,7 @@ function renderCal(){
   for(let i=0;i<lead;i++)h+='<div class="d blank"></div>';
   for(let d=1;d<=dim;d++){
     const iso=S.month+'-'+String(d).padStart(2,'0');
-    const inR=iso>=R.lo&&iso<=R.hi;let cls='off',sm='';
+    const inR=iso>=R.lo&&iso<=R.hi&&!!checkedAt(iso);let cls='off',sm='';
     if(inR){const n=count[iso]||0;
       if(n){const best=Math.max(...DATA.trains.filter(r=>r.date===iso&&usable(r,t)).map(seatsOf));cls=best<=10?'low':'yes';sm=n+(n===1?' train':' trains')}else{cls='no';sm='none'}}
     h+='<button class="d '+cls+(iso===t?' today':'')+(iso===S.sel?' sel':'')+'" data-d="'+iso+'"'+(inR?'':' disabled')+'><span>'+d+'</span><small>'+sm+'</small></button>';
@@ -175,7 +175,7 @@ function renderDetail(){
   if(!DATA||DATA.source!=='live'){$('detail').innerHTML='';return}
   const t=nbo();let days;
   if(S.view==='cal'){if(!S.sel){$('detail').innerHTML='<div class="card"><div class="none">Tap a day in the calendar to see its trains.</div></div>';return}days=[S.sel]}
-  else{const R=range();days=[];for(let i=0;i<S.win;i++){const d=add(t,i);if(R&&d>=R.lo&&d<=R.hi)days.push(d)}}
+  else{const R=range();days=[];for(let i=0;i<S.win;i++){const d=add(t,i);if(R&&d>=R.lo&&d<=R.hi&&checkedAt(d))days.push(d)}}
   const withSeats=S.view==='list'?days.filter(d=>DATA.trains.some(r=>r.date===d&&usable(r,t))):days;
   if(!withSeats.length){$('detail').innerHTML='<div class="card"><div class="none">No trains with these seats found for this period.</div></div>';return}
   $('detail').innerHTML=withSeats.map(d=>'<div class="card">'+dayBlock(d,t)+'</div>').join('');

@@ -144,10 +144,13 @@ async function trySearch(fn) {
   catch (e) { consecutiveFails++; throw e; }
 }
 
+const deadline = Date.now() + parseFloat(process.env.BUDGET_MIN || '11') * 60000;
+let doneDays = 0;
 outer:
-for (const route of ROUTES) {
-  for (let d = START; d < START + DAYS; d++) {
-    const date = new Date(start.getTime() + d * 86400000);
+for (let d = START; d < START + DAYS; d++) {
+  if (Date.now() > deadline) break;
+  const date = new Date(start.getTime() + d * 86400000);
+  for (const route of ROUTES) {
     for (const type of TYPES) {
       try {
         const first = await trySearch(() => searchOnce(page, type, route, date, null));
@@ -157,7 +160,7 @@ for (const route of ROUTES) {
           for (const t of first.times) {
             const r = await trySearch(() => searchOnce(page, type, route, date, t));
             results.push(...r.rows);
-            await sleep(700);
+            await sleep(500);
           }
         }
       } catch (e) {
@@ -169,9 +172,10 @@ for (const route of ROUTES) {
         }
       }
       if (okSearches === 0 && consecutiveFails >= 4) { aborted = true; break outer; }
-      await sleep(700);
+      await sleep(400);
     }
   }
+  doneDays = d - START + 1;
 }
 await browser.close();
 
@@ -187,6 +191,6 @@ if (okSearches === 0) {
 }
 // a chunk with successful searches but no trains means every train on those dates was reported as fully booked
 writeFileSync(OUT, JSON.stringify({
-  source: 'live', generatedAt: new Date().toISOString(), days: DAYS, start: START, okSearches, errors: errors.slice(0, 20), trains,
+  source: 'live', generatedAt: new Date().toISOString(), days: DAYS, start: START, doneDays, okSearches, errors: errors.slice(0, 20), trains,
 }, null, 1));
 console.log(`Saved ${trains.length} trains from ${okSearches} searches, ${errors.length} errors`);

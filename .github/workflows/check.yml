@@ -8,15 +8,19 @@ permissions: { contents: write }
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
         include:
-          - { start: 0,  days: 8 }
-          - { start: 8,  days: 8 }
-          - { start: 16, days: 8 }
-          - { start: 24, days: 8 }
+          - { start: 0, days: 4 }
+          - { start: 4, days: 4 }
+          - { start: 8, days: 4 }
+          - { start: 12, days: 4 }
+          - { start: 16, days: 4 }
+          - { start: 20, days: 4 }
+          - { start: 24, days: 4 }
+          - { start: 28, days: 4 }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -24,7 +28,7 @@ jobs:
       - run: npm install
       - run: for i in 1 2 3; do npx playwright install --with-deps chromium && break; sleep 10; done
       - run: node checker/check.mjs
-        env: { START: '${{ matrix.start }}', DAYS: '${{ matrix.days }}', OUT: 'part_${{ matrix.start }}.json' }
+        env: { BUDGET_MIN: '11', START: '${{ matrix.start }}', DAYS: '${{ matrix.days }}', OUT: 'part_${{ matrix.start }}.json' }
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: 'part-${{ matrix.start }}', path: 'part_${{ matrix.start }}.json', retention-days: 1, if-no-files-found: ignore }
@@ -42,7 +46,7 @@ jobs:
         with: { path: parts, pattern: 'part-*', merge-multiple: true }
       - run: node checker/merge.mjs
         env:
-          CHUNKS: '[{"start":0,"days":8},{"start":8,"days":8},{"start":16,"days":8},{"start":24,"days":8}]'
+          CHUNKS: '[{"start":0,"days":4},{"start":4,"days":4},{"start":8,"days":4},{"start":12,"days":4},{"start":16,"days":4},{"start":20,"days":4},{"start":24,"days":4},{"start":28,"days":4}]'
       - name: Save results
         run: |
           git config user.name "seat-checker"
