@@ -118,7 +118,7 @@ function range(){const c=DATA&&DATA.chunks||[];if(!c.length)return null;return{l
 function checkedAt(date){const c=DATA&&(DATA.chunks||[]).find(x=>date>=x.lo&&date<=x.hi);return c&&c.checkedAt}
 
 function renderStatus(){
-  if(!DATA||DATA.source!=='live'){$('status').innerHTML='<div class="note warn">No live data yet. The checker has not completed a run. Nothing is shown until it has read the KRC site.</div>';return}
+  if(!DATA||DATA.source!=='live'){$('status').innerHTML='<div class="note warn">No data yet. The first check has not finished.</div>';return}
   const t=nbo(),near=add(t,7),ch=(DATA.chunks||[]).filter(c=>c.checkedAt);
   const age=c=>(Date.now()-new Date(c.checkedAt))/60000;
   const nearC=ch.filter(c=>c.hi<=near),farC=ch.filter(c=>c.hi>near);
@@ -126,9 +126,10 @@ function renderStatus(){
   const n=oldest(nearC),f=oldest(farC);
   const stale=(n&&age(n)>75)||(f&&age(f)>240);
   const failed=(DATA.chunks||[]).some(c=>c.failed)||(ST&&ST.ok===false);
-  let m='Read from the KRC site. '+(n?'Dates up to '+dshort(near)+': '+eat(n.checkedAt)+' (EAT). ':'')+(f?'Later dates: '+eat(f.checkedAt)+' (EAT).':'');
-  if(failed)m+=' The latest run could not refresh every date, so some dates show older data.';
-  else if(stale)m+=' This is older than expected, so the checker may have stopped.';
+  const hhmm=iso=>{const d=new Date(iso),day=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Nairobi'}).format(d);const tm=d.toLocaleTimeString('en-GB',{timeZone:'Africa/Nairobi',hour:'2-digit',minute:'2-digit'});return day===t?tm:day.slice(8)+'/'+day.slice(5,7)+' '+tm};
+  let m='<b>Last checked</b> (EAT)'+(n?'<br>Up to '+dshort(near)+': '+hhmm(n.checkedAt):'')+(f?'<br>Later dates: '+hhmm(f.checkedAt):'');
+  if(failed)m+='<br><small>Some dates could not be refreshed and show older data.</small>';
+  else if(stale)m+='<br><small>Older than expected. The checker may have stopped.</small>';
   $('status').innerHTML='<div class="note '+((stale||failed)?'warn':'fresh')+'">'+m+'</div>';
 }
 function trainRow(r){
