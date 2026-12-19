@@ -47,6 +47,22 @@ footer{font-size:11px;color:var(--mute);text-align:center;padding:18px}
  </div>
  <div id="status"></div>
  <div id="list"></div>
+
+ <div class="controls" style="margin-top:22px">
+  <div style="font-weight:700;color:var(--maroon)">Inter-County with changes</div>
+  <div class="meta">Finds journeys made of several tickets, for example Mombasa to Voi, then Voi to Nairobi.</div>
+  <div class="row">
+   <div><label for="cfrom">From</label><select id="cfrom"></select></div>
+   <div><label for="cto">To</label><select id="cto"></select></div>
+  </div>
+  <div class="row">
+   <div><label for="cday">Day</label><select id="cday"></select></div>
+   <div><label for="ccoach">Seat class</label><select id="ccoach"><option value="economy">Economy</option><option value="first">First Class</option></select></div>
+  </div>
+ </div>
+ <div id="cstatus"></div>
+ <div id="clist"></div>
+
  <a class="btn" href="https://metickets.krc.co.ke/" target="_blank" rel="noopener">Open official booking site</a>
 </main>
 <footer>Unofficial tool. Seat numbers change quickly, so confirm and pay on the official site. Help line: 0709 388 887.</footer>
@@ -86,6 +102,46 @@ function load(first){
     return fetch('data.json?'+Date.now()).then(r=>r.json()).then(d=>{DATA=d;render()}).catch(()=>{if(first)$('status').innerHTML='<div class="banner warn">Could not load seat data.</div>'});});
 }
 load(true);setInterval(()=>load(false),120000);
+
+/* ---- Inter-County combinations ---- */
+const ST=['Nairobi Terminus','Athi River','Emali','Kibwezi','Mtito Andei','Voi','Miaseny','Mariakani','Mombasa Terminus'];
+let SEG=null;
+const mins=t=>{const m=/(\d+):(\d+)\s*([ap])m/i.exec(t||'');if(!m)return null;let h=+m[1]%12;if(m[3].toLowerCase()==='p')h+=12;return h*60+ +m[2]};
+const hm=x=>{x=((x%1440)+1440)%1440;let h=Math.floor(x/60),m=x%60,ap=h>=12?'pm':'am';h=h%12||12;return h+':'+String(m).padStart(2,'0')+' '+ap};
+function initCombo(){
+  ['cfrom','cto'].forEach((id,i)=>{$(id).innerHTML=ST.map(x=>'<option>'+x+'</option>').join('');});
+  $('cfrom').value='Mombasa Terminus';$('cto').value='Nairobi Terminus';
+  const t0=todayNbo();$('cday').innerHTML=[0,1,2].map(n=>{const d=addDays(t0,n);return '<option value="'+d+'">'+fmtDay(d)+'</option>'}).join('');
+  ['cfrom','cto','cday','ccoach'].forEach(i=>$(i).addEventListener('change',renderCombo));
+}
+function renderCombo(){
+  if(!SEG||!SEG.segments.length){$('cstatus').innerHTML='<div class="banner warn">Connection data is not available yet. It appears after the second checker has run once.</div>';$('clist').innerHTML='';return}
+  const from=$('cfrom').value,to=$('cto').value,day=$('cday').value,coach=$('ccoach').value;
+  if(from===to){$('clist').innerHTML='';return}
+  const seats=r=>coach==='first'?r.first:r.economy, fare=r=>coach==='first'?r.fareFirst:r.fareEconomy;
+  const legs=SEG.segments.filter(r=>r.date===day&&seats(r)>0).map(r=>{const d=mins(r.departs);let a=mins(r.arrives);if(a<d)a+=1440;return {...r,d,a}});
+  const res=[];
+  (function go(station,t,path,visited){
+    if(path.length>3)return;
+    for(const l of legs){
+      if(l.from!==station||visited.has(l.to))continue;
+      if(path.length&&l.d<t+30)continue;
+      const np=path.concat(l);
+      if(l.to===to)res.push(np);else go(l.to,l.a,np,new Set([...visited,l.to]));
+    }
+  })(from,0,[],new Set([from]));
+  const ageMin=(Date.now()-new Date(SEG.generatedAt))/60000;
+  $('cstatus').innerHTML='<div class="banner '+(ageMin>90?'warn':'fresh')+'">Connection data checked '+new Date(SEG.generatedAt).toLocaleString('en-GB',{timeZone:'Africa/Nairobi',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})+' (EAT)'+(ageMin>90?'. This is old, so treat it with care.':'.')+'</div>';
+  if(!res.length){$('clist').innerHTML='<div class="none">No journey with '+(coach==='first'?'First Class':'Economy')+' seats found for this day.</div>';return}
+  res.sort((x,y)=>x.length-y.length||x[x.length-1].a-y[y.length-1].a);
+  $('clist').innerHTML=res.slice(0,15).map(p=>{
+    const total=p.reduce((s,l)=>s+fare(l),0),min=Math.min(...p.map(seats));
+    return '<div class="t" style="display:block"><div class="time">'+hm(p[0].d)+' to '+hm(p[p.length-1].a)+' <span class="meta">'+(p.length===1?'Direct':(p.length-1)+' change'+(p.length>2?'s':''))+'</span></div>'+
+    p.map((l,i)=>'<div class="meta" style="margin-top:4px">'+l.from+' '+hm(l.d)+' → '+l.to+' '+hm(l.a)+' · Train '+l.train+' · '+seats(l)+' seats'+(i<p.length-1?' · wait '+(p[i+1].d-l.a)+' min':'')+'</div>').join('')+
+    '<div class="seats" style="text-align:left;margin-top:6px">Total KES '+total.toLocaleString('en-GB')+' · fewest seats on any leg <b>'+min+'</b></div></div>'}).join('');
+}
+function loadCombo(){fetch('segments.json?'+Date.now()).then(r=>r.json()).then(d=>{SEG=d;renderCombo()}).catch(()=>{})}
+initCombo();loadCombo();setInterval(loadCombo,300000);
 </script>
 </body>
 </html>
