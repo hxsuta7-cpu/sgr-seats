@@ -15,12 +15,6 @@ jobs:
         include:
           - { start: 0, days: 4 }
           - { start: 4, days: 4 }
-          - { start: 8, days: 4 }
-          - { start: 12, days: 4 }
-          - { start: 16, days: 4 }
-          - { start: 20, days: 4 }
-          - { start: 24, days: 4 }
-          - { start: 28, days: 4 }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -44,14 +38,19 @@ jobs:
       - uses: actions/download-artifact@v4
         continue-on-error: true
         with: { path: parts, pattern: 'part-*', merge-multiple: true }
-      - run: node checker/merge.mjs
+      - name: Merge and save (re-merges on top of the newest data so the two schedules never overwrite each other)
         env:
-          CHUNKS: '[{"start":0,"days":4},{"start":4,"days":4},{"start":8,"days":4},{"start":12,"days":4},{"start":16,"days":4},{"start":20,"days":4},{"start":24,"days":4},{"start":28,"days":4}]'
-      - name: Save results
+          CHUNKS: '[{"start":0,"days":4},{"start":4,"days":4}]'
         run: |
           git config user.name "seat-checker"
           git config user.email "seat-checker@users.noreply.github.com"
-          git add -f data.json status.json
-          git diff --cached --quiet && exit 0
-          git commit -q -m "Update seats"
-          for i in 1 2 3 4; do git pull --rebase -X theirs -q origin main && git push -q && break; sleep 4; done
+          for i in 1 2 3 4 5; do
+            git fetch -q origin main
+            git reset -q --hard origin/main
+            node checker/merge.mjs
+            git add -f data.json status.json
+            git diff --cached --quiet && exit 0
+            git commit -q -m "Update seats (next 8 days)"
+            git push -q && break
+            sleep 5
+          done

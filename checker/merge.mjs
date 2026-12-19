@@ -1,4 +1,5 @@
-// Merges the parallel chunk results into data.json. Only site-read data is kept; nothing is invented.
+// Merges parallel chunk results into data.json. Only site-read data is kept; nothing is invented.
+// Only the date ranges listed in CHUNKS are replaced, everything else in data.json is kept as it was.
 import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
 const CHUNKS = JSON.parse(process.env.CHUNKS); // [{start,days}]
 const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Nairobi' }).format(new Date());
@@ -9,7 +10,18 @@ const parts = {};
 if (existsSync('parts')) for (const f of readdirSync('parts', { recursive: true })) {
   if (String(f).endsWith('.json')) { const j = JSON.parse(readFileSync('parts/' + f, 'utf8')); parts[j.start] = j; }
 }
-const trains = [], chunks = [], errors = [], diagAll = [];
+const covLo = addDays(today, Math.min(...CHUNKS.map((c) => c.start)));
+const covHi = addDays(today, Math.max(...CHUNKS.map((c) => c.start + c.days - 1)));
+const outside = (d) => d < covLo || d > covHi;
+// keep what lies outside this run's range (and is not in the past)
+const trains = old.trains.filter((r) => r.date >= today && outside(r.date));
+const chunks = [];
+for (const c of old.chunks || []) {
+  if (c.hi < today) continue;
+  if (c.lo < covLo) chunks.push({ ...c, lo: c.lo < today ? today : c.lo, hi: c.hi >= covLo ? addDays(covLo, -1) : c.hi });
+  if (c.hi > covHi) chunks.push({ ...c, lo: c.lo <= covHi ? addDays(covHi, 1) : c.lo });
+}
+const errors = [], diagAll = [];
 let anyNew = false;
 for (const c of CHUNKS) {
   const lo = addDays(today, c.start), hi = addDays(today, c.start + c.days - 1);
@@ -34,10 +46,11 @@ for (const c of CHUNKS) {
     chunks.push({ start: c.start + done, days: c.days - done, checkedAt: oldChecked(rlo), lo: rlo, hi, failed: true });
   }
 }
+chunks.sort((a, b) => a.lo.localeCompare(b.lo));
 const attemptedAt = new Date().toISOString();
 writeFileSync('status.json', JSON.stringify({ attemptedAt, ok: anyNew && chunks.every((c) => !c.failed), failedChunks: chunks.filter((c) => c.failed).map((c) => `${c.lo} to ${c.hi}`), errors: errors.slice(0, 12), diag: diagAll.slice(0, 2) }, null, 1));
 if (anyNew) {
   trains.sort((a, b) => (a.date + a.departs).localeCompare(b.date + b.departs));
   writeFileSync('data.json', JSON.stringify({ source: 'live', generatedAt: attemptedAt, chunks, trains }, null, 1));
 }
-console.log(`chunks refreshed: ${chunks.filter((c) => !c.failed).length}/${chunks.length}, trains: ${trains.length}`);
+console.log(`chunks: ${chunks.length}, trains: ${trains.length}, refreshed: ${anyNew}`);

@@ -1,0 +1,60 @@
+name: Check SGR seats (later dates)
+on:
+  schedule:
+    - cron: '20 */2 * * *'
+  workflow_dispatch: {}
+concurrency: { group: sgr-far, cancel-in-progress: false }
+permissions: { contents: write }
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { start: 8, days: 4 }
+          - { start: 12, days: 4 }
+          - { start: 16, days: 4 }
+          - { start: 20, days: 4 }
+          - { start: 24, days: 4 }
+          - { start: 28, days: 4 }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm install
+      - run: for i in 1 2 3; do npx playwright install --with-deps chromium && break; sleep 10; done
+      - run: node checker/check.mjs
+        env: { BUDGET_MIN: '11', START: '${{ matrix.start }}', DAYS: '${{ matrix.days }}', OUT: 'part_${{ matrix.start }}.json' }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'part-${{ matrix.start }}', path: 'part_${{ matrix.start }}.json', retention-days: 1, if-no-files-found: ignore }
+  publish:
+    needs: check
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with: { path: parts, pattern: 'part-*', merge-multiple: true }
+      - name: Merge and save (re-merges on top of the newest data so the two schedules never overwrite each other)
+        env:
+          CHUNKS: '[{"start":8,"days":4},{"start":12,"days":4},{"start":16,"days":4},{"start":20,"days":4},{"start":24,"days":4},{"start":28,"days":4}]'
+        run: |
+          git config user.name "seat-checker"
+          git config user.email "seat-checker@users.noreply.github.com"
+          for i in 1 2 3 4 5; do
+            git fetch -q origin main
+            git reset -q --hard origin/main
+            node checker/merge.mjs
+            git add -f data.json status.json
+            git diff --cached --quiet && exit 0
+            git commit -q -m "Update seats (later dates)"
+            git push -q && break
+            sleep 5
+          done
