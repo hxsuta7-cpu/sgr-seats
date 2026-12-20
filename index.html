@@ -78,7 +78,7 @@ button,select{font:inherit;color:inherit}
 .status small{display:block;color:var(--mute);margin-top:2px}
 
 /* hero / next available */
-.hero{position:relative;overflow:hidden;border-radius:22px;padding:22px 22px 54px;color:#fff;background:linear-gradient(120deg,#4a0b19,#7a1426 48%,#d4561d);box-shadow:0 18px 40px -16px #7a1426aa}
+.hero{position:relative;overflow:hidden;border-radius:22px;padding:22px 22px 62px;color:#fff;background:linear-gradient(120deg,#4a0b19,#7a1426 48%,#d4561d);box-shadow:0 18px 40px -16px #7a1426aa}
 .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 90% at 90% 0,#ffffff26,transparent 60%);pointer-events:none}
 .hero h3{margin:0 0 4px;font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:1px;opacity:.8}
 .hero .big{font-size:clamp(24px,4vw,34px);font-weight:800;letter-spacing:-.6px;line-height:1.1}
@@ -88,13 +88,18 @@ button,select{font:inherit;color:inherit}
 .chip b{display:block;font-size:20px;font-weight:800;letter-spacing:-.3px}
 .cta{display:inline-block;margin-top:16px;background:#fff;color:#7a1426;font-weight:700;text-decoration:none;border-radius:12px;padding:10px 16px;font-size:14px;transition:transform .25s var(--ease),box-shadow .25s}
 .cta:hover{transform:translateY(-2px);box-shadow:0 10px 20px -8px #0008}
-.rail{position:absolute;left:0;right:0;bottom:0;height:34px;overflow:hidden}
+.rail{position:absolute;left:0;right:0;bottom:0;height:44px;overflow:hidden}
 .rail::before{content:"";position:absolute;left:0;right:0;bottom:8px;height:2px;background:repeating-linear-gradient(90deg,#ffffff88 0 14px,transparent 14px 24px);animation:sleepers 1.1s linear infinite}
-.rail svg{position:absolute;bottom:9px;left:0;width:92px;height:26px;animation:drive 12s linear infinite}
+.conv{position:absolute;bottom:11px;left:0;display:flex;align-items:flex-end;animation:drive 12s linear infinite}
+.conv svg{width:92px;height:26px;flex:none;display:block}
+.cp{flex:none;width:12px;height:2px;margin-bottom:9px;background:#fff;transform-origin:left;animation:ext 12s linear infinite}
+.plate{flex:none;margin-bottom:6px;background:#fff;color:#7a1426;font-weight:800;font-size:12.5px;letter-spacing:-.2px;white-space:nowrap;padding:5px 11px;border-radius:9px;box-shadow:0 6px 14px -6px #0007;transform-origin:left center;animation:plate 12s linear infinite}
+@keyframes ext{0%,9%{transform:scaleX(0)}15%,100%{transform:none}}
+@keyframes plate{0%,10%{opacity:0;transform:translateX(-16px) scale(.3)}17%{opacity:1;transform:translateX(0) scale(1.08)}20%,100%{opacity:1;transform:none}}
 @keyframes sleepers{to{background-position:-24px 0}}
-@keyframes drive{from{transform:translateX(-110px)}to{transform:translateX(calc(100vw))}}
+@keyframes drive{from{transform:translateX(-270px)}to{transform:translateX(calc(100vw))}}
 .hero.none-h{background:linear-gradient(120deg,#3a3532,#575049)}
-.hero.none-h .rail svg{animation-duration:30s}
+.hero.none-h .conv{animation-duration:30s}
 
 /* main blocks */
 .main{display:flex;flex-direction:column;gap:18px;min-width:0}
@@ -206,7 +211,7 @@ footer{font-size:11.5px;color:var(--mute);text-align:center;padding:6px 18px 30p
 </style>
 </head>
 <body>
-<div id="splash" role="presentation"><div class="sp-in"><div class="sp-logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M9 21l2-4M15 21l-2-4"/><circle cx="9" cy="14" r=".6" fill="#fff"/><circle cx="15" cy="14" r=".6" fill="#fff"/></svg></div><h2>SGR Booking Finder</h2><div class="by">Designed and developed by</div><div class="scene"><div class="pull"><div class="car">Adil T. Abdalla</div><i class="cpl"></i><div class="eng"><svg viewBox="0 0 92 26" fill="none"><rect x="2" y="3" width="80" height="16" rx="6" fill="#fff"/><path d="M82 3h2c4 0 7 6 7 12v4H82z" fill="#fff" opacity=".92"/><rect x="9" y="7" width="10" height="6" rx="2" fill="#7a1426"/><rect x="24" y="7" width="10" height="6" rx="2" fill="#7a1426"/><rect x="39" y="7" width="10" height="6" rx="2" fill="#7a1426"/><rect x="54" y="7" width="10" height="6" rx="2" fill="#7a1426"/><rect x="2" y="15" width="80" height="2" fill="#e8541f"/><circle cx="16" cy="21.5" r="3.2" fill="#fff"/><circle cx="34" cy="21.5" r="3.2" fill="#fff"/><circle cx="62" cy="21.5" r="3.2" fill="#fff"/><circle cx="76" cy="21.5" r="3.2" fill="#fff"/></svg></div></div><div class="trk"></div></div></div></div></div>
+<div id="splash" role="presentation"><div class="sp-in"><div class="sp-logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M9 21l2-4M15 21l-2-4"/><circle cx="9" cy="14" r=".6" fill="#fff"/><circle cx="15" cy="14" r=".6" fill="#fff"/></svg></div><h2>SGR Booking Finder</h2><div class="by">Designed and developed by</div><div class="scene"><div class="pull"><div class="eng"><svg viewBox="0 0 92 26" fill="none"><rect x="2" y="3" width="80" height="16" rx="6" fill="#fff"/><path d="M82 3h2c4 0 7 6 7 12v4H82z" fill="#fff" opacity=".92"/><rect x="9" y="7" width="10" height="6" rx="2" fill="#7a1426"/><rect x="24" y="7" width="10" height="6" rx="2" fill="#7a1426"/><rect x="39" y="7" width="10" height="6" rx="2" fill="#7a1426"/><rect x="54" y="7" width="10" height="6" rx="2" fill="#7a1426"/><rect x="2" y="15" width="80" height="2" fill="#e8541f"/><circle cx="16" cy="21.5" r="3.2" fill="#fff"/><circle cx="34" cy="21.5" r="3.2" fill="#fff"/><circle cx="62" cy="21.5" r="3.2" fill="#fff"/><circle cx="76" cy="21.5" r="3.2" fill="#fff"/></svg></div><i class="cpl"></i><div class="car">Adil T. Abdalla</div></div><div class="trk"></div></div></div></div></div>
 <script>(function(){var s=document.getElementById('splash'),seen=false;try{seen=sessionStorage.getItem('sgr-splash')}catch(e){}
 if(seen||matchMedia('(prefers-reduced-motion:reduce)').matches){s.remove();return}
 var done=function(){if(s.classList.contains('out'))return;s.classList.add('out');try{sessionStorage.setItem('sgr-splash','1')}catch(e){}setTimeout(function(){s.remove()},1000)};
@@ -341,9 +346,9 @@ function renderNext(){
       '<div class="sub">'+best.type+' · Train '+best.train+(best.arrives?' · arrives '+best.arrives:'')+'</div>'+
       '<div class="chips"><div class="chip">Economy<b data-n="'+best.economy+'">'+best.economy+'</b></div><div class="chip">First Class<b data-n="'+best.first+'">'+best.first+'</b></div></div>'+
       '<a class="cta" href="https://metickets.krc.co.ke/" target="_blank" rel="noopener">Book on the official site</a>'+
-      '<div class="rail">'+TRAIN_SVG+'</div></div>';
+      '<div class="rail"><div class="conv">'+TRAIN_SVG+'<i class="cp"></i><span class="plate">Adil T. Abdalla</span></div></div></div>';
   }else{
-    $('next').innerHTML='<div class="hero none-h"><h3>Next available · '+a+' to '+b+'</h3><div class="big">Nothing with these seats</div><div class="sub">No train with these seats was found in the dates checked. Try another class or type.</div><a class="cta" href="https://metickets.krc.co.ke/" target="_blank" rel="noopener">Open the official site</a><div class="rail">'+TRAIN_SVG+'</div></div>';
+    $('next').innerHTML='<div class="hero none-h"><h3>Next available · '+a+' to '+b+'</h3><div class="big">Nothing with these seats</div><div class="sub">No train with these seats was found in the dates checked. Try another class or type.</div><a class="cta" href="https://metickets.krc.co.ke/" target="_blank" rel="noopener">Open the official site</a><div class="rail"><div class="conv">'+TRAIN_SVG+'<i class="cp"></i><span class="plate">Adil T. Abdalla</span></div></div></div>';
   }
   countUp($('next'));
 }
