@@ -1,18 +1,18 @@
 {
  "source": "live",
- "generatedAt": "2026-12-20T01:38:30.704Z",
+ "generatedAt": "2026-12-20T02:07:04.407Z",
  "chunks": [
   {
    "start": 0,
    "days": 4,
-   "checkedAt": "2026-12-20T01:38:09.696Z",
+   "checkedAt": "2026-12-20T02:06:44.972Z",
    "lo": "2026-12-20",
    "hi": "2026-12-23"
   },
   {
    "start": 4,
    "days": 4,
-   "checkedAt": "2026-12-20T01:38:03.487Z",
+   "checkedAt": "2026-12-20T02:06:12.115Z",
    "lo": "2026-12-24",
    "hi": "2026-12-27"
   },
@@ -107,7 +107,7 @@
    "train": "N1",
    "departs": "08:00 AM",
    "arrives": "02:10 PM",
-   "economy": 54,
+   "economy": 53,
    "first": 22
   },
   {
@@ -227,7 +227,7 @@
    "train": "N2",
    "departs": "08:00 AM",
    "arrives": "02:00 PM",
-   "economy": 58,
+   "economy": 57,
    "first": 0
   },
   {
@@ -237,7 +237,7 @@
    "train": "E3",
    "departs": "10:00 PM",
    "arrives": "03:55 AM",
-   "economy": 247,
+   "economy": 245,
    "first": 35
   },
   {
