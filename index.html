@@ -176,12 +176,20 @@ footer{font-size:11.5px;color:var(--mute);text-align:center;padding:6px 18px 30p
 #splash .sp-logo{width:64px;height:64px;border-radius:20px;background:linear-gradient(135deg,#7a1426,#f2622a);display:grid;place-items:center;box-shadow:0 12px 40px -8px #f2622a99;animation:pop .9s var(--ease) both}
 #splash .sp-logo svg{width:36px;height:36px}
 #splash h2{margin:6px 0 0;font-size:clamp(24px,5vw,36px);letter-spacing:-.8px;animation:rise .8s var(--ease) .25s both}
-#splash .by{font-size:13px;letter-spacing:.5px;opacity:.7;animation:rise .8s var(--ease) .45s both}
-#splash .nm{font-size:clamp(20px,4.4vw,30px);font-weight:800;letter-spacing:-.4px;background:linear-gradient(100deg,#fff 20%,#ffb089 45%,#fff 70%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:rise .8s var(--ease) .6s both,sheen 2s linear .9s infinite}
-#splash .bar{width:120px;height:2px;border-radius:2px;background:#ffffff33;overflow:hidden;margin-top:10px}
-#splash .bar i{display:block;height:100%;background:#fff;transform-origin:left;animation:fill 1.5s ease-out .2s both}
+#splash .by{font-size:13px;letter-spacing:.5px;margin-top:6px;animation:rise .8s var(--ease) .4s both;opacity:.75}
+#splash .scene{position:relative;width:min(560px,92vw);height:92px;margin-top:14px;overflow:hidden}
+#splash .pull{position:absolute;left:50%;bottom:16px;display:flex;align-items:flex-end;transform:translateX(-300%);animation:pull 2.3s cubic-bezier(.12,.75,.2,1) .35s forwards;margin-left:-176px}
+#splash .car{position:relative;background:#fff;color:#7a1426;font-weight:800;font-size:clamp(17px,4vw,23px);letter-spacing:-.3px;padding:12px 20px 14px;border-radius:12px;white-space:nowrap;box-shadow:0 8px 24px -8px #0008}
+#splash .car::before,#splash .car::after{content:"";position:absolute;bottom:-6px;width:12px;height:12px;border-radius:50%;background:#f2622a;border:2px solid #fff;animation:wob .25s linear infinite alternate}
+#splash .car::before{left:18px}#splash .car::after{right:18px}
+#splash .cpl{width:14px;height:3px;background:#fff;margin-bottom:12px;flex:none}
+#splash .eng{width:128px;flex:none;margin-bottom:-6px}
+#splash .eng svg{display:block;width:100%;animation:wob .25s linear infinite alternate}
+#splash .trk{position:absolute;left:0;right:0;bottom:12px;height:2px;background:repeating-linear-gradient(90deg,#ffffff77 0 12px,transparent 12px 22px);animation:trk .35s linear 0s 7 both}
+@keyframes pull{from{transform:translateX(-300%)}to{transform:translateX(0)}}
+@keyframes wob{to{transform:translateY(-1px)}}
+@keyframes trk{to{background-position:-22px 0}}
 @keyframes sheen{to{background-position:-250% 0}}
-@keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .sig{background:linear-gradient(100deg,var(--ink) 30%,var(--o) 50%,var(--ink) 70%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:700;animation:sheen 5s linear infinite}
 @media (max-width:1060px){.two{grid-template-columns:1fr}.sticky{position:static}}
 @media (max-width:860px){
@@ -198,11 +206,11 @@ footer{font-size:11.5px;color:var(--mute);text-align:center;padding:6px 18px 30p
 </style>
 </head>
 <body>
-<div id="splash" role="presentation"><div class="sp-in"><div class="sp-logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M9 21l2-4M15 21l-2-4"/><circle cx="9" cy="14" r=".6" fill="#fff"/><circle cx="15" cy="14" r=".6" fill="#fff"/></svg></div><h2>SGR Booking Finder</h2><div class="by">Designed and developed by</div><div class="nm">Adil T. Abdalla</div><div class="bar"><i></i></div></div></div>
+<div id="splash" role="presentation"><div class="sp-in"><div class="sp-logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M9 21l2-4M15 21l-2-4"/><circle cx="9" cy="14" r=".6" fill="#fff"/><circle cx="15" cy="14" r=".6" fill="#fff"/></svg></div><h2>SGR Booking Finder</h2><div class="by">Designed and developed by</div><div class="scene"><div class="pull"><div class="car">Adil T. Abdalla</div><i class="cpl"></i><div class="eng"><svg viewBox="0 0 92 26" fill="none"><rect x="2" y="3" width="80" height="16" rx="6" fill="#fff"/><path d="M82 3h2c4 0 7 6 7 12v4H82z" fill="#fff" opacity=".92"/><rect x="9" y="7" width="10" height="6" rx="2" fill="#7a1426"/><rect x="24" y="7" width="10" height="6" rx="2" fill="#7a1426"/><rect x="39" y="7" width="10" height="6" rx="2" fill="#7a1426"/><rect x="54" y="7" width="10" height="6" rx="2" fill="#7a1426"/><rect x="2" y="15" width="80" height="2" fill="#e8541f"/><circle cx="16" cy="21.5" r="3.2" fill="#fff"/><circle cx="34" cy="21.5" r="3.2" fill="#fff"/><circle cx="62" cy="21.5" r="3.2" fill="#fff"/><circle cx="76" cy="21.5" r="3.2" fill="#fff"/></svg></div></div><div class="trk"></div></div></div></div></div>
 <script>(function(){var s=document.getElementById('splash'),seen=false;try{seen=sessionStorage.getItem('sgr-splash')}catch(e){}
 if(seen||matchMedia('(prefers-reduced-motion:reduce)').matches){s.remove();return}
 var done=function(){if(s.classList.contains('out'))return;s.classList.add('out');try{sessionStorage.setItem('sgr-splash','1')}catch(e){}setTimeout(function(){s.remove()},1000)};
-s.addEventListener('click',done);setTimeout(done,1900)})()</script>
+s.addEventListener('click',done);setTimeout(done,3300)})()</script>
 <div class="bg"><i></i><i></i><i></i></div>
 
 <header class="top">
