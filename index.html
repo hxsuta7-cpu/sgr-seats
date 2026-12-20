@@ -158,6 +158,16 @@ select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:1
 .intro{animation:rise .8s var(--ease) both;animation-delay:calc(var(--i,0)*90ms)}
 footer{font-size:11.5px;color:var(--mute);text-align:center;padding:6px 18px 30px;max-width:720px;margin:0 auto}
 
+#egg{position:fixed;inset:0;z-index:99;pointer-events:none;display:none}
+#egg.on{display:block}
+#egg::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 55%,#7a1426dd,#13100fe6);opacity:0;animation:eg-bg 4.2s ease both}
+.eg-train{position:absolute;left:0;top:50%;width:min(340px,70vw);height:90px;margin-top:-45px;background:center/contain no-repeat;transform:translateX(-110%);animation:eg-go 3.6s cubic-bezier(.5,0,.3,1) .2s both}
+.eg-msg{position:absolute;left:0;right:0;top:calc(50% + 70px);text-align:center;color:#fff;opacity:0;animation:eg-txt 4s ease .9s both}
+.eg-msg b{display:block;font-size:clamp(26px,6vw,44px);letter-spacing:-.8px}
+.eg-msg span{font-size:14px;opacity:.85}
+@keyframes eg-bg{0%{opacity:0}12%,80%{opacity:1}100%{opacity:0}}
+@keyframes eg-go{to{transform:translateX(calc(100vw + 120%))}}
+@keyframes eg-txt{0%{opacity:0;transform:translateY(12px)}20%,75%{opacity:1;transform:none}100%{opacity:0}}
 @media (max-width:1060px){.two{grid-template-columns:1fr}.sticky{position:static}}
 @media (max-width:860px){
   .app{grid-template-columns:1fr;gap:14px}
@@ -227,7 +237,8 @@ footer{font-size:11.5px;color:var(--mute);text-align:center;padding:6px 18px 30p
   </div>
  </main>
 </div>
-<footer>Unofficial viewer. It only repeats what the KRC site showed at the time stated, so confirm and pay on the official site.</footer>
+<footer>Unofficial viewer. It only repeats what the KRC site showed at the time stated, so confirm and pay on the official site.<div id="by" style="margin-top:8px;cursor:default;user-select:none">Developed by <b>Adil T. Abdalla</b></div></footer>
+<div id="egg" aria-hidden="true"><div class="eg-train"></div><div class="eg-msg"><b>Safari njema!</b><span>Developed by Adil T. Abdalla</span></div></div>
 
 <script>
 "use strict";
@@ -378,6 +389,9 @@ $('prev').onclick=user(()=>{const [y,m]=S.month.split('-').map(Number);S.month=n
 $('nextm').onclick=user(()=>{const [y,m]=S.month.split('-').map(Number);S.month=new Date(Date.UTC(y,m,1)).toISOString().slice(0,7);render()});
 
 let lastGen=null;
+/* easter egg: tap the credit (or the logo) five times */
+(function(){let n=0,t=0;const go=()=>{const now=Date.now();n=now-t<1500?n+1:1;t=now;if(n>=5){n=0;const e=$('egg');e.querySelector('.eg-train').style.backgroundImage='url("data:image/svg+xml,'+encodeURIComponent(TRAIN_SVG.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" ').replace(/#7a1426/g,'#f2622a'))+'")';e.classList.remove('on');void e.offsetWidth;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),4400)}};
+$('by').addEventListener('click',go);document.querySelector('.logo').addEventListener('click',go)})();
 function load(first){
   fetch('status.json?'+Date.now()).then(r=>r.ok?r.json():null).catch(()=>null).then(s=>{ST=s;
   return fetch('data.json?'+Date.now()).then(r=>r.json()).then(d=>{
