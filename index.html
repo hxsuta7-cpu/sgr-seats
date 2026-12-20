@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#5b0f1e">
 <meta name="author" content="Adil T. Abdalla">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
 <title>SGR Booking Finder</title>
 <style>
 :root{
@@ -90,16 +92,16 @@ button,select{font:inherit;color:inherit}
 .cta:hover{transform:translateY(-2px);box-shadow:0 10px 20px -8px #0008}
 .rail{position:absolute;left:0;right:0;bottom:0;height:44px;overflow:hidden}
 .rail::before{content:"";position:absolute;left:0;right:0;bottom:8px;height:2px;background:repeating-linear-gradient(90deg,#ffffff88 0 14px,transparent 14px 24px);animation:sleepers 1.1s linear infinite}
-.conv{position:absolute;bottom:11px;left:0;display:flex;align-items:flex-end;animation:drive 12s linear infinite}
+.conv{position:absolute;bottom:11px;left:0;display:flex;align-items:flex-end;transform:translateX(-400px);will-change:transform}
 .conv svg{width:92px;height:26px;flex:none;display:block}
-.cp{flex:none;width:12px;height:2px;margin-bottom:9px;background:#fff;transform-origin:left;animation:ext 12s linear infinite}
-.plate{flex:none;margin-bottom:6px;font-size:12.5px;white-space:nowrap;padding:5px 11px;border-radius:9px;transform-origin:left center;animation:plate 12s linear infinite}
+.cp{flex:none;width:12px;height:2px;margin-bottom:9px;background:#fff}
+.plate{flex:none;margin-bottom:6px;font-size:12.5px;white-space:nowrap;padding:5px 11px;border-radius:9px;transform-origin:left center}
 @keyframes ext{0%,9%{transform:scaleX(0)}15%,100%{transform:none}}
 @keyframes plate{0%,10%{opacity:0;transform:translateX(-16px) scale(.3)}17%{opacity:1;transform:translateX(0) scale(1.08)}20%,100%{opacity:1;transform:none}}
 @keyframes sleepers{to{background-position:-24px 0}}
 @keyframes drive{from{transform:translateX(-270px)}to{transform:translateX(calc(100vw))}}
 .hero.none-h{background:linear-gradient(120deg,#3a3532,#575049)}
-.hero.none-h .conv{animation-duration:30s}
+
 
 /* main blocks */
 .main{display:flex;flex-direction:column;gap:18px;min-width:0}
@@ -200,13 +202,37 @@ footer{font-size:11.5px;color:var(--mute);text-align:center;padding:6px 18px 30p
 .board{position:relative;overflow:hidden;background:linear-gradient(180deg,#2b1018,#12060a);border:1px solid #f59e0b66;color:#ffc15e;font-weight:800;letter-spacing:.6px;text-shadow:0 0 10px #f59e0bcc;box-shadow:0 0 0 1px #0006 inset,0 8px 22px -8px #f59e0b88;perspective:300px;cursor:pointer;display:inline-flex}
 .board::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,#ffe2a355,transparent);animation:sweep 3.2s ease-in-out infinite}
 .board::before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:#0009;z-index:2}
-.ch{display:inline-block;font-weight:800;animation:fl 12s linear infinite;animation-delay:calc(var(--k)*45ms);transform-origin:50% 50%}
-.board:hover .ch,.board:active .ch,.board.re .ch{animation:flo .55s var(--ease) both;animation-delay:calc(var(--k)*35ms)}
+.ch{display:inline-block;width:.68em;text-align:center;font-weight:800;transform-origin:50% 50%}
+.ch.sp{width:.38em}
+.ch.tick{animation:flo .45s var(--ease) both}
 @keyframes fl{0%,10%{opacity:0;transform:rotateX(90deg)}13%{opacity:1;transform:rotateX(-20deg)}15%,100%{opacity:1;transform:none}}
 @keyframes flo{0%{opacity:.2;transform:rotateX(90deg)}60%{opacity:1;transform:rotateX(-18deg)}100%{opacity:1;transform:none}}
 @keyframes sweep{0%,35%{left:-60%}75%,100%{left:130%}}
-#splash .ch{animation:flo .6s var(--ease) both;animation-delay:calc(1s + var(--k)*55ms)}
-@media (max-width:1060px){.two{grid-template-columns:1fr}.sticky{position:static}}
+
+.board.lit{animation:bloom 1.2s ease-out}
+@keyframes bloom{0%{box-shadow:0 0 0 1px #0006 inset,0 0 0 0 #ffc15e00}30%{box-shadow:0 0 0 1px #0006 inset,0 0 26px 6px #ffc15e99}100%{box-shadow:0 0 0 1px #0006 inset,0 8px 22px -8px #f59e0b88}}
+.spark{position:absolute;width:5px;height:5px;border-radius:50%;pointer-events:none;background:var(--c,#ffd27a);box-shadow:0 0 8px var(--c,#ffd27a);animation:spark .9s ease-out forwards}
+@keyframes spark{from{transform:translate(0,0) scale(1);opacity:1}to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
+:focus-visible{outline:2.5px solid var(--o);outline-offset:2px}
+/* festive season: Kenyan flag colours, falling sparkles, greeting, fireworks at New Year */
+.fest .hero{background:linear-gradient(125deg,#0c0c0c 0%,#3d0909 32%,#a3110f 60%,#0a5c2c 100%)}
+.flag{position:absolute;left:0;right:0;top:0;height:9px;background:linear-gradient(#111 0 32%,#fff 32% 38%,#bb0000 38% 62%,#fff 62% 68%,#006b35 68%)}
+.snow i{position:absolute;top:-12px;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;background:#fff;opacity:.85;animation:snow var(--d) linear var(--dl) infinite;pointer-events:none}
+.snow i.g{background:#ffd27a;box-shadow:0 0 8px #ffd27a}
+.snow i.r{background:#ff5a5a;box-shadow:0 0 8px #ff5a5a}
+.snow i.v{background:#4ade80;box-shadow:0 0 8px #4ade80}
+@keyframes snow{to{transform:translate(var(--dx),300px) rotate(180deg)}}
+.greet{position:relative;display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:700;padding:5px 12px;border-radius:99px;background:#ffffff1c;border:1px solid #ffffff38;margin-bottom:12px;overflow:hidden}
+.greet svg{width:14px;height:14px;animation:twinkle 1.6s ease-in-out infinite}
+.greet::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,#ffffff40 50%,transparent 70%);background-size:250% 100%;animation:sheen 3s linear infinite}
+@keyframes twinkle{50%{transform:scale(.7) rotate(25deg);opacity:.6}}
+.fw i{position:absolute;width:90px;height:90px;border-radius:50%;border:2px dotted #ffd27a;opacity:0;animation:fw 3.4s ease-out infinite;pointer-events:none}
+.fw i:nth-child(2){border-color:#ff6b6b;animation-delay:1.1s}.fw i:nth-child(3){border-color:#4ade80;animation-delay:2.2s}
+@keyframes fw{0%{transform:scale(.1);opacity:1}70%{opacity:.8}100%{transform:scale(1.4);opacity:0}}
+.hero>*{position:relative}.hero>.rail,.hero>.flag,.hero>.snow,.hero>.fw{position:absolute}
+.snow,.fw{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+@media (max-width:860px){.card{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--solid)}.bg i{animation:none}}
+@media (max-width:1060px){.two{grid-template-columns:minmax(0,1fr)}.sticky{position:static}}
 @media (max-width:860px){
   .app{grid-template-columns:1fr;gap:14px}
   .side{position:static}
@@ -216,16 +242,17 @@ footer{font-size:11.5px;color:var(--mute);text-align:center;padding:6px 18px 30p
   .hero{padding:18px 18px 52px}
   .t{flex-wrap:wrap}
   .pill{min-width:70px}
+  .grid{gap:4px}.d{min-width:0;border-radius:10px}.d span{font-size:13.5px}.d small{font-size:9px;line-height:1.1;text-align:center}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div id="splash" role="presentation"><div class="sp-in"><div class="sp-logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M9 21l2-4M15 21l-2-4"/><circle cx="9" cy="14" r=".6" fill="#fff"/><circle cx="15" cy="14" r=".6" fill="#fff"/></svg></div><h2>SGR Booking Finder</h2><div class="by">Designed and developed by</div><div class="scene"><div class="pull"><div class="eng"><svg viewBox="0 0 92 26" fill="none"><rect x="2" y="3" width="80" height="16" rx="6" fill="#fff"/><path d="M82 3h2c4 0 7 6 7 12v4H82z" fill="#fff" opacity=".92"/><rect x="9" y="7" width="10" height="6" rx="2" fill="#7a1426"/><rect x="24" y="7" width="10" height="6" rx="2" fill="#7a1426"/><rect x="39" y="7" width="10" height="6" rx="2" fill="#7a1426"/><rect x="54" y="7" width="10" height="6" rx="2" fill="#7a1426"/><rect x="2" y="15" width="80" height="2" fill="#e8541f"/><circle cx="16" cy="21.5" r="3.2" fill="#fff"/><circle cx="34" cy="21.5" r="3.2" fill="#fff"/><circle cx="62" cy="21.5" r="3.2" fill="#fff"/><circle cx="76" cy="21.5" r="3.2" fill="#fff"/></svg></div><i class="cpl"></i><div class="car board" aria-label="Adil T. Abdalla"><b class="ch" style="--k:0">A</b><b class="ch" style="--k:1">d</b><b class="ch" style="--k:2">i</b><b class="ch" style="--k:3">l</b><b class="ch" style="--k:4">&nbsp;</b><b class="ch" style="--k:5">T</b><b class="ch" style="--k:6">.</b><b class="ch" style="--k:7">&nbsp;</b><b class="ch" style="--k:8">A</b><b class="ch" style="--k:9">b</b><b class="ch" style="--k:10">d</b><b class="ch" style="--k:11">a</b><b class="ch" style="--k:12">l</b><b class="ch" style="--k:13">l</b><b class="ch" style="--k:14">a</b></div></div><div class="trk"></div></div></div></div></div>
+<div id="splash" role="presentation"><div class="sp-in"><div class="sp-logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M9 21l2-4M15 21l-2-4"/><circle cx="9" cy="14" r=".6" fill="#fff"/><circle cx="15" cy="14" r=".6" fill="#fff"/></svg></div><h2>SGR Booking Finder</h2><div class="by">Designed and developed by</div><div class="scene"><div class="pull"><div class="eng"><svg viewBox="0 0 92 26" fill="none"><rect x="2" y="3" width="80" height="16" rx="6" fill="#fff"/><path d="M82 3h2c4 0 7 6 7 12v4H82z" fill="#fff" opacity=".92"/><rect x="9" y="7" width="10" height="6" rx="2" fill="#7a1426"/><rect x="24" y="7" width="10" height="6" rx="2" fill="#7a1426"/><rect x="39" y="7" width="10" height="6" rx="2" fill="#7a1426"/><rect x="54" y="7" width="10" height="6" rx="2" fill="#7a1426"/>'+(SEASON?'<rect x="2" y="14.2" width="80" height="1.3" fill="#111"/><rect x="2" y="15.5" width="80" height="1.3" fill="#bb0000"/><rect x="2" y="16.8" width="80" height="1.3" fill="#006b35"/>':'<rect x="2" y="15" width="80" height="2" fill="#e8541f"/>')+'<circle cx="16" cy="21.5" r="3.2" fill="#fff"/><circle cx="34" cy="21.5" r="3.2" fill="#fff"/><circle cx="62" cy="21.5" r="3.2" fill="#fff"/><circle cx="76" cy="21.5" r="3.2" fill="#fff"/></svg></div><i class="cpl"></i><div class="car board" aria-label="Adil T. Abdalla"><b class="ch" data-c="A">A</b><b class="ch" data-c="d">d</b><b class="ch" data-c="i">i</b><b class="ch" data-c="l">l</b><b class="ch sp" data-c=" ">&nbsp;</b><b class="ch" data-c="T">T</b><b class="ch" data-c=".">.</b><b class="ch sp" data-c=" ">&nbsp;</b><b class="ch" data-c="A">A</b><b class="ch" data-c="b">b</b><b class="ch" data-c="d">d</b><b class="ch" data-c="a">a</b><b class="ch" data-c="l">l</b><b class="ch" data-c="l">l</b><b class="ch" data-c="a">a</b></div></div><div class="trk"></div></div></div></div></div>
 <script>(function(){var s=document.getElementById('splash'),seen=false;try{seen=sessionStorage.getItem('sgr-splash')}catch(e){}
 if(seen||matchMedia('(prefers-reduced-motion:reduce)').matches){s.remove();return}
 var done=function(){if(s.classList.contains('out'))return;s.classList.add('out');try{sessionStorage.setItem('sgr-splash','1')}catch(e){}setTimeout(function(){s.remove()},1000)};
-s.addEventListener('click',done);setTimeout(done,3300)})()</script>
+s.addEventListener('click',done);setTimeout(done,3900)})()</script>
 <div class="bg"><i></i><i></i><i></i></div>
 
 <header class="top">
@@ -255,7 +282,7 @@ s.addEventListener('click',done);setTimeout(done,3300)})()</script>
     <div id="listctl" style="display:none"><div class="lbl">Show</div><div class="seg" id="win"><button data-v="7" class="on">7 days</button><button data-v="14">14 days</button><button data-v="31">Month</button></div></div>
    </div>
   </div>
-  <div class="card status intro" style="--i:2" id="status"></div>
+  <div class="card status intro" style="--i:2" id="status" aria-live="polite"></div>
  </aside>
 
  <main class="main">
@@ -342,10 +369,56 @@ function renderStatus(){
 function trainRow(r,i){
   const e=r.economy,f=r.first;
   const pill=(n,l,show)=>show?'<div class="pill '+(n>0?(n<=10?'low':'ok'):'')+'">'+l+'<b>'+n+'</b></div>':'';
-  return '<div class="t'+RISE(i)+'"><div><div class="time">'+r.departs+'</div><div class="meta">'+r.type+' · Train '+r.train+(r.arrives?' · arrives '+r.arrives:'')+'</div></div><div class="sn">'+
+  return '<div class="t'+RISE(i)+'"><div><div class="time">'+esc(r.departs)+'</div><div class="meta">'+esc(r.type)+' · Train '+esc(r.train)+(r.arrives?' · arrives '+esc(r.arrives):'')+'</div></div><div class="sn">'+
     pill(e,'Economy',S.coach!=='first')+pill(f,'First',S.coach!=='economy')+'</div></div>';
 }
-const NAMEHTML=[...'Adil T. Abdalla'].map((c,i)=>'<b class="ch" style="--k:'+i+'">'+(c===' '?'&nbsp;':c)+'</b>').join('');
+const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const NAMEHTML=[...'Adil T. Abdalla'].map(c=>'<b class="ch'+(c===' '?' sp':'')+'" data-c="'+c+'">'+(c===' '?'&nbsp;':c)+'</b>').join('');
+const SEASON=(()=>{const md=nbo().slice(5);if(md>='12-01'&&md<='12-26')return 'xmas';if(md>='12-27'||md<='01-06')return 'ny';return ''})();
+if(SEASON)document.documentElement.classList.add('fest');
+const NYEAR=(()=>{const t=nbo();return t.slice(5)>='12-01'?+t.slice(0,4)+1:+t.slice(0,4)})();
+const STAR='<svg viewBox="0 0 24 24" fill="#ffd27a"><path d="M12 2l2.6 6.9L22 9.3l-5.8 4.6L18 21l-6-4-6 4 1.8-7.1L2 9.3l7.4-.4z"/></svg>';
+function festHtml(){
+  if(!SEASON)return {top:'',fx:''};
+  const g=SEASON==='xmas'?'Heri ya Krismasi · Merry Christmas':'Heri ya Mwaka Mpya · Happy New Year '+NYEAR;
+  let sn='';const cl=['','g','r','v','','g'];
+  for(let i=0;i<16;i++){const x=(i*6.3+Math.random()*5).toFixed(1),sz=(2+Math.random()*3.5).toFixed(1),d=(6+Math.random()*7).toFixed(1),dl=(-Math.random()*10).toFixed(1),dx=(Math.random()*60-30).toFixed(0);
+    sn+='<i class="'+cl[i%cl.length]+'" style="--x:'+x+'%;--s:'+sz+'px;--d:'+d+'s;--dl:'+dl+'s;--dx:'+dx+'px"></i>'}
+  const fw=SEASON==='ny'?'<div class="fw"><i style="right:8%;top:12%"></i><i style="right:24%;top:30%"></i><i style="right:5%;top:46%"></i></div>':'';
+  return {top:'<div class="flag"></div><div class="snow">'+sn+'</div>'+fw,fx:'<div class="greet">'+STAR+g+'</div><br>'};
+}
+const POOL='ABCDEFGHJKLMNOPRSTUVWXYZ0123456789';
+function scramble(board,after){
+  if(!board)return;clearTimeout(board._t);board.classList.remove('lit');
+  const chs=[...board.querySelectorAll('.ch')],t0=performance.now();
+  if(reduced){chs.forEach(c=>c.textContent=c.dataset.c===' '?'\u00a0':c.dataset.c);return}
+  const stopAt=chs.map((c,i)=>t0+after+i*70);
+  (function tick(){const now=performance.now();let done=true;
+    chs.forEach((c,i)=>{const f=c.dataset.c;if(f===' '){c.textContent='\u00a0';return}
+      if(now<stopAt[i]){done=false;c.textContent=POOL[Math.random()*POOL.length|0]}
+      else if(c.textContent!==f){c.textContent=f;c.classList.remove('tick');void c.offsetWidth;c.classList.add('tick')}});
+    if(!done)board._t=setTimeout(tick,55);else{void board.offsetWidth;board.classList.add('lit');burst(board)}})();
+}
+function burst(board){
+  if(reduced||!board.isConnected)return;const host=board.parentElement,bx=board.offsetLeft+board.offsetWidth/2,by=board.offsetTop+board.offsetHeight/2;
+  const cols=SEASON?['#ffd27a','#ffffff','#ff4d4d','#3ddc84']:['#ffd27a','#ffffff','#ff9a5a'];
+  for(let i=0;i<14;i++){const sp=document.createElement('i'),a=Math.random()*Math.PI*2,r=24+Math.random()*34;sp.className='spark';
+    sp.style.cssText='left:'+bx+'px;top:'+by+'px;--c:'+cols[i%cols.length]+';--dx:'+(Math.cos(a)*r).toFixed(0)+'px;--dy:'+(Math.sin(a)*r-10).toFixed(0)+'px';
+    host.appendChild(sp);setTimeout(()=>sp.remove(),950)}
+}
+function runTrain(){
+  const conv=document.querySelector('#next .conv');if(!conv)return;const board=conv.querySelector('.board');
+  board.onpointerenter=board.onclick=()=>scramble(board,260);
+  const W=conv.parentElement.clientWidth,w=conv.offsetWidth,stop=Math.max(8,Math.round((W-w)*.62));
+  if(reduced){conv.style.transform='translateX('+stop+'px)';scramble(board,0);return}
+  const dur=14000,a=conv.animate([
+    {transform:'translateX('+(-w-30)+'px)',easing:'cubic-bezier(.12,.7,.25,1)'},
+    {transform:'translateX('+stop+'px)',offset:.34},
+    {transform:'translateX('+stop+'px)',offset:.66,easing:'cubic-bezier(.55,0,.85,.35)'},
+    {transform:'translateX('+(W+30)+'px)'}],{duration:dur,fill:'both'});
+  scramble(board,dur*.27);
+  a.onfinish=()=>{if(conv.isConnected)runTrain()};
+}
 const TRAIN_SVG='<svg viewBox="0 0 92 26" fill="none"><rect x="2" y="3" width="80" height="16" rx="6" fill="#fff"/><path d="M82 3h2c4 0 7 6 7 12v4H82z" fill="#fff" opacity=".92"/><rect x="9" y="7" width="10" height="6" rx="2" fill="#7a1426"/><rect x="24" y="7" width="10" height="6" rx="2" fill="#7a1426"/><rect x="39" y="7" width="10" height="6" rx="2" fill="#7a1426"/><rect x="54" y="7" width="10" height="6" rx="2" fill="#7a1426"/><rect x="2" y="15" width="80" height="2" fill="#e8541f"/><circle cx="16" cy="21.5" r="3.2" fill="#fff"/><circle cx="34" cy="21.5" r="3.2" fill="#fff"/><circle cx="62" cy="21.5" r="3.2" fill="#fff"/><circle cx="76" cy="21.5" r="3.2" fill="#fff"/></svg>';
 function renderNext(){
   const t=nbo();let best=null;
@@ -353,16 +426,21 @@ function renderNext(){
   const [a,b]=CN[S.route];
   if(!DATA){ $('next').innerHTML='<div class="skel"></div>';return }
   if(best){
-    $('next').innerHTML='<div class="hero"><h3>Next available · '+a+' to '+b+'</h3><div class="big">'+dshort(best.date)+' at '+best.departs+'</div>'+
-      '<div class="sub">'+best.type+' · Train '+best.train+(best.arrives?' · arrives '+best.arrives:'')+'</div>'+
+    const F=festHtml();
+    $('next').innerHTML='<div class="hero">'+F.top+F.fx+'<h3>Next available · '+a+' to '+b+'</h3><div class="big">'+dshort(best.date)+' at '+esc(best.departs)+'</div>'+
+      '<div class="sub">'+esc(best.type)+' · Train '+esc(best.train)+(best.arrives?' · arrives '+esc(best.arrives):'')+'</div>'+
       '<div class="chips"><div class="chip">Economy<b data-n="'+best.economy+'">'+best.economy+'</b></div><div class="chip">First Class<b data-n="'+best.first+'">'+best.first+'</b></div></div>'+
       '<a class="cta" href="https://metickets.krc.co.ke/" target="_blank" rel="noopener">Book on the official site</a>'+
       '<div class="rail"><div class="conv">'+TRAIN_SVG+'<i class="cp"></i><span class="plate board" aria-label="Adil T. Abdalla'+'">'+NAMEHTML+'</span></div></div></div>';
   }else{
-    $('next').innerHTML='<div class="hero none-h"><h3>Next available · '+a+' to '+b+'</h3><div class="big">Nothing with these seats</div><div class="sub">No train with these seats was found in the dates checked. Try another class or type.</div><a class="cta" href="https://metickets.krc.co.ke/" target="_blank" rel="noopener">Open the official site</a><div class="rail"><div class="conv">'+TRAIN_SVG+'<i class="cp"></i><span class="plate board" aria-label="Adil T. Abdalla'+'">'+NAMEHTML+'</span></div></div></div>';
+    const F=festHtml();
+    $('next').innerHTML='<div class="hero none-h">'+F.top+F.fx+'<h3>Next available · '+a+' to '+b+'</h3><div class="big">Nothing with these seats</div><div class="sub">No train with these seats was found in the dates checked. Try another class or type.</div><a class="cta" href="https://metickets.krc.co.ke/" target="_blank" rel="noopener">Open the official site</a><div class="rail"><div class="conv">'+TRAIN_SVG+'<i class="cp"></i><span class="plate board" aria-label="Adil T. Abdalla'+'">'+NAMEHTML+'</span></div></div></div>';
   }
-  countUp($('next'));
+  countUp($('next'));LASTNEXT=nextKey();
+  requestAnimationFrame(runTrain);
 }
+let LASTNEXT='',LASTDAY='';
+function nextKey(){const t=nbo();if(!DATA)return '';for(const r of DATA.trains)if(usable(r,t))return S.route+S.coach+S.type+r.date+r.departs+r.train+r.economy+r.first;return S.route+'none'}
 function renderCal(){
   const R=range(),t=nbo();
   if(!R){$('grid').innerHTML='<div class="none" style="grid-column:1/-1">No data yet.</div>';return}
@@ -380,7 +458,7 @@ function renderCal(){
     const inR=iso>=R.lo&&iso<=R.hi&&!!checkedAt(iso);let cls='off',sm='';
     if(inR){const n=count[iso]||0;
       if(n){cls=best[iso]<=10?'low':'yes';sm=n+(n===1?' train':' trains')}else{cls='no';sm='none'}}
-    h+='<button class="d '+cls+(animate?' pop':'')+(iso===t?' today':'')+(iso===S.sel?' sel':'')+'" style="--i:'+(lead+d)+'" data-d="'+iso+'"'+(inR?'':' disabled')+'><span>'+d+'</span><small>'+sm+'</small></button>';
+    h+='<button class="d '+cls+(animate?' pop':'')+(iso===t?' today':'')+(iso===S.sel?' sel':'')+'" style="--i:'+(lead+d)+'" aria-label="'+dlabel(iso)+(sm?': '+sm:'')+'" data-d="'+iso+'"'+(inR?'':' disabled')+'><span>'+d+'</span><small>'+sm+'</small></button>';
   }
   $('grid').innerHTML=h;
 }
@@ -407,8 +485,11 @@ function renderDetail(){
   if(!withSeats.length){box.innerHTML='<div class="card"><div class="none">No trains with these seats found for this period.</div></div>';return}
   box.innerHTML=withSeats.map((d,i)=>'<div class="card'+RISE(i)+'">'+dayBlock(d,t)+'</div>').join('<div style="height:14px"></div>');
 }
-function setSeg(id,v){const el=$(id),b=[...el.children];const i=Math.max(0,b.findIndex(x=>x.dataset.v==String(v)));b.forEach((x,j)=>x.classList.toggle('on',j===i));el.style.setProperty('--n',b.length);el.style.setProperty('--i',i)}
-function render(){
+function setSeg(id,v){const el=$(id),b=[...el.children];const i=Math.max(0,b.findIndex(x=>x.dataset.v==String(v)));b.forEach((x,j)=>{x.classList.toggle('on',j===i);x.setAttribute('aria-pressed',j===i)});el.style.setProperty('--n',b.length);el.style.setProperty('--i',i)}
+function savePrefs(){try{localStorage.setItem('sgr-prefs',JSON.stringify({route:S.route,coach:S.coach,type:S.type,view:S.view,win:S.win}))}catch(e){}}
+(function(){try{const p=JSON.parse(localStorage.getItem('sgr-prefs')||'null');if(p){for(const k of ['route','coach','type','view','win'])if(p[k]!==undefined)S[k]=p[k]}}catch(e){}
+  const [a,b]=CN[S.route]||CN['MBA-NBO'];if(!CN[S.route])S.route='MBA-NBO';$('rfrom').textContent=a;$('rto').textContent=b})();
+function render(){savePrefs();
   if(typeof renderCombo==='function')try{renderCombo()}catch(e){}
   renderStatus();renderNext();
   $('calbox').style.display=S.view==='cal'?'':'none';$('calcard').style.display=S.view==='cal'?'':'none';
@@ -434,6 +515,8 @@ $('nextm').onclick=user(()=>{const [y,m]=S.month.split('-').map(Number);S.month=
 
 try{console.log("%cSGR Booking Finder%c  by Adil T. Abdalla","font:700 14px system-ui;color:#fff;background:#7a1426;padding:4px 8px;border-radius:6px 0 0 6px","font:600 14px system-ui;color:#fff;background:#f2622a;padding:4px 8px;border-radius:0 6px 6px 0")}catch(e){}
 let lastGen=null;
+(function(){const sb=document.querySelector('#splash .board');if(sb)scramble(sb,1900)})();
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 /* easter egg: tap the credit (or the logo) five times */
 (function(){let n=0,t=0;const go=()=>{const now=Date.now();n=now-t<1500?n+1:1;t=now;if(n>=5){n=0;const e=$('egg');e.querySelector('.eg-train').style.backgroundImage='url("data:image/svg+xml,'+encodeURIComponent(TRAIN_SVG.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" ').replace(/#7a1426/g,'#f2622a'))+'")';e.classList.remove('on');void e.offsetWidth;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),4400)}};
 $('by').addEventListener('click',go);document.querySelector('.logo').addEventListener('click',go)})();
@@ -442,18 +525,20 @@ function load(first){
   return fetch('data.json?'+Date.now()).then(r=>r.json()).then(d=>{
     const changed=d.generatedAt!==lastGen;lastGen=d.generatedAt;DATA=d;
     if(first){animate=true}
-    if(first||changed)render();else renderStatus();
+    const day=nbo();if(day!==LASTDAY&&LASTDAY){initDays()}LASTDAY=day;
+    if(first||changed||nextKey()!==LASTNEXT)render();else renderStatus();
   }).catch(()=>{$('status').className='card status warn';$('status').innerHTML='<span class="live"></span><div>Could not load seat data.</div>'})});
 }
 load(true);setInterval(()=>load(false),120000);
 
 /* Inter-County combinations, built only from segments read on the KRC site */
 const ENDS={'MBA-NBO':['Mombasa Terminus','Nairobi Terminus'],'NBO-MBA':['Nairobi Terminus','Mombasa Terminus']};
+function initDays(){const t=nbo(),cur=$('cday').value;$('cday').innerHTML=[0,1,2,3].map(n=>'<option value="'+add(t,n)+'">'+dlabel(add(t,n))+'</option>').join('');if([...$('cday').options].some(o=>o.value===cur))$('cday').value=cur;renderCombo()}
 function initCombo(){const t=nbo();$('cday').innerHTML=[0,1,2,3].map(n=>'<option value="'+add(t,n)+'">'+dlabel(add(t,n))+'</option>').join('');$('cday').addEventListener('change',user(()=>{renderCombo();animate=false}))}
 function legHtml(l,i,p){
   const nxt=p[i+1];let tail='';
   if(nxt)tail=nxt.train===l.train?' · stay on the train, buy a separate ticket':' · '+(nxt.d-l.a)+' min to change trains';
-  return '<div class="leg"><b>'+l.from+'</b> '+hm(l.d)+' → <b>'+l.to+'</b> '+hm(l.a)+' · Train '+l.train+' · '+l.seats+' seat'+(l.seats===1?'':'s')+tail+'</div>';
+  return '<div class="leg"><b>'+esc(l.from)+'</b> '+hm(l.d)+' → <b>'+esc(l.to)+'</b> '+hm(l.a)+' · Train '+esc(l.train)+' · '+l.seats+' seat'+(l.seats===1?'':'s')+tail+'</div>';
 }
 function renderCombo(){
   const box=$('clist'),st=$('cstatus');
