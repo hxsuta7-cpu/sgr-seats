@@ -373,7 +373,9 @@ function countUp(root){
 }
 
 /* season, name board, train */
-const SEASON=(()=>{const md=nbo().slice(5);if(md>='12-01'&&md<='12-26')return 'xmas';if(md>='12-27'||md<='01-06')return 'ny';return ''})();
+/* festive look switches itself on and off by the Nairobi date: Christmas 1 to 30 December, New Year 31 December to 6 January, normal from 7 January */
+const seasonOf=d=>{const md=d.slice(5);if(md>='12-01'&&md<='12-30')return 'xmas';if(md==='12-31'||md<='01-06')return 'ny';return ''};
+const SEASON=seasonOf(nbo());
 if(SEASON)document.documentElement.classList.add('fest');
 const NYEAR=(()=>{const t=nbo();return t.slice(5)>='12-01'?+t.slice(0,4)+1:+t.slice(0,4)})();
 const NAMEHTML=[...'Adil T. Abdalla'].map(c=>'<b class="ch'+(c===' '?' sp':'')+'" data-c="'+c+'">'+(c===' '?'&nbsp;':c)+'</b>').join('');
@@ -582,6 +584,7 @@ function load(first){
     fetch('data.json?'+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()})
   ]).then(([s,d])=>{ST=s;const changed=d.generatedAt!==lastGen;lastGen=d.generatedAt;DATA=d;
     const day=nbo(),dayChanged=LASTDAY&&day!==LASTDAY;LASTDAY=day;
+    if(seasonOf(day)!==SEASON){location.reload();return}
     if(first)animate=true;
     if(first||changed||dayChanged||nextKey()!==LASTNEXT)render();else renderStatus();
   }).catch(()=>{if(DATA)return;$('statusCard').className='card status warn show';$('statusCard').innerHTML='<span class="live"></span><div>Could not load seat data. Check your connection and refresh.</div>';$('pill').className='pill-st warn';$('pillTxt').textContent='Offline'});
