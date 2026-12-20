@@ -1,7 +1,11 @@
 {
- "attemptedAt": "2026-12-20T20:37:34.727Z",
+ "attemptedAt": "2026-12-20T21:08:15.799Z",
  "ok": true,
  "failedChunks": [],
- "errors": [],
+ "errors": [
+  "[chunk 8] MBA-NBO 2026-12-29 Inter-County: page.waitForURL: Timeout 30000ms exceeded.",
+  "[chunk 20] NBO-MBA 2027-01-10 Express: results page had no trains and no \"fully booked\" notice: Book a Train Stations About Us Search Results Book a Train Your Search: FROM : Nairobi Terminus TO : Mombasa Terminus DEPARTURE DATE : Sun, Jan 10 2027 Modify S",
+  "[chunk 28] NBO-MBA 2027-01-18 Express: page.waitForURL: Timeout 30000ms exceeded."
+ ],
  "diag": []
 }
