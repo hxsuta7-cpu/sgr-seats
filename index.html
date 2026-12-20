@@ -2,102 +2,239 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#7a1426">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#5b0f1e">
 <title>SGR Booking Finder</title>
 <style>
-:root{--m:#7a1426;--o:#e8541f;--bg:#f5f2ee;--ink:#1f1f1f;--mute:#6a6a6a;--ok:#1d7a3a;--okbg:#e3f3e8;--lowbg:#fff0dc;--card:#fff;--line:#e4dfd8}
+:root{
+  --m:#7a1426;--m2:#5b0f1e;--o:#f2622a;--bg:#f6f3ef;--ink:#1d1a19;--mute:#76706b;
+  --ok:#14803c;--okbg:#e4f5ea;--okln:#b7e0c3;--low:#b45309;--lowbg:#fff1dc;--lowln:#f5d09a;
+  --card:#ffffffcc;--solid:#fff;--line:#e8e2db;--chip:#efe9e2;--sh:0 1px 2px #1d1a1912,0 8px 24px -8px #1d1a1922;
+  --r:18px;--ease:cubic-bezier(.22,1,.36,1);
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#13100f;--ink:#f3eeea;--mute:#a39b94;--ok:#4ade80;--okbg:#10321c;--okln:#1f5a32;--low:#fbbf24;--lowbg:#3a2a0b;--lowln:#6b4d10;
+  --card:#1d1917cc;--solid:#1d1917;--line:#2d2825;--chip:#2a2522;--sh:0 1px 2px #0006,0 10px 30px -10px #000a}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;font:15px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
-header{background:var(--m);color:#fff;padding:14px 16px 12px}
-header h1{margin:0;font-size:18px;letter-spacing:.2px}
-header p{margin:2px 0 0;font-size:12px;opacity:.8}
-main{max-width:680px;margin:0 auto;padding:12px}
-.card{background:var(--card);border-radius:14px;padding:12px;box-shadow:0 1px 2px #0002;margin-bottom:12px}
-.seg{display:flex;background:#ece7e1;border-radius:10px;padding:3px;gap:3px}
-.seg button{flex:1;border:0;background:transparent;padding:9px 6px;border-radius:8px;font:inherit;font-weight:600;color:var(--mute);cursor:pointer}
-.seg button.on{background:#fff;color:var(--m);box-shadow:0 1px 2px #0003}
-.lbl{font-size:11px;color:var(--mute);margin:10px 0 4px;text-transform:uppercase;letter-spacing:.5px}
+html{scroll-behavior:smooth}
+body{margin:0;font:15px/1.45 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+button,select{font:inherit;color:inherit}
+/* floating colour in the background, transform only so it stays cheap */
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.bg i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.38;will-change:transform}
+.bg i:nth-child(1){width:46vmax;height:46vmax;left:-14vmax;top:-18vmax;background:#c2410c;animation:fl1 26s ease-in-out infinite alternate}
+.bg i:nth-child(2){width:40vmax;height:40vmax;right:-12vmax;top:10vmax;background:#7a1426;animation:fl2 31s ease-in-out infinite alternate}
+.bg i:nth-child(3){width:34vmax;height:34vmax;left:30vmax;bottom:-20vmax;background:#f59e0b;opacity:.22;animation:fl1 36s ease-in-out infinite alternate-reverse}
+@keyframes fl1{to{transform:translate(8vmax,6vmax) scale(1.15)}}
+@keyframes fl2{to{transform:translate(-9vmax,5vmax) scale(.9)}}
+@media (prefers-color-scheme:dark){.bg i{opacity:.2}}
+
+.top{display:flex;align-items:center;gap:12px;padding:14px clamp(14px,3vw,32px)}
+.logo{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--m),var(--o));display:grid;place-items:center;box-shadow:0 6px 16px -4px #7a142688;animation:pop .8s var(--ease) both}
+.logo svg{width:24px;height:24px}
+.top h1{margin:0;font-size:19px;letter-spacing:-.2px;line-height:1.1}
+.top p{margin:2px 0 0;font-size:12px;color:var(--mute)}
+.top .sp{flex:1}
+.help{font-size:12px;color:var(--mute);text-decoration:none;border:1px solid var(--line);padding:6px 10px;border-radius:99px;background:var(--card);backdrop-filter:blur(8px)}
+
+.app{display:grid;grid-template-columns:330px minmax(0,1fr);gap:20px;max-width:1280px;margin:0 auto;padding:4px clamp(14px,3vw,32px) 28px;align-items:start}
+.side{position:sticky;top:14px;display:flex;flex-direction:column;gap:14px}
+.card{background:var(--card);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:var(--sh)}
+.lbl{font-size:11px;font-weight:600;color:var(--mute);margin:14px 0 6px;text-transform:uppercase;letter-spacing:.7px}
 .lbl:first-child{margin-top:0}
-.note{font-size:12px;border-radius:8px;padding:8px 10px;margin-bottom:12px}
-.fresh{background:var(--okbg)}.warn{background:#fff3cd}
-.next{border-left:5px solid var(--ok)}
-.next h3{margin:0 0 4px;font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.5px}
-.big{font-size:19px;font-weight:700}
-.meta{font-size:12px;color:var(--mute)}
-.cal-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
-.cal-h b{font-size:16px}
-.cal-h button{border:1px solid var(--line);background:#fff;border-radius:8px;width:38px;height:34px;font-size:16px;cursor:pointer}
-.cal-h button:disabled{opacity:.3}
-.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
-.dow{font-size:11px;color:var(--mute);text-align:center;padding-bottom:2px}
-.d{aspect-ratio:1/1.05;border:1px solid var(--line);border-radius:9px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font:inherit;cursor:pointer;padding:0;position:relative}
-.d span{font-weight:600;font-size:14px}
-.d small{font-size:11px;color:var(--mute)}
-.d.yes{background:var(--okbg);border-color:#b9dec5}.d.yes small{color:var(--ok);font-weight:700}
-.d.low{background:var(--lowbg);border-color:#f3cf9d}.d.low small{color:#b8590a;font-weight:700}
-.d.no{background:#f1eeea}.d.no span{color:#999}
-.d.off{background:transparent;border-style:dashed;cursor:default}.d.off span{color:#bbb}
+.more .lbl:first-child{margin-top:16px}
+
+/* route picker */
+.route{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px}
+.stn{background:var(--chip);border-radius:14px;padding:10px 12px;min-width:0}
+.stn small{display:block;font-size:10.5px;color:var(--mute);text-transform:uppercase;letter-spacing:.7px}
+.stn b{display:block;font-size:17px;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.swap{width:42px;height:42px;border-radius:50%;border:0;background:linear-gradient(135deg,var(--m),var(--o));color:#fff;cursor:pointer;display:grid;place-items:center;box-shadow:0 6px 16px -4px #7a142688;transition:transform .5s var(--ease),box-shadow .2s}
+.swap:hover{box-shadow:0 8px 20px -4px #7a1426aa}
+.swap:active{transform:scale(.9)}
+.swap svg{width:20px;height:20px;transition:transform .5s var(--ease)}
+.route.flip .swap svg{transform:rotate(180deg)}
+.route.go .stn b{animation:slide .45s var(--ease)}
+@keyframes slide{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* segmented control with a sliding thumb */
+.seg{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--chip);border-radius:12px;padding:3px}
+.seg::before{content:"";position:absolute;top:3px;bottom:3px;left:3px;width:calc((100% - 6px)/var(--n,2));transform:translateX(calc(var(--i,0)*100%));transition:transform .4s var(--ease);background:var(--solid);border-radius:9px;box-shadow:0 1px 3px #0003}
+.seg button{position:relative;z-index:1;border:0;background:transparent;padding:9px 4px;border-radius:9px;font-weight:600;font-size:13.5px;color:var(--mute);cursor:pointer;transition:color .25s}
+.seg button.on{color:var(--m)}
+@media (prefers-color-scheme:dark){.seg button.on{color:#ffb089}}
+
+.more-t{display:none;width:100%;margin-top:12px;border:1px dashed var(--line);background:transparent;border-radius:12px;padding:9px;font-weight:600;font-size:13px;color:var(--mute);cursor:pointer}
+.more-t b{color:var(--ink);font-weight:600}
+
+/* last checked */
+.status{display:flex;gap:10px;align-items:flex-start;font-size:12.5px;line-height:1.5}
+.status.warn{background:var(--lowbg);border-color:var(--lowln)}
+.live{flex:none;width:9px;height:9px;border-radius:50%;background:var(--ok);margin-top:5px;position:relative}
+.live::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid var(--ok);animation:ping 2s ease-out infinite}
+.warn .live{background:var(--low)}.warn .live::after{border-color:var(--low)}
+@keyframes ping{from{transform:scale(.4);opacity:.9}to{transform:scale(1.5);opacity:0}}
+.status small{display:block;color:var(--mute);margin-top:2px}
+
+/* hero / next available */
+.hero{position:relative;overflow:hidden;border-radius:22px;padding:22px 22px 54px;color:#fff;background:linear-gradient(120deg,#4a0b19,#7a1426 48%,#d4561d);box-shadow:0 18px 40px -16px #7a1426aa}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 90% at 90% 0,#ffffff26,transparent 60%);pointer-events:none}
+.hero h3{margin:0 0 4px;font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:1px;opacity:.8}
+.hero .big{font-size:clamp(24px,4vw,34px);font-weight:800;letter-spacing:-.6px;line-height:1.1}
+.hero .sub{margin-top:4px;font-size:13px;opacity:.85}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{background:#ffffff22;border:1px solid #ffffff2e;backdrop-filter:blur(6px);border-radius:12px;padding:6px 12px;font-size:11.5px;line-height:1.2}
+.chip b{display:block;font-size:20px;font-weight:800;letter-spacing:-.3px}
+.cta{display:inline-block;margin-top:16px;background:#fff;color:#7a1426;font-weight:700;text-decoration:none;border-radius:12px;padding:10px 16px;font-size:14px;transition:transform .25s var(--ease),box-shadow .25s}
+.cta:hover{transform:translateY(-2px);box-shadow:0 10px 20px -8px #0008}
+.rail{position:absolute;left:0;right:0;bottom:0;height:34px;overflow:hidden}
+.rail::before{content:"";position:absolute;left:0;right:0;bottom:8px;height:2px;background:repeating-linear-gradient(90deg,#ffffff88 0 14px,transparent 14px 24px);animation:sleepers 1.1s linear infinite}
+.rail svg{position:absolute;bottom:9px;left:0;width:92px;height:26px;animation:drive 12s linear infinite}
+@keyframes sleepers{to{background-position:-24px 0}}
+@keyframes drive{from{transform:translateX(-110px)}to{transform:translateX(calc(100vw))}}
+.hero.none-h{background:linear-gradient(120deg,#3a3532,#575049)}
+.hero.none-h .rail svg{animation-duration:30s}
+
+/* main blocks */
+.main{display:flex;flex-direction:column;gap:18px;min-width:0}
+.two{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:18px;align-items:start}
+.two.listmode{grid-template-columns:1fr}
+.sticky{position:sticky;top:14px}
+.cal-h{display:flex;align-items:center;justify-content:space-between;margin:14px 0 10px}
+.cal-h b{font-size:17px;letter-spacing:-.2px}
+.cal-h button{border:1px solid var(--line);background:var(--solid);border-radius:10px;width:38px;height:36px;font-size:17px;cursor:pointer;transition:transform .2s var(--ease),background .2s}
+.cal-h button:hover:not(:disabled){transform:translateY(-1px);background:var(--chip)}
+.cal-h button:disabled{opacity:.3;cursor:default}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.dow{font-size:11px;font-weight:600;color:var(--mute);text-align:center;padding-bottom:2px}
+.d{aspect-ratio:1/1.08;border:1px solid var(--line);border-radius:12px;background:var(--solid);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;padding:0;position:relative;transition:transform .25s var(--ease),box-shadow .25s,border-color .25s}
+.d.pop{animation:cell .5s var(--ease) both;animation-delay:calc(var(--i,0)*14ms)}
+@keyframes cell{from{opacity:0;transform:scale(.7) translateY(6px)}to{opacity:1;transform:none}}
+.d span{font-weight:700;font-size:14.5px}
+.d small{font-size:10.5px;color:var(--mute);margin-top:1px}
+.d:hover:not(:disabled){transform:translateY(-3px) scale(1.05);box-shadow:0 10px 18px -8px #0004;z-index:2}
+.d.yes{background:var(--okbg);border-color:var(--okln)}.d.yes small{color:var(--ok);font-weight:700}
+.d.low{background:var(--lowbg);border-color:var(--lowln)}.d.low small{color:var(--low);font-weight:700}
+.d.no{background:var(--chip);border-color:transparent}.d.no span{color:var(--mute);font-weight:500}
+.d.off{background:transparent;border-style:dashed;cursor:default}.d.off span{color:var(--mute);opacity:.5;font-weight:500}
 .d.blank{border:0;background:transparent;cursor:default}
-.d.sel{outline:2px solid var(--m);outline-offset:1px}
-.d.today span{text-decoration:underline}
-.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:11px;color:var(--mute);margin-top:8px}
-.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
-.day h2{font-size:14px;margin:0 0 8px;color:var(--m)}
-.t{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.d.sel{outline:2.5px solid var(--m);outline-offset:2px}
+@media (prefers-color-scheme:dark){.d.sel{outline-color:#ffb089}}
+.d.today::after{content:"";position:absolute;top:5px;right:5px;width:6px;height:6px;border-radius:50%;background:var(--o)}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:11px;color:var(--mute);margin-top:12px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+
+.day h2{font-size:15px;margin:0 0 6px;letter-spacing:-.2px}
+.t{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
 .t:first-of-type{border-top:0}
-.time{font-weight:700;font-size:17px}
-.sn{display:flex;gap:6px}
-.pill{min-width:76px;text-align:center;border-radius:9px;padding:5px 6px;background:#f1eeea;font-size:11px;color:var(--mute)}
-.pill b{display:block;font-size:17px;color:var(--ink)}
+.t.rise,.rise{animation:rise .6s var(--ease) both;animation-delay:calc(var(--i,0)*55ms)}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.6) rotate(-8deg)}to{opacity:1;transform:none}}
+.time{font-weight:800;font-size:19px;letter-spacing:-.4px}
+.meta{font-size:12px;color:var(--mute)}
+.sn{display:flex;gap:6px;flex:none}
+.pill{min-width:78px;text-align:center;border-radius:12px;padding:6px 8px;background:var(--chip);font-size:10.5px;color:var(--mute);text-transform:uppercase;letter-spacing:.4px;font-weight:600}
+.pill b{display:block;font-size:19px;color:var(--ink);letter-spacing:-.3px;text-transform:none}
 .pill.ok{background:var(--okbg)}.pill.ok b{color:var(--ok)}
-.pill.low{background:var(--lowbg)}.pill.low b{color:#b8590a}
-.none{padding:18px;text-align:center;color:var(--mute)}
-select{width:100%;padding:10px;border:1px solid #ccc;border-radius:8px;font:inherit;background:#fff}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-details summary{cursor:pointer;font-weight:700;color:var(--m)}
-.btn{display:block;text-align:center;padding:12px;background:var(--o);color:#fff;border-radius:10px;text-decoration:none;font-weight:600}
-footer{font-size:11px;color:var(--mute);text-align:center;padding:6px 16px 22px}
+.pill.low{background:var(--lowbg);animation:glow 2.4s ease-in-out infinite}.pill.low b{color:var(--low)}
+@keyframes glow{50%{box-shadow:0 0 0 4px #f59e0b22}}
+.none{padding:22px 10px;text-align:center;color:var(--mute)}
+.hint{display:grid;place-items:center;min-height:180px;text-align:center;color:var(--mute);gap:6px}
+.hint svg{width:34px;height:34px;opacity:.5;animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-5px)}}
+
+select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--solid);cursor:pointer}
+.ct{font-size:16px;font-weight:700;letter-spacing:-.2px}
+.note{font-size:12.5px;border-radius:12px;padding:9px 12px;margin-top:10px;background:var(--okbg);border:1px solid var(--okln)}
+.note.warn{background:var(--lowbg);border-color:var(--lowln)}
+.combo{padding:12px 0;border-top:1px solid var(--line)}
+.tag{display:inline-block;font-size:10.5px;font-weight:700;border-radius:99px;padding:2px 9px;background:var(--okbg);color:var(--ok);margin-left:6px;vertical-align:2px}
+.tag.chg{background:var(--lowbg);color:var(--low)}
+.leg{margin-top:6px;padding-left:12px;border-left:2px solid var(--line);font-size:12.5px;color:var(--mute)}
+.leg b{color:var(--ink)}
+.sect{font-size:11px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.7px;margin:14px 0 2px}
+.skel{border-radius:22px;height:170px;background:linear-gradient(100deg,var(--chip) 30%,var(--solid) 50%,var(--chip) 70%);background-size:300% 100%;animation:shim 1.4s linear infinite}
+@keyframes shim{to{background-position:-300% 0}}
+.intro{animation:rise .8s var(--ease) both;animation-delay:calc(var(--i,0)*90ms)}
+footer{font-size:11.5px;color:var(--mute);text-align:center;padding:6px 18px 30px;max-width:720px;margin:0 auto}
+
+@media (max-width:1060px){.two{grid-template-columns:1fr}.sticky{position:static}}
+@media (max-width:860px){
+  .app{grid-template-columns:1fr;gap:14px}
+  .side{position:static}
+  .more-t{display:block}
+  .more{display:none}.more.open{display:block}
+  .help{display:none}
+  .hero{padding:18px 18px 52px}
+  .t{flex-wrap:wrap}
+  .pill{min-width:70px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<header><h1>SGR Booking Finder</h1><p>Seats as shown on the official KRC booking site</p></header>
-<main>
- <div class="card">
-  <div class="lbl">Route</div>
-  <div class="seg" id="route"><button data-v="MBA-NBO" class="on">Mombasa → Nairobi</button><button data-v="NBO-MBA">Nairobi → Mombasa</button></div>
-  <div class="lbl">Seat class</div>
-  <div class="seg" id="coach"><button data-v="economy" class="on">Economy</button><button data-v="first">First Class</button><button data-v="any">Any</button></div>
-  <div class="lbl">Train type</div>
-  <div class="seg" id="type"><button data-v="all" class="on">All</button><button data-v="Express">Express</button><button data-v="Inter-County">Inter-County</button></div>
- </div>
- <div id="status"></div>
- <div id="next"></div>
- <div class="card">
-  <div class="seg" id="view"><button data-v="cal" class="on">Calendar</button><button data-v="list">List</button></div>
-  <div id="calbox" style="margin-top:12px">
-   <div class="cal-h"><button id="prev" aria-label="Previous month">‹</button><b id="mlabel"></b><button id="nextm" aria-label="Next month">›</button></div>
-   <div class="grid" id="grid"></div>
-   <div class="legend"><span><i style="background:#cfe9d7"></i>Seats</span><span><i style="background:#fbdcb0"></i>Few seats (10 or less)</span><span><i style="background:#e6e1db"></i>None found</span><span><i style="border:1px dashed #bbb"></i>Not checked</span></div>
-  </div>
-  <div id="listctl" style="display:none;margin-top:12px"><div class="seg" id="win"><button data-v="7" class="on">7 days</button><button data-v="14">14 days</button><button data-v="31">Month</button></div></div>
- </div>
- <div id="detail"></div>
+<div class="bg"><i></i><i></i><i></i></div>
 
- <div class="card">
-  <div style="font-weight:700;color:var(--m)">Inter-County: direct or with changes</div>
-  <p class="meta" style="margin:4px 0 8px">For the route chosen above. If no direct train has seats, this lists combinations of tickets that still get you there, for example Mombasa to Voi, then Voi to Nairobi. Seats are only those the KRC site showed.</p>
-  <div class="lbl">Day</div><select id="cday"></select>
-  <div id="cstatus" style="margin-top:10px"></div><div id="clist"></div>
- </div>
- <a class="btn" href="https://metickets.krc.co.ke/" target="_blank" rel="noopener">Book on the official site</a>
-</main>
-<footer>Unofficial viewer. It only repeats what the KRC site showed at the time stated, so confirm and pay on the official site. Help line: 0709 388 887.</footer>
+<header class="top">
+ <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M9 21l2-4M15 21l-2-4"/><circle cx="9" cy="14" r=".6" fill="#fff"/><circle cx="15" cy="14" r=".6" fill="#fff"/></svg></div>
+ <div><h1>SGR Booking Finder</h1><p>Seats exactly as shown on the official KRC booking site</p></div>
+ <div class="sp"></div>
+ <a class="help" href="tel:0709388887">Help line 0709 388 887</a>
+</header>
+
+<div class="app">
+ <aside class="side">
+  <div class="card intro" style="--i:1">
+   <div class="lbl">Route</div>
+   <div class="route" id="route">
+    <div class="stn"><small>From</small><b id="rfrom">Mombasa</b></div>
+    <button class="swap" id="swap" aria-label="Swap direction"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/></svg></button>
+    <div class="stn"><small>To</small><b id="rto">Nairobi</b></div>
+   </div>
+   <button class="more-t" id="moreT" type="button"><b id="sum">Economy · All trains</b> · change filters</button>
+   <div class="more" id="more">
+    <div class="lbl">Seat class</div>
+    <div class="seg" id="coach"><button data-v="economy" class="on">Economy</button><button data-v="first">First Class</button><button data-v="any">Any</button></div>
+    <div class="lbl">Train type</div>
+    <div class="seg" id="type"><button data-v="all" class="on">All</button><button data-v="Express">Express</button><button data-v="Inter-County">Inter-County</button></div>
+    <div class="lbl">View</div>
+    <div class="seg" id="view"><button data-v="cal" class="on">Calendar</button><button data-v="list">List</button></div>
+    <div id="listctl" style="display:none"><div class="lbl">Show</div><div class="seg" id="win"><button data-v="7" class="on">7 days</button><button data-v="14">14 days</button><button data-v="31">Month</button></div></div>
+   </div>
+  </div>
+  <div class="card status intro" style="--i:2" id="status"></div>
+ </aside>
+
+ <main class="main">
+  <div id="next" class="intro" style="--i:1"><div class="skel"></div></div>
+
+  <section class="two" id="two">
+   <div class="card intro" style="--i:3" id="calcard">
+    <div id="calbox">
+     <div class="cal-h" style="margin-top:0"><button id="prev" aria-label="Previous month">‹</button><b id="mlabel"></b><button id="nextm" aria-label="Next month">›</button></div>
+     <div class="grid" id="grid"></div>
+     <div class="legend"><span><i style="background:var(--okln)"></i>Seats</span><span><i style="background:var(--lowln)"></i>Few seats (10 or less)</span><span><i style="background:var(--chip)"></i>None found</span><span><i style="border:1px dashed var(--mute)"></i>Not checked</span></div>
+    </div>
+   </div>
+   <div id="detail" class="sticky"></div>
+  </section>
+
+  <div class="card intro" style="--i:4">
+   <div class="ct">Inter-County: direct or with changes</div>
+   <p class="meta" style="margin:4px 0 12px">For the route chosen. If no direct train has seats, this lists ticket combinations that still get you there, for example Mombasa to Voi, then Voi to Nairobi.</p>
+   <select id="cday"></select>
+   <div id="cstatus"></div><div id="clist"></div>
+  </div>
+ </main>
+</div>
+<footer>Unofficial viewer. It only repeats what the KRC site showed at the time stated, so confirm and pay on the official site.</footer>
+
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
 const S={route:'MBA-NBO',coach:'economy',type:'all',view:'cal',win:7,month:null,sel:null};
-let DATA=null,ST=null,SEG=null;
+let DATA=null,ST=null,SEG=null,animate=true;
+const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const nbo=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Nairobi'}).format(new Date());
 const nowMin=()=>{const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Nairobi',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());return +p[0].value*60+ +p[2].value};
 const add=(s,n)=>{const d=new Date(s+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)};
@@ -107,7 +244,12 @@ const tm=t=>{const m=/(\d+):(\d+)\s*([ap])m/i.exec(t||'');if(!m)return null;let 
 const hm=x=>{x=((x%1440)+1440)%1440;let h=Math.floor(x/60),m=x%60;return (h%12||12)+':'+String(m).padStart(2,'0')+' '+(h>=12?'pm':'am')};
 const eat=iso=>new Date(iso).toLocaleString('en-GB',{timeZone:'Africa/Nairobi',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
 const seatsOf=r=>S.coach==='economy'?r.economy:S.coach==='first'?r.first:r.economy+r.first;
-function usable(r,today){ // seats under the chosen filters, not already departed
+const RISE=i=>animate?' rise" style="--i:'+i+'':'';   // used inside class="..." so animation only plays on user actions
+const CN={'MBA-NBO':['Mombasa','Nairobi'],'NBO-MBA':['Nairobi','Mombasa']};
+const CLS={economy:'Economy',first:'First Class',any:'Any class'};
+const TYP={all:'All trains',Express:'Express','Inter-County':'Inter-County'};
+
+function usable(r,today){
   if(r.route!==S.route)return false;
   if(S.type!=='all'&&r.type!==S.type)return false;
   if(seatsOf(r)<=0)return false;
@@ -117,8 +259,18 @@ function usable(r,today){ // seats under the chosen filters, not already departe
 function range(){const c=DATA&&DATA.chunks||[];if(!c.length)return null;return{lo:c[0].lo,hi:c[c.length-1].hi,chunks:c}}
 function checkedAt(date){const c=DATA&&(DATA.chunks||[]).find(x=>date>=x.lo&&date<=x.hi);return c&&c.checkedAt}
 
+/* numbers count up when something is drawn because of a user action */
+function countUp(root){
+  if(!animate||reduced)return;
+  root.querySelectorAll('[data-n]').forEach(el=>{
+    const to=+el.dataset.n,t0=performance.now(),dur=700;
+    (function f(t){const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);el.textContent=Math.round(to*e);if(k<1)requestAnimationFrame(f)})(t0);
+  });
+}
+
 function renderStatus(){
-  if(!DATA||DATA.source!=='live'){$('status').innerHTML='<div class="note warn">No data yet. The first check has not finished.</div>';return}
+  const box=$('status');
+  if(!DATA||DATA.source!=='live'){box.className='card status warn';box.innerHTML='<span class="live"></span><div>No data yet. The first check has not finished.</div>';return}
   const t=nbo(),near=add(t,7),ch=(DATA.chunks||[]).filter(c=>c.checkedAt);
   const age=c=>(Date.now()-new Date(c.checkedAt))/60000;
   const nearC=ch.filter(c=>c.hi<=near),farC=ch.filter(c=>c.hi>near);
@@ -127,21 +279,34 @@ function renderStatus(){
   const stale=(n&&age(n)>75)||(f&&age(f)>240);
   const failed=(DATA.chunks||[]).some(c=>c.failed)||(ST&&ST.ok===false);
   const hhmm=iso=>{const d=new Date(iso),day=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Nairobi'}).format(d);const tm=d.toLocaleTimeString('en-GB',{timeZone:'Africa/Nairobi',hour:'2-digit',minute:'2-digit'});return day===t?tm:day.slice(8)+'/'+day.slice(5,7)+' '+tm};
-  let m='<b>Last checked</b> (EAT)'+(n?'<br>Up to '+dshort(near)+': '+hhmm(n.checkedAt):'')+(f?'<br>Later dates: '+hhmm(f.checkedAt):'');
-  if(failed)m+='<br><small>Some dates could not be refreshed and show older data.</small>';
-  else if(stale)m+='<br><small>Older than expected. The checker may have stopped.</small>';
-  $('status').innerHTML='<div class="note '+((stale||failed)?'warn':'fresh')+'">'+m+'</div>';
+  let m='<b>Last checked</b> (EAT)'+(n?'<br>Up to '+dshort(near)+': <b>'+hhmm(n.checkedAt)+'</b>':'')+(f?'<br>Later dates: <b>'+hhmm(f.checkedAt)+'</b>':'');
+  if(failed)m+='<small>Some dates could not be refreshed and show older data.</small>';
+  else if(stale)m+='<small>Older than expected. The checker may have stopped.</small>';
+  box.className='card status'+((stale||failed)?' warn':'');
+  box.innerHTML='<span class="live"></span><div>'+m+'</div>';
 }
-function trainRow(r){
-  const e=r.economy,f=r.first;const pill=(n,l,show)=>show?'<div class="pill '+(n>0?(n<=10?'low':'ok'):'')+'">'+l+'<b>'+n+'</b></div>':'';
-  return '<div class="t"><div><div class="time">'+r.departs+'</div><div class="meta">'+r.type+' · Train '+r.train+(r.arrives?' · arrives '+r.arrives:'')+'</div></div><div class="sn">'+
+function trainRow(r,i){
+  const e=r.economy,f=r.first;
+  const pill=(n,l,show)=>show?'<div class="pill '+(n>0?(n<=10?'low':'ok'):'')+'">'+l+'<b>'+n+'</b></div>':'';
+  return '<div class="t'+RISE(i)+'"><div><div class="time">'+r.departs+'</div><div class="meta">'+r.type+' · Train '+r.train+(r.arrives?' · arrives '+r.arrives:'')+'</div></div><div class="sn">'+
     pill(e,'Economy',S.coach!=='first')+pill(f,'First',S.coach!=='economy')+'</div></div>';
 }
+const TRAIN_SVG='<svg viewBox="0 0 92 26" fill="none"><rect x="2" y="3" width="80" height="16" rx="6" fill="#fff"/><path d="M82 3h2c4 0 7 6 7 12v4H82z" fill="#fff" opacity=".92"/><rect x="9" y="7" width="10" height="6" rx="2" fill="#7a1426"/><rect x="24" y="7" width="10" height="6" rx="2" fill="#7a1426"/><rect x="39" y="7" width="10" height="6" rx="2" fill="#7a1426"/><rect x="54" y="7" width="10" height="6" rx="2" fill="#7a1426"/><rect x="2" y="15" width="80" height="2" fill="#e8541f"/><circle cx="16" cy="21.5" r="3.2" fill="#fff"/><circle cx="34" cy="21.5" r="3.2" fill="#fff"/><circle cx="62" cy="21.5" r="3.2" fill="#fff"/><circle cx="76" cy="21.5" r="3.2" fill="#fff"/></svg>';
 function renderNext(){
   const t=nbo();let best=null;
   if(DATA)for(const r of DATA.trains){if(usable(r,t)){best=r;break}}
-  $('next').innerHTML=best?'<div class="card next"><h3>Next available</h3><div class="big">'+dshort(best.date)+', '+best.departs+'</div><div class="meta">'+best.type+' · Train '+best.train+' · Economy '+best.economy+' · First Class '+best.first+'</div></div>':
-    (DATA&&DATA.source==='live'?'<div class="card"><div class="none">No train with these seats found in the dates checked.</div></div>':'');
+  const [a,b]=CN[S.route];
+  if(!DATA){ $('next').innerHTML='<div class="skel"></div>';return }
+  if(best){
+    $('next').innerHTML='<div class="hero"><h3>Next available · '+a+' to '+b+'</h3><div class="big">'+dshort(best.date)+' at '+best.departs+'</div>'+
+      '<div class="sub">'+best.type+' · Train '+best.train+(best.arrives?' · arrives '+best.arrives:'')+'</div>'+
+      '<div class="chips"><div class="chip">Economy<b data-n="'+best.economy+'">'+best.economy+'</b></div><div class="chip">First Class<b data-n="'+best.first+'">'+best.first+'</b></div></div>'+
+      '<a class="cta" href="https://metickets.krc.co.ke/" target="_blank" rel="noopener">Book on the official site</a>'+
+      '<div class="rail">'+TRAIN_SVG+'</div></div>';
+  }else{
+    $('next').innerHTML='<div class="hero none-h"><h3>Next available · '+a+' to '+b+'</h3><div class="big">Nothing with these seats</div><div class="sub">No train with these seats was found in the dates checked. Try another class or type.</div><a class="cta" href="https://metickets.krc.co.ke/" target="_blank" rel="noopener">Open the official site</a><div class="rail">'+TRAIN_SVG+'</div></div>';
+  }
+  countUp($('next'));
 }
 function renderCal(){
   const R=range(),t=nbo();
@@ -150,7 +315,8 @@ function renderCal(){
   const [Y,M]=S.month.split('-').map(Number);
   $('mlabel').textContent=new Date(Date.UTC(Y,M-1,1)).toLocaleDateString('en-GB',{month:'long',year:'numeric',timeZone:'UTC'});
   $('prev').disabled=S.month<=t.slice(0,7);$('nextm').disabled=S.month>=R.hi.slice(0,7);
-  const count={};for(const r of DATA.trains)if(usable(r,t))count[r.date]=(count[r.date]||0)+1;
+  const count={},best={};
+  for(const r of DATA.trains)if(usable(r,t)){count[r.date]=(count[r.date]||0)+1;best[r.date]=Math.max(best[r.date]||0,seatsOf(r))}
   const first=new Date(Date.UTC(Y,M-1,1)),lead=(first.getUTCDay()+6)%7,dim=new Date(Date.UTC(Y,M,0)).getUTCDate();
   let h=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(x=>'<div class="dow">'+x+'</div>').join('');
   for(let i=0;i<lead;i++)h+='<div class="d blank"></div>';
@@ -158,8 +324,8 @@ function renderCal(){
     const iso=S.month+'-'+String(d).padStart(2,'0');
     const inR=iso>=R.lo&&iso<=R.hi&&!!checkedAt(iso);let cls='off',sm='';
     if(inR){const n=count[iso]||0;
-      if(n){const best=Math.max(...DATA.trains.filter(r=>r.date===iso&&usable(r,t)).map(seatsOf));cls=best<=10?'low':'yes';sm=n+(n===1?' train':' trains')}else{cls='no';sm='none'}}
-    h+='<button class="d '+cls+(iso===t?' today':'')+(iso===S.sel?' sel':'')+'" data-d="'+iso+'"'+(inR?'':' disabled')+'><span>'+d+'</span><small>'+sm+'</small></button>';
+      if(n){cls=best[iso]<=10?'low':'yes';sm=n+(n===1?' train':' trains')}else{cls='no';sm='none'}}
+    h+='<button class="d '+cls+(animate?' pop':'')+(iso===t?' today':'')+(iso===S.sel?' sel':'')+'" style="--i:'+(lead+d)+'" data-d="'+iso+'"'+(inR?'':' disabled')+'><span>'+d+'</span><small>'+sm+'</small></button>';
   }
   $('grid').innerHTML=h;
 }
@@ -171,39 +337,64 @@ function dayBlock(d,t){
   if(rows.length)h+=rows.map(trainRow).join('');
   else h+='<div class="none">No train with '+({economy:'Economy',first:'First Class',any:'any'}[S.coach])+' seats found on this date.</div>';
   if(all.length>rows.length&&rows.length)h+='<div class="meta">'+(all.length-rows.length)+' other train'+(all.length-rows.length>1?'s were':' was')+' listed with no seats in this class.</div>';
-  if(when)h+='<div class="meta" style="margin-top:6px">Read from the KRC site at '+eat(when)+' (EAT)</div>';
+  if(when)h+='<div class="meta" style="margin-top:8px">Read from the KRC site at '+eat(when)+' (EAT)</div>';
   return h+'</div>';
 }
 function renderDetail(){
-  if(!DATA||DATA.source!=='live'){$('detail').innerHTML='';return}
+  const box=$('detail');
+  if(!DATA||DATA.source!=='live'){box.innerHTML='';return}
   const t=nbo();let days;
-  if(S.view==='cal'){if(!S.sel){$('detail').innerHTML='<div class="card"><div class="none">Tap a day in the calendar to see its trains.</div></div>';return}days=[S.sel]}
+  if(S.view==='cal'){
+    if(!S.sel){box.innerHTML='<div class="card hint"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg><div>Pick a day in the calendar<br>to see its trains.</div></div></div>';return}
+    days=[S.sel]}
   else{const R=range();days=[];for(let i=0;i<S.win;i++){const d=add(t,i);if(R&&d>=R.lo&&d<=R.hi&&checkedAt(d))days.push(d)}}
   const withSeats=S.view==='list'?days.filter(d=>DATA.trains.some(r=>r.date===d&&usable(r,t))):days;
-  if(!withSeats.length){$('detail').innerHTML='<div class="card"><div class="none">No trains with these seats found for this period.</div></div>';return}
-  $('detail').innerHTML=withSeats.map(d=>'<div class="card">'+dayBlock(d,t)+'</div>').join('');
+  if(!withSeats.length){box.innerHTML='<div class="card"><div class="none">No trains with these seats found for this period.</div></div>';return}
+  box.innerHTML=withSeats.map((d,i)=>'<div class="card'+RISE(i)+'">'+dayBlock(d,t)+'</div>').join('<div style="height:14px"></div>');
 }
-function render(){if(typeof renderCombo==='function')try{renderCombo()}catch(e){};renderStatus();renderNext();$('calbox').style.display=S.view==='cal'?'':'none';$('listctl').style.display=S.view==='list'?'':'none';if(S.view==='cal')renderCal();renderDetail()}
+function setSeg(id,v){const el=$(id),b=[...el.children];const i=Math.max(0,b.findIndex(x=>x.dataset.v==String(v)));b.forEach((x,j)=>x.classList.toggle('on',j===i));el.style.setProperty('--n',b.length);el.style.setProperty('--i',i)}
+function render(){
+  if(typeof renderCombo==='function')try{renderCombo()}catch(e){}
+  renderStatus();renderNext();
+  $('calbox').style.display=S.view==='cal'?'':'none';$('calcard').style.display=S.view==='cal'?'':'none';
+  $('listctl').style.display=S.view==='list'?'':'none';$('two').classList.toggle('listmode',S.view==='list');
+  if(S.view==='cal')renderCal();
+  renderDetail();
+  const [a,b]=CN[S.route];$('sum').textContent=CLS[S.coach]+' · '+TYP[S.type];
+  animate=false;
+}
+function user(fn){return function(e){animate=true;fn.call(this,e)}}
+function seg(id,key,num){setSeg(id,S[key]);$(id).addEventListener('click',user(e=>{const b=e.target.closest('button');if(!b)return;S[key]=num?+b.dataset.v:b.dataset.v;setSeg(id,S[key]);render()}))}
+seg('coach','coach');seg('type','type');seg('view','view');seg('win','win',true);
+$('swap').addEventListener('click',user(()=>{
+  S.route=S.route==='MBA-NBO'?'NBO-MBA':'MBA-NBO';const [a,b]=CN[S.route],r=$('route');
+  $('rfrom').textContent=a;$('rto').textContent=b;
+  r.classList.toggle('flip');r.classList.remove('go');void r.offsetWidth;r.classList.add('go');
+  render();
+}));
+$('moreT').onclick=()=>$('more').classList.toggle('open');
+$('grid').addEventListener('click',user(e=>{const b=e.target.closest('.d[data-d]');if(!b||b.disabled)return;S.sel=b.dataset.d;render();if(matchMedia('(max-width:1060px)').matches)$('detail').scrollIntoView({behavior:'smooth',block:'nearest'})}));
+$('prev').onclick=user(()=>{const [y,m]=S.month.split('-').map(Number);S.month=new Date(Date.UTC(y,m-2,1)).toISOString().slice(0,7);render()});
+$('nextm').onclick=user(()=>{const [y,m]=S.month.split('-').map(Number);S.month=new Date(Date.UTC(y,m,1)).toISOString().slice(0,7);render()});
 
-function seg(id,key,num){$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;[...$(id).children].forEach(x=>x.classList.toggle('on',x===b));S[key]=num?+b.dataset.v:b.dataset.v;render()})}
-seg('route','route');seg('coach','coach');seg('type','type');seg('view','view');seg('win','win',true);
-$('grid').addEventListener('click',e=>{const b=e.target.closest('.d[data-d]');if(!b||b.disabled)return;S.sel=b.dataset.d;render();$('detail').scrollIntoView({behavior:'smooth',block:'nearest'})});
-$('prev').onclick=()=>{const [y,m]=S.month.split('-').map(Number);const d=new Date(Date.UTC(y,m-2,1));S.month=d.toISOString().slice(0,7);render()};
-$('nextm').onclick=()=>{const [y,m]=S.month.split('-').map(Number);const d=new Date(Date.UTC(y,m,1));S.month=d.toISOString().slice(0,7);render()};
-
-function load(){
+let lastGen=null;
+function load(first){
   fetch('status.json?'+Date.now()).then(r=>r.ok?r.json():null).catch(()=>null).then(s=>{ST=s;
-  return fetch('data.json?'+Date.now()).then(r=>r.json()).then(d=>{DATA=d;render()}).catch(()=>{$('status').innerHTML='<div class="note warn">Could not load seat data.</div>'})});
+  return fetch('data.json?'+Date.now()).then(r=>r.json()).then(d=>{
+    const changed=d.generatedAt!==lastGen;lastGen=d.generatedAt;DATA=d;
+    if(first){animate=true}
+    if(first||changed)render();else renderStatus();
+  }).catch(()=>{$('status').className='card status warn';$('status').innerHTML='<span class="live"></span><div>Could not load seat data.</div>'})});
 }
-load();setInterval(load,120000);
+load(true);setInterval(()=>load(false),120000);
 
 /* Inter-County combinations, built only from segments read on the KRC site */
 const ENDS={'MBA-NBO':['Mombasa Terminus','Nairobi Terminus'],'NBO-MBA':['Nairobi Terminus','Mombasa Terminus']};
-function initCombo(){const t=nbo();$('cday').innerHTML=[0,1,2,3].map(n=>'<option value="'+add(t,n)+'">'+dlabel(add(t,n))+'</option>').join('');$('cday').addEventListener('change',renderCombo)}
+function initCombo(){const t=nbo();$('cday').innerHTML=[0,1,2,3].map(n=>'<option value="'+add(t,n)+'">'+dlabel(add(t,n))+'</option>').join('');$('cday').addEventListener('change',user(()=>{renderCombo();animate=false}))}
 function legHtml(l,i,p){
   const nxt=p[i+1];let tail='';
   if(nxt)tail=nxt.train===l.train?' · stay on the train, buy a separate ticket':' · '+(nxt.d-l.a)+' min to change trains';
-  return '<div class="meta" style="margin-top:3px">'+l.from+' '+hm(l.d)+' → '+l.to+' '+hm(l.a)+' · Train '+l.train+' · '+l.seats+' seat'+(l.seats===1?'':'s')+tail+'</div>';
+  return '<div class="leg"><b>'+l.from+'</b> '+hm(l.d)+' → <b>'+l.to+'</b> '+hm(l.a)+' · Train '+l.train+' · '+l.seats+' seat'+(l.seats===1?'':'s')+tail+'</div>';
 }
 function renderCombo(){
   const box=$('clist'),st=$('cstatus');
@@ -212,10 +403,10 @@ function renderCombo(){
   const sh=(SEG.shards||[]).filter(x=>x.date===day&&x.checkedAt);
   const age=sh.length?(Date.now()-Math.min(...sh.map(x=>new Date(x.checkedAt))))/60000:null;
   if(!sh.length){st.innerHTML='<div class="note warn">This day has not been read yet.</div>';box.innerHTML='';return}
-  st.innerHTML='<div class="note '+(age>90?'warn':'fresh')+'">Read from the KRC site at '+eat(new Date(Math.min(...sh.map(x=>new Date(x.checkedAt)))).toISOString())+' (EAT).'+(age>90?' This is old.':'')+'</div>';
+  st.innerHTML='<div class="note'+(age>90?' warn':'')+'">Read from the KRC site at '+eat(new Date(Math.min(...sh.map(x=>new Date(x.checkedAt)))).toISOString())+' (EAT).'+(age>90?' This is old.':'')+'</div>';
   const legs=SEG.segments.filter(r=>r.date===day).map(r=>({...r,seats:coach==='first'?r.first:r.economy,d:tm(r.departs),a:tm(r.arrives)})).filter(l=>l.seats>0&&l.d!==null&&l.a!==null).map(l=>(l.a<l.d?{...l,a:l.a+1440}:l));
   const res=[];
-  (function go(station,t,path,seen,train){
+  (function go(station,t,path,seen){
     if(path.length>3)return;
     for(const l of legs){
       if(l.from!==station||seen.has(l.to))continue;
@@ -226,15 +417,16 @@ function renderCombo(){
   })(from,0,[],new Set([from]));
   const direct=res.filter(p=>p.length===1),combos=res.filter(p=>p.length>1);
   combos.sort((x,y)=>x.length-y.length||x[x.length-1].a-y[y.length-1].a);
-  const card=p=>'<div class="t" style="display:block"><div class="time">'+hm(p[0].d)+' to '+hm(p[p.length-1].a)+' <span class="meta">'+(p.length===1?'Direct':(p.length-1)+(p.length===2?' change':' changes'))+'</span></div>'+p.map((l,i)=>legHtml(l,i,p)).join('')+'</div>';
+  let n=0;
+  const card=p=>'<div class="combo'+RISE(n++)+'"><div class="time">'+hm(p[0].d)+' to '+hm(p[p.length-1].a)+'<span class="tag'+(p.length>1?' chg':'')+'">'+(p.length===1?'Direct':(p.length-1)+(p.length===2?' change':' changes'))+'</span></div>'+p.map((l,i)=>legHtml(l,i,p)).join('')+'</div>';
   let h='';
-  if(direct.length)h+='<div class="meta" style="margin:8px 0 2px"><b>Direct</b></div>'+direct.map(card).join('');
-  else h+='<div class="meta" style="margin:8px 0 2px">No direct Inter-County seats found for this day.</div>';
-  if(combos.length)h+='<div class="meta" style="margin:10px 0 2px"><b>With changes</b></div>'+combos.slice(0,12).map(card).join('');
+  if(direct.length)h+='<div class="sect">Direct</div>'+direct.map(card).join('');
+  else h+='<div class="sect">No direct Inter-County seats found for this day</div>';
+  if(combos.length)h+='<div class="sect">With changes</div>'+combos.slice(0,12).map(card).join('');
   else h+='<div class="none">No combination of Inter-County tickets with these seats was found either.</div>';
   box.innerHTML=h;
 }
-function loadCombo(){fetch('segments.json?'+Date.now()).then(r=>r.json()).then(d=>{SEG=d;renderCombo()}).catch(()=>{})}
+function loadCombo(){fetch('segments.json?'+Date.now()).then(r=>r.json()).then(d=>{if(SEG&&SEG.generatedAt===d.generatedAt)return;SEG=d;renderCombo()}).catch(()=>{})}
 initCombo();loadCombo();setInterval(loadCombo,300000);
 </script>
 </body>
