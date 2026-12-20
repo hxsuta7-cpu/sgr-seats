@@ -335,7 +335,7 @@ function renderStatus(){
   const hhmm=iso=>{const d=new Date(iso),day=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Nairobi'}).format(d);const tm=d.toLocaleTimeString('en-GB',{timeZone:'Africa/Nairobi',hour:'2-digit',minute:'2-digit'});return day===t?tm:day.slice(8)+'/'+day.slice(5,7)+' '+tm};
   let m='<b>Last checked</b> (EAT)'+(n?'<br>Up to '+dshort(near)+': <b>'+hhmm(n.checkedAt)+'</b>':'')+(f?'<br>Later dates: <b>'+hhmm(f.checkedAt)+'</b>':'');
   if(failed)m+='<small>Some dates could not be refreshed and show older data.</small>';
-  else if(stale)m+='<small>Older than expected. The checker may have stopped.</small>';
+  else if(stale)m+='<small>'+((n&&age(n)>75)?'Near dates are older than expected; a refresh is under way.':'Later dates are older than expected; a refresh is under way.')+'</small>';
   box.className='card status'+((stale||failed)?' warn':'');
   box.innerHTML='<span class="live"></span><div>'+m+'</div>';
 }
