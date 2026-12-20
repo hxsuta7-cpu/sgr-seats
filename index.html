@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#073b2e">
 <meta name="author" content="Adil T. Abdalla">
-<meta name="description" content="Find Madaraka Express (SGR) trains with open seats, read from the official KRC booking site. Developed by Adil T. Abdalla.">
+<meta name="description" content="Find Madaraka Express (SGR) trains with open seats, read from the official KRC booking site.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <title>SGR Booking Finder</title>
@@ -285,7 +285,7 @@ s.addEventListener('click',done);setTimeout(done,3900)})()</script>
 
 <header class="top">
  <div class="logo" id="logo" title="SGR Booking Finder"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M9 21l2-4M15 21l-2-4"/><circle cx="9" cy="14" r=".6" fill="#fff"/><circle cx="15" cy="14" r=".6" fill="#fff"/></svg></div>
- <div><h1>SGR Booking Finder</h1><p><span class="bits">Seats as shown on the official KRC site · </span>by <span class="sig">Adil T. Abdalla</span></p></div>
+ <div><h1>SGR Booking Finder</h1><p>Seats as shown on the official KRC booking site</p></div>
  <div class="sp"></div>
  <button class="pill-st" id="pill" type="button" aria-controls="statusCard"><span class="live"></span><span id="pillTxt">Loading</span></button>
  <a class="help" href="tel:0709388887">Help 0709 388 887</a>
@@ -331,8 +331,8 @@ s.addEventListener('click',done);setTimeout(done,3900)})()</script>
   </div>
  </main>
 </div>
-<footer>Unofficial viewer. It only repeats what the KRC site showed at the time stated, so confirm and pay on the official site. Help line 0709 388 887.<div id="by" style="margin-top:8px;cursor:default;user-select:none">Developed by <b>Adil T. Abdalla</b></div></footer>
-<div id="egg" aria-hidden="true"><div class="eg-train"></div><div class="eg-msg"><b>Safari njema!</b><span>Developed by Adil T. Abdalla</span></div></div>
+<footer>Unofficial viewer. It only repeats what the KRC site showed at the time stated, so confirm and pay on the official site. Help line 0709 388 887.</footer>
+<div id="egg" aria-hidden="true"><div class="eg-train"></div><div class="eg-msg"><b>Safari njema!</b><span>Karibu Madaraka Express</span></div></div>
 
 <script>
 "use strict";
@@ -411,17 +411,10 @@ function burst(board){
     host.appendChild(sp);setTimeout(()=>sp.remove(),950)}
 }
 function runTrain(){
-  const conv=document.querySelector('#next .conv');if(!conv)return;const board=conv.querySelector('.board');
-  board.onpointerenter=board.onclick=()=>scramble(board,260);
-  const W=conv.parentElement.clientWidth,w=conv.offsetWidth,stop=Math.max(8,Math.round((W-w)*.62));
-  if(reduced){conv.style.transform='translateX('+stop+'px)';scramble(board,0);return}
-  const dur=14000,a=conv.animate([
-    {transform:'translateX('+(-w-30)+'px)',easing:'cubic-bezier(.12,.7,.25,1)'},
-    {transform:'translateX('+stop+'px)',offset:.34},
-    {transform:'translateX('+stop+'px)',offset:.66,easing:'cubic-bezier(.55,0,.85,.35)'},
-    {transform:'translateX('+(W+30)+'px)'}],{duration:dur,fill:'both'});
-  scramble(board,dur*.27);
-  a.onfinish=()=>{if(conv.isConnected)runTrain()};
+  const conv=document.querySelector('#next .conv');if(!conv||conv._a)return;
+  const W=conv.parentElement.clientWidth,w=conv.offsetWidth;
+  if(reduced){conv.style.transform='translateX('+Math.round((W-w)*.62)+'px)';return}
+  const a=conv._a=conv.animate([{transform:'translateX('+(-w-30)+'px)'},{transform:'translateX('+(W+30)+'px)'}],{duration:Math.max(7000,W*14),iterations:Infinity});
 }
 
 /* status */
@@ -450,7 +443,7 @@ function renderNext(){
   const t=nbo(),[a,b]=CN[S.route];
   if(!DATA){$('next').innerHTML='<div class="skel"></div>';$('soon').innerHTML='';return}
   const u=upcoming(t),best=u[0],F=festHtml();
-  const rail='<div class="rail"><div class="conv">'+TRAIN_SVG+'<i class="cp"></i><span class="plate board" aria-label="Adil T. Abdalla">'+NAMEHTML+'</span></div></div>';
+  const rail='<div class="rail"><div class="conv">'+TRAIN_SVG+'</div></div>';
   const arrow='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>';
   if(best){
     $('next').innerHTML='<div class="hero">'+F.top+F.fx+'<h3>Next available · '+a+' to '+b+'</h3><div class="big">'+dshort(best.date)+' · '+nice(best.departs)+'</div>'+
@@ -598,7 +591,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden){load(fals
 (function(){const e=$('spEng'),b=$('spBoard');if(e)e.innerHTML=TRAIN_SVG;if(b){b.innerHTML=NAMEHTML;scramble(b,1900)}})();
 try{console.log("%cSGR Booking Finder%c  by Adil T. Abdalla","font:700 14px system-ui;color:#fff;background:#0b6e4f;padding:4px 8px;border-radius:6px 0 0 6px","font:600 14px system-ui;color:#0f1d19;background:#f2a516;padding:4px 8px;border-radius:0 6px 6px 0")}catch(e){}
 (function(){let n=0,t=0;const go=()=>{const now=Date.now();n=now-t<1500?n+1:1;t=now;if(n>=5){n=0;const e=$('egg');e.querySelector('.eg-train').style.backgroundImage='url("data:image/svg+xml,'+encodeURIComponent(TRAIN_SVG.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" '))+'")';e.classList.remove('on');void e.offsetWidth;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),4400)}};
-$('by').addEventListener('click',go);$('logo').addEventListener('click',go)})();
+$('logo').addEventListener('click',go)})();
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
