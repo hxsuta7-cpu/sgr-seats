@@ -1,18 +1,18 @@
 {
  "source": "live",
- "generatedAt": "2026-12-20T07:37:54.203Z",
+ "generatedAt": "2026-12-20T08:09:23.079Z",
  "chunks": [
   {
    "start": 0,
    "days": 4,
-   "checkedAt": "2026-12-20T07:37:08.492Z",
+   "checkedAt": "2026-12-20T08:09:03.333Z",
    "lo": "2026-12-20",
    "hi": "2026-12-23"
   },
   {
    "start": 4,
    "days": 4,
-   "checkedAt": "2026-12-20T07:37:22.942Z",
+   "checkedAt": "2026-12-20T08:07:17.079Z",
    "lo": "2026-12-24",
    "hi": "2026-12-27"
   },
@@ -68,7 +68,17 @@
    "departs": "04:30 PM",
    "arrives": "10:55 PM",
    "economy": 0,
-   "first": 12
+   "first": 1
+  },
+  {
+   "route": "MBA-NBO",
+   "date": "2026-12-23",
+   "type": "Express",
+   "train": "E3",
+   "departs": "10:00 PM",
+   "arrives": "03:55 AM",
+   "economy": 1,
+   "first": 0
   },
   {
    "route": "MBA-NBO",
@@ -77,7 +87,7 @@
    "train": "N1",
    "departs": "08:00 AM",
    "arrives": "02:10 PM",
-   "economy": 14,
+   "economy": 9,
    "first": 19
   },
   {
@@ -97,8 +107,8 @@
    "train": "E1",
    "departs": "03:00 PM",
    "arrives": "08:18 PM",
-   "economy": 480,
-   "first": 64
+   "economy": 477,
+   "first": 62
   },
   {
    "route": "MBA-NBO",
@@ -117,8 +127,8 @@
    "train": "N1",
    "departs": "08:00 AM",
    "arrives": "02:10 PM",
-   "economy": 55,
-   "first": 62
+   "economy": 54,
+   "first": 57
   },
   {
    "route": "NBO-MBA",
@@ -128,7 +138,7 @@
    "departs": "08:00 AM",
    "arrives": "02:00 PM",
    "economy": 0,
-   "first": 30
+   "first": 28
   },
   {
    "route": "MBA-NBO",
@@ -139,6 +149,16 @@
    "arrives": "03:55 AM",
    "economy": 737,
    "first": 145
+  },
+  {
+   "route": "NBO-MBA",
+   "date": "2026-12-25",
+   "type": "Express",
+   "train": "E4",
+   "departs": "10:00 PM",
+   "arrives": "03:45 AM",
+   "economy": 59,
+   "first": 33
   },
   {
    "route": "MBA-NBO",
@@ -158,7 +178,7 @@
    "departs": "03:00 PM",
    "arrives": "08:30 PM",
    "economy": 0,
-   "first": 11
+   "first": 10
   },
   {
    "route": "MBA-NBO",
@@ -167,7 +187,7 @@
    "train": "N1",
    "departs": "08:00 AM",
    "arrives": "02:10 PM",
-   "economy": 69,
+   "economy": 62,
    "first": 34
   },
   {
@@ -177,7 +197,7 @@
    "train": "N2",
    "departs": "08:00 AM",
    "arrives": "02:00 PM",
-   "economy": 28,
+   "economy": 22,
    "first": 0
   },
   {
@@ -187,7 +207,7 @@
    "train": "E3",
    "departs": "10:00 PM",
    "arrives": "03:55 AM",
-   "economy": 235,
+   "economy": 234,
    "first": 35
   },
   {
