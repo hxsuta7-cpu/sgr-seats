@@ -93,7 +93,7 @@ button,select{font:inherit;color:inherit}
 .conv{position:absolute;bottom:11px;left:0;display:flex;align-items:flex-end;animation:drive 12s linear infinite}
 .conv svg{width:92px;height:26px;flex:none;display:block}
 .cp{flex:none;width:12px;height:2px;margin-bottom:9px;background:#fff;transform-origin:left;animation:ext 12s linear infinite}
-.plate{flex:none;margin-bottom:6px;background:#fff;color:#7a1426;font-weight:800;font-size:12.5px;letter-spacing:-.2px;white-space:nowrap;padding:5px 11px;border-radius:9px;box-shadow:0 6px 14px -6px #0007;transform-origin:left center;animation:plate 12s linear infinite}
+.plate{flex:none;margin-bottom:6px;font-size:12.5px;white-space:nowrap;padding:5px 11px;border-radius:9px;transform-origin:left center;animation:plate 12s linear infinite}
 @keyframes ext{0%,9%{transform:scaleX(0)}15%,100%{transform:none}}
 @keyframes plate{0%,10%{opacity:0;transform:translateX(-16px) scale(.3)}17%{opacity:1;transform:translateX(0) scale(1.08)}20%,100%{opacity:1;transform:none}}
 @keyframes sleepers{to{background-position:-24px 0}}
@@ -184,9 +184,8 @@ footer{font-size:11.5px;color:var(--mute);text-align:center;padding:6px 18px 30p
 #splash .by{font-size:13px;letter-spacing:.5px;margin-top:6px;animation:rise .8s var(--ease) .4s both;opacity:.75}
 #splash .scene{position:relative;width:min(560px,92vw);height:92px;margin-top:14px;overflow:hidden}
 #splash .pull{position:absolute;left:50%;bottom:16px;display:flex;align-items:flex-end;transform:translateX(-300%);animation:pull 2.3s cubic-bezier(.12,.75,.2,1) .35s forwards;margin-left:-176px}
-#splash .car{position:relative;background:#fff;color:#7a1426;font-weight:800;font-size:clamp(17px,4vw,23px);letter-spacing:-.3px;padding:12px 20px 14px;border-radius:12px;white-space:nowrap;box-shadow:0 8px 24px -8px #0008}
-#splash .car::before,#splash .car::after{content:"";position:absolute;bottom:-6px;width:12px;height:12px;border-radius:50%;background:#f2622a;border:2px solid #fff;animation:wob .25s linear infinite alternate}
-#splash .car::before{left:18px}#splash .car::after{right:18px}
+#splash .car{position:relative;font-weight:800;font-size:clamp(17px,4vw,23px);letter-spacing:-.3px;padding:12px 20px 14px;border-radius:12px;white-space:nowrap}
+#splash .wh1,#splash .wh2{position:absolute;bottom:-6px;width:12px;height:12px;border-radius:50%;background:#f2622a;border:2px solid #fff;animation:wob .25s linear infinite alternate}
 #splash .cpl{width:14px;height:3px;background:#fff;margin-bottom:12px;flex:none}
 #splash .eng{width:128px;flex:none;margin-bottom:-6px}
 #splash .eng svg{display:block;width:100%;animation:wob .25s linear infinite alternate}
@@ -196,6 +195,17 @@ footer{font-size:11.5px;color:var(--mute);text-align:center;padding:6px 18px 30p
 @keyframes trk{to{background-position:-22px 0}}
 @keyframes sheen{to{background-position:-250% 0}}
 .sig{background:linear-gradient(100deg,var(--ink) 30%,var(--o) 50%,var(--ink) 70%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:700;animation:sheen 5s linear infinite}
+
+/* departure-board name plate: dark glass, amber letters that flip in, light sweep, flips again on hover or tap */
+.board{position:relative;overflow:hidden;background:linear-gradient(180deg,#2b1018,#12060a);border:1px solid #f59e0b66;color:#ffc15e;font-weight:800;letter-spacing:.6px;text-shadow:0 0 10px #f59e0bcc;box-shadow:0 0 0 1px #0006 inset,0 8px 22px -8px #f59e0b88;perspective:300px;cursor:pointer;display:inline-flex}
+.board::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,#ffe2a355,transparent);animation:sweep 3.2s ease-in-out infinite}
+.board::before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:#0009;z-index:2}
+.ch{display:inline-block;font-weight:800;animation:fl 12s linear infinite;animation-delay:calc(var(--k)*45ms);transform-origin:50% 50%}
+.board:hover .ch,.board:active .ch,.board.re .ch{animation:flo .55s var(--ease) both;animation-delay:calc(var(--k)*35ms)}
+@keyframes fl{0%,10%{opacity:0;transform:rotateX(90deg)}13%{opacity:1;transform:rotateX(-20deg)}15%,100%{opacity:1;transform:none}}
+@keyframes flo{0%{opacity:.2;transform:rotateX(90deg)}60%{opacity:1;transform:rotateX(-18deg)}100%{opacity:1;transform:none}}
+@keyframes sweep{0%,35%{left:-60%}75%,100%{left:130%}}
+#splash .ch{animation:flo .6s var(--ease) both;animation-delay:calc(1s + var(--k)*55ms)}
 @media (max-width:1060px){.two{grid-template-columns:1fr}.sticky{position:static}}
 @media (max-width:860px){
   .app{grid-template-columns:1fr;gap:14px}
@@ -211,7 +221,7 @@ footer{font-size:11.5px;color:var(--mute);text-align:center;padding:6px 18px 30p
 </style>
 </head>
 <body>
-<div id="splash" role="presentation"><div class="sp-in"><div class="sp-logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M9 21l2-4M15 21l-2-4"/><circle cx="9" cy="14" r=".6" fill="#fff"/><circle cx="15" cy="14" r=".6" fill="#fff"/></svg></div><h2>SGR Booking Finder</h2><div class="by">Designed and developed by</div><div class="scene"><div class="pull"><div class="eng"><svg viewBox="0 0 92 26" fill="none"><rect x="2" y="3" width="80" height="16" rx="6" fill="#fff"/><path d="M82 3h2c4 0 7 6 7 12v4H82z" fill="#fff" opacity=".92"/><rect x="9" y="7" width="10" height="6" rx="2" fill="#7a1426"/><rect x="24" y="7" width="10" height="6" rx="2" fill="#7a1426"/><rect x="39" y="7" width="10" height="6" rx="2" fill="#7a1426"/><rect x="54" y="7" width="10" height="6" rx="2" fill="#7a1426"/><rect x="2" y="15" width="80" height="2" fill="#e8541f"/><circle cx="16" cy="21.5" r="3.2" fill="#fff"/><circle cx="34" cy="21.5" r="3.2" fill="#fff"/><circle cx="62" cy="21.5" r="3.2" fill="#fff"/><circle cx="76" cy="21.5" r="3.2" fill="#fff"/></svg></div><i class="cpl"></i><div class="car">Adil T. Abdalla</div></div><div class="trk"></div></div></div></div></div>
+<div id="splash" role="presentation"><div class="sp-in"><div class="sp-logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M9 21l2-4M15 21l-2-4"/><circle cx="9" cy="14" r=".6" fill="#fff"/><circle cx="15" cy="14" r=".6" fill="#fff"/></svg></div><h2>SGR Booking Finder</h2><div class="by">Designed and developed by</div><div class="scene"><div class="pull"><div class="eng"><svg viewBox="0 0 92 26" fill="none"><rect x="2" y="3" width="80" height="16" rx="6" fill="#fff"/><path d="M82 3h2c4 0 7 6 7 12v4H82z" fill="#fff" opacity=".92"/><rect x="9" y="7" width="10" height="6" rx="2" fill="#7a1426"/><rect x="24" y="7" width="10" height="6" rx="2" fill="#7a1426"/><rect x="39" y="7" width="10" height="6" rx="2" fill="#7a1426"/><rect x="54" y="7" width="10" height="6" rx="2" fill="#7a1426"/><rect x="2" y="15" width="80" height="2" fill="#e8541f"/><circle cx="16" cy="21.5" r="3.2" fill="#fff"/><circle cx="34" cy="21.5" r="3.2" fill="#fff"/><circle cx="62" cy="21.5" r="3.2" fill="#fff"/><circle cx="76" cy="21.5" r="3.2" fill="#fff"/></svg></div><i class="cpl"></i><div class="car board" aria-label="Adil T. Abdalla"><b class="ch" style="--k:0">A</b><b class="ch" style="--k:1">d</b><b class="ch" style="--k:2">i</b><b class="ch" style="--k:3">l</b><b class="ch" style="--k:4">&nbsp;</b><b class="ch" style="--k:5">T</b><b class="ch" style="--k:6">.</b><b class="ch" style="--k:7">&nbsp;</b><b class="ch" style="--k:8">A</b><b class="ch" style="--k:9">b</b><b class="ch" style="--k:10">d</b><b class="ch" style="--k:11">a</b><b class="ch" style="--k:12">l</b><b class="ch" style="--k:13">l</b><b class="ch" style="--k:14">a</b></div></div><div class="trk"></div></div></div></div></div>
 <script>(function(){var s=document.getElementById('splash'),seen=false;try{seen=sessionStorage.getItem('sgr-splash')}catch(e){}
 if(seen||matchMedia('(prefers-reduced-motion:reduce)').matches){s.remove();return}
 var done=function(){if(s.classList.contains('out'))return;s.classList.add('out');try{sessionStorage.setItem('sgr-splash','1')}catch(e){}setTimeout(function(){s.remove()},1000)};
@@ -335,6 +345,7 @@ function trainRow(r,i){
   return '<div class="t'+RISE(i)+'"><div><div class="time">'+r.departs+'</div><div class="meta">'+r.type+' · Train '+r.train+(r.arrives?' · arrives '+r.arrives:'')+'</div></div><div class="sn">'+
     pill(e,'Economy',S.coach!=='first')+pill(f,'First',S.coach!=='economy')+'</div></div>';
 }
+const NAMEHTML=[...'Adil T. Abdalla'].map((c,i)=>'<b class="ch" style="--k:'+i+'">'+(c===' '?'&nbsp;':c)+'</b>').join('');
 const TRAIN_SVG='<svg viewBox="0 0 92 26" fill="none"><rect x="2" y="3" width="80" height="16" rx="6" fill="#fff"/><path d="M82 3h2c4 0 7 6 7 12v4H82z" fill="#fff" opacity=".92"/><rect x="9" y="7" width="10" height="6" rx="2" fill="#7a1426"/><rect x="24" y="7" width="10" height="6" rx="2" fill="#7a1426"/><rect x="39" y="7" width="10" height="6" rx="2" fill="#7a1426"/><rect x="54" y="7" width="10" height="6" rx="2" fill="#7a1426"/><rect x="2" y="15" width="80" height="2" fill="#e8541f"/><circle cx="16" cy="21.5" r="3.2" fill="#fff"/><circle cx="34" cy="21.5" r="3.2" fill="#fff"/><circle cx="62" cy="21.5" r="3.2" fill="#fff"/><circle cx="76" cy="21.5" r="3.2" fill="#fff"/></svg>';
 function renderNext(){
   const t=nbo();let best=null;
@@ -346,9 +357,9 @@ function renderNext(){
       '<div class="sub">'+best.type+' · Train '+best.train+(best.arrives?' · arrives '+best.arrives:'')+'</div>'+
       '<div class="chips"><div class="chip">Economy<b data-n="'+best.economy+'">'+best.economy+'</b></div><div class="chip">First Class<b data-n="'+best.first+'">'+best.first+'</b></div></div>'+
       '<a class="cta" href="https://metickets.krc.co.ke/" target="_blank" rel="noopener">Book on the official site</a>'+
-      '<div class="rail"><div class="conv">'+TRAIN_SVG+'<i class="cp"></i><span class="plate">Adil T. Abdalla</span></div></div></div>';
+      '<div class="rail"><div class="conv">'+TRAIN_SVG+'<i class="cp"></i><span class="plate board" aria-label="Adil T. Abdalla'+'">'+NAMEHTML+'</span></div></div></div>';
   }else{
-    $('next').innerHTML='<div class="hero none-h"><h3>Next available · '+a+' to '+b+'</h3><div class="big">Nothing with these seats</div><div class="sub">No train with these seats was found in the dates checked. Try another class or type.</div><a class="cta" href="https://metickets.krc.co.ke/" target="_blank" rel="noopener">Open the official site</a><div class="rail"><div class="conv">'+TRAIN_SVG+'<i class="cp"></i><span class="plate">Adil T. Abdalla</span></div></div></div>';
+    $('next').innerHTML='<div class="hero none-h"><h3>Next available · '+a+' to '+b+'</h3><div class="big">Nothing with these seats</div><div class="sub">No train with these seats was found in the dates checked. Try another class or type.</div><a class="cta" href="https://metickets.krc.co.ke/" target="_blank" rel="noopener">Open the official site</a><div class="rail"><div class="conv">'+TRAIN_SVG+'<i class="cp"></i><span class="plate board" aria-label="Adil T. Abdalla'+'">'+NAMEHTML+'</span></div></div></div>';
   }
   countUp($('next'));
 }
