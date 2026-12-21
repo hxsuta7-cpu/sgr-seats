@@ -1,18 +1,18 @@
 {
  "source": "live",
- "generatedAt": "2026-12-21T01:36:43.062Z",
+ "generatedAt": "2026-12-21T02:07:40.415Z",
  "chunks": [
   {
    "start": 0,
    "days": 4,
-   "checkedAt": "2026-12-21T01:36:26.833Z",
+   "checkedAt": "2026-12-21T02:07:07.504Z",
    "lo": "2026-12-21",
    "hi": "2026-12-24"
   },
   {
    "start": 4,
    "days": 4,
-   "checkedAt": "2026-12-21T01:36:24.130Z",
+   "checkedAt": "2026-12-21T02:06:34.979Z",
    "lo": "2026-12-25",
    "hi": "2026-12-28"
   },
@@ -117,7 +117,7 @@
    "train": "E3",
    "departs": "10:00 PM",
    "arrives": "03:55 AM",
-   "economy": 718,
+   "economy": 717,
    "first": 144
   },
   {
