@@ -1,6 +1,6 @@
 {
  "source": "live",
- "generatedAt": "2026-12-21T03:07:14.229Z",
+ "generatedAt": "2026-12-21T03:08:27.868Z",
  "chunks": [
   {
    "start": 0,
@@ -19,42 +19,42 @@
   {
    "start": 8,
    "days": 4,
-   "checkedAt": "2026-12-21T01:06:41.864Z",
+   "checkedAt": "2026-12-21T03:08:09.820Z",
    "lo": "2026-12-29",
    "hi": "2027-01-01"
   },
   {
    "start": 12,
    "days": 4,
-   "checkedAt": "2026-12-21T01:06:35.908Z",
+   "checkedAt": "2026-12-21T03:06:29.285Z",
    "lo": "2027-01-02",
    "hi": "2027-01-05"
   },
   {
    "start": 16,
    "days": 4,
-   "checkedAt": "2026-12-21T01:06:22.389Z",
+   "checkedAt": "2026-12-21T03:06:06.361Z",
    "lo": "2027-01-06",
    "hi": "2027-01-09"
   },
   {
    "start": 20,
    "days": 4,
-   "checkedAt": "2026-12-21T01:05:27.123Z",
+   "checkedAt": "2026-12-21T03:05:59.289Z",
    "lo": "2027-01-10",
    "hi": "2027-01-13"
   },
   {
    "start": 24,
    "days": 4,
-   "checkedAt": "2026-12-21T01:06:32.258Z",
+   "checkedAt": "2026-12-21T03:05:40.422Z",
    "lo": "2027-01-14",
    "hi": "2027-01-17"
   },
   {
    "start": 28,
    "days": 4,
-   "checkedAt": "2026-12-21T01:05:42.433Z",
+   "checkedAt": "2026-12-21T03:05:43.582Z",
    "lo": "2027-01-18",
    "hi": "2027-01-21"
   }
@@ -187,7 +187,7 @@
    "train": "E2",
    "departs": "03:00 PM",
    "arrives": "08:30 PM",
-   "economy": 169,
+   "economy": 168,
    "first": 0
   },
   {
@@ -208,7 +208,7 @@
    "departs": "08:00 AM",
    "arrives": "02:00 PM",
    "economy": 55,
-   "first": 7
+   "first": 9
   },
   {
    "route": "MBA-NBO",
@@ -407,7 +407,7 @@
    "train": "E4",
    "departs": "10:00 PM",
    "arrives": "03:45 AM",
-   "economy": 817,
+   "economy": 815,
    "first": 206
   },
   {
@@ -437,7 +437,7 @@
    "train": "E3",
    "departs": "10:00 PM",
    "arrives": "03:55 AM",
-   "economy": 174,
+   "economy": 173,
    "first": 1
   },
   {
@@ -478,7 +478,7 @@
    "departs": "08:00 AM",
    "arrives": "02:10 PM",
    "economy": 0,
-   "first": 31
+   "first": 30
   },
   {
    "route": "NBO-MBA",
