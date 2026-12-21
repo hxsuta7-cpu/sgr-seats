@@ -1,95 +1,65 @@
 {
  "source": "live",
- "generatedAt": "2026-12-21T07:41:12.950Z",
+ "generatedAt": "2026-12-21T08:07:21.420Z",
  "shards": [
   {
    "day": 0,
    "dir": "down",
    "date": "2026-12-21",
-   "checkedAt": "2026-12-21T07:36:55.613Z",
+   "checkedAt": "2026-12-21T08:06:03.548Z",
    "complete": true
   },
   {
    "day": 0,
    "dir": "up",
    "date": "2026-12-21",
-   "checkedAt": "2026-12-21T07:39:13.864Z",
+   "checkedAt": "2026-12-21T08:06:32.190Z",
    "complete": true
   },
   {
    "day": 1,
    "dir": "down",
    "date": "2026-12-22",
-   "checkedAt": "2026-12-21T07:37:56.326Z",
+   "checkedAt": "2026-12-21T08:06:30.360Z",
    "complete": true
   },
   {
    "day": 1,
    "dir": "up",
    "date": "2026-12-22",
-   "checkedAt": "2026-12-21T07:40:53.046Z",
+   "checkedAt": "2026-12-21T08:06:27.938Z",
    "complete": true
   },
   {
    "day": 2,
    "dir": "down",
    "date": "2026-12-23",
-   "checkedAt": "2026-12-21T07:37:45.052Z",
+   "checkedAt": "2026-12-21T08:06:48.585Z",
    "complete": true
   },
   {
    "day": 2,
    "dir": "up",
    "date": "2026-12-23",
-   "checkedAt": "2026-12-21T07:38:07.626Z",
+   "checkedAt": "2026-12-21T08:06:18.674Z",
    "complete": true
   },
   {
    "day": 3,
    "dir": "down",
    "date": "2026-12-24",
-   "checkedAt": "2026-12-21T07:36:38.762Z",
+   "checkedAt": "2026-12-21T08:06:31.203Z",
    "complete": true
   },
   {
    "day": 3,
    "dir": "up",
    "date": "2026-12-24",
-   "checkedAt": "2026-12-21T07:40:18.446Z",
+   "checkedAt": "2026-12-21T08:06:59.803Z",
    "complete": true
   }
  ],
  "segments": [
-  {
-   "date": "2026-12-21",
-   "from": "Mtito Andei",
-   "to": "Voi",
-   "train": "N2",
-   "departs": "10:54 AM",
-   "arrives": "12:02 PM",
-   "economy": 12,
-   "first": 16
-  },
-  {
-   "date": "2026-12-21",
-   "from": "Mtito Andei",
-   "to": "Miaseny",
-   "train": "N2",
-   "departs": "10:54 AM",
-   "arrives": "12:41 PM",
-   "economy": 3,
-   "first": 0
-  },
-  {
-   "date": "2026-12-21",
-   "from": "Mtito Andei",
-   "to": "Mariakani",
-   "train": "N2",
-   "departs": "10:54 AM",
-   "arrives": "01:27 PM",
-   "economy": 3,
-   "first": 0
-  },
   {
    "date": "2026-12-21",
    "from": "Voi",
@@ -149,6 +119,16 @@
    "arrives": "02:00 PM",
    "economy": 140,
    "first": 12
+  },
+  {
+   "date": "2026-12-21",
+   "from": "Athi River",
+   "to": "Nairobi Terminus",
+   "train": "N1",
+   "departs": "01:47 PM",
+   "arrives": "02:10 PM",
+   "economy": 126,
+   "first": 13
   },
   {
    "date": "2026-12-21",
@@ -227,7 +207,7 @@
    "train": "N2",
    "departs": "09:31 AM",
    "arrives": "10:14 AM",
-   "economy": 14,
+   "economy": 15,
    "first": 4
   },
   {
@@ -257,7 +237,7 @@
    "train": "N2",
    "departs": "10:18 AM",
    "arrives": "10:50 AM",
-   "economy": 8,
+   "economy": 9,
    "first": 4
   },
   {
@@ -267,7 +247,7 @@
    "train": "N2",
    "departs": "10:18 AM",
    "arrives": "12:02 PM",
-   "economy": 3,
+   "economy": 4,
    "first": 4
   },
   {
@@ -277,7 +257,7 @@
    "train": "N2",
    "departs": "10:54 AM",
    "arrives": "12:02 PM",
-   "economy": 35,
+   "economy": 36,
    "first": 5
   },
   {
@@ -317,7 +297,7 @@
    "train": "N2",
    "departs": "12:08 PM",
    "arrives": "12:41 PM",
-   "economy": 39,
+   "economy": 40,
    "first": 1
   },
   {
@@ -327,7 +307,7 @@
    "train": "N2",
    "departs": "12:08 PM",
    "arrives": "01:27 PM",
-   "economy": 39,
+   "economy": 40,
    "first": 1
   },
   {
@@ -347,7 +327,7 @@
    "train": "N2",
    "departs": "12:43 PM",
    "arrives": "01:27 PM",
-   "economy": 42,
+   "economy": 43,
    "first": 1
   },
   {
@@ -372,13 +352,23 @@
   },
   {
    "date": "2026-12-22",
+   "from": "Athi River",
+   "to": "Nairobi Terminus",
+   "train": "N1",
+   "departs": "01:47 PM",
+   "arrives": "02:10 PM",
+   "economy": 355,
+   "first": 21
+  },
+  {
+   "date": "2026-12-22",
    "from": "Emali",
    "to": "Nairobi Terminus",
    "train": "N1",
    "departs": "12:39 PM",
    "arrives": "02:10 PM",
    "economy": 302,
-   "first": 20
+   "first": 19
   },
   {
    "date": "2026-12-22",
@@ -388,7 +378,7 @@
    "departs": "12:39 PM",
    "arrives": "01:45 PM",
    "economy": 305,
-   "first": 22
+   "first": 21
   },
   {
    "date": "2026-12-22",
@@ -398,7 +388,7 @@
    "departs": "11:53 AM",
    "arrives": "02:10 PM",
    "economy": 206,
-   "first": 16
+   "first": 15
   },
   {
    "date": "2026-12-22",
@@ -408,7 +398,7 @@
    "departs": "11:53 AM",
    "arrives": "01:45 PM",
    "economy": 209,
-   "first": 17
+   "first": 16
   },
   {
    "date": "2026-12-22",
@@ -418,7 +408,7 @@
    "departs": "11:53 AM",
    "arrives": "12:36 PM",
    "economy": 218,
-   "first": 18
+   "first": 17
   },
   {
    "date": "2026-12-22",
@@ -428,7 +418,7 @@
    "departs": "11:21 AM",
    "arrives": "02:10 PM",
    "economy": 45,
-   "first": 7
+   "first": 6
   },
   {
    "date": "2026-12-22",
@@ -438,7 +428,7 @@
    "departs": "11:21 AM",
    "arrives": "01:45 PM",
    "economy": 46,
-   "first": 7
+   "first": 6
   },
   {
    "date": "2026-12-22",
@@ -448,7 +438,7 @@
    "departs": "11:21 AM",
    "arrives": "12:36 PM",
    "economy": 48,
-   "first": 7
+   "first": 6
   },
   {
    "date": "2026-12-22",
@@ -457,8 +447,8 @@
    "train": "N1",
    "departs": "11:21 AM",
    "arrives": "11:51 AM",
-   "economy": 54,
-   "first": 8
+   "economy": 53,
+   "first": 7
   },
   {
    "date": "2026-12-22",
@@ -468,7 +458,17 @@
    "departs": "09:55 AM",
    "arrives": "02:10 PM",
    "economy": 0,
-   "first": 5
+   "first": 4
+  },
+  {
+   "date": "2026-12-22",
+   "from": "Voi",
+   "to": "Athi River",
+   "train": "N1",
+   "departs": "09:55 AM",
+   "arrives": "01:45 PM",
+   "economy": 0,
+   "first": 4
   },
   {
    "date": "2026-12-22",
@@ -478,7 +478,7 @@
    "departs": "09:55 AM",
    "arrives": "12:36 PM",
    "economy": 0,
-   "first": 5
+   "first": 4
   },
   {
    "date": "2026-12-22",
@@ -487,8 +487,8 @@
    "train": "N1",
    "departs": "09:55 AM",
    "arrives": "11:51 AM",
-   "economy": 1,
-   "first": 5
+   "economy": 0,
+   "first": 4
   },
   {
    "date": "2026-12-22",
@@ -497,8 +497,8 @@
    "train": "N1",
    "departs": "09:55 AM",
    "arrives": "11:18 AM",
-   "economy": 10,
-   "first": 6
+   "economy": 9,
+   "first": 5
   },
   {
    "date": "2026-12-23",
@@ -657,7 +657,7 @@
    "train": "N1",
    "departs": "11:21 AM",
    "arrives": "12:36 PM",
-   "economy": 34,
+   "economy": 33,
    "first": 2
   },
   {
@@ -667,18 +667,8 @@
    "train": "N1",
    "departs": "11:21 AM",
    "arrives": "11:51 AM",
-   "economy": 37,
+   "economy": 36,
    "first": 2
-  },
-  {
-   "date": "2026-12-23",
-   "from": "Voi",
-   "to": "Nairobi Terminus",
-   "train": "N1",
-   "departs": "09:55 AM",
-   "arrives": "02:10 PM",
-   "economy": 1,
-   "first": 0
   },
   {
    "date": "2026-12-23",
@@ -697,7 +687,7 @@
    "train": "N1",
    "departs": "09:55 AM",
    "arrives": "12:36 PM",
-   "economy": 2,
+   "economy": 1,
    "first": 0
   },
   {
@@ -707,7 +697,7 @@
    "train": "N1",
    "departs": "09:55 AM",
    "arrives": "11:51 AM",
-   "economy": 3,
+   "economy": 2,
    "first": 0
   },
   {
@@ -717,7 +707,7 @@
    "train": "N1",
    "departs": "09:55 AM",
    "arrives": "11:18 AM",
-   "economy": 6,
+   "economy": 5,
    "first": 0
   },
   {
@@ -879,6 +869,16 @@
    "arrives": "02:10 PM",
    "economy": 506,
    "first": 83
+  },
+  {
+   "date": "2026-12-24",
+   "from": "Emali",
+   "to": "Nairobi Terminus",
+   "train": "N1",
+   "departs": "12:39 PM",
+   "arrives": "02:10 PM",
+   "economy": 483,
+   "first": 82
   },
   {
    "date": "2026-12-24",
