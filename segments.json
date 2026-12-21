@@ -1,61 +1,61 @@
 {
  "source": "live",
- "generatedAt": "2026-12-21T03:05:49.574Z",
+ "generatedAt": "2026-12-21T03:35:45.644Z",
  "shards": [
   {
    "day": 0,
    "dir": "down",
    "date": "2026-12-21",
-   "checkedAt": "2026-12-21T03:04:50.565Z",
+   "checkedAt": "2026-12-21T03:34:52.706Z",
    "complete": true
   },
   {
    "day": 0,
    "dir": "up",
    "date": "2026-12-21",
-   "checkedAt": "2026-12-21T03:05:20.996Z",
+   "checkedAt": "2026-12-21T03:34:50.967Z",
    "complete": true
   },
   {
    "day": 1,
    "dir": "down",
    "date": "2026-12-22",
-   "checkedAt": "2026-12-21T03:05:32.965Z",
+   "checkedAt": "2026-12-21T03:35:27.258Z",
    "complete": true
   },
   {
    "day": 1,
    "dir": "up",
    "date": "2026-12-22",
-   "checkedAt": "2026-12-21T03:05:27.956Z",
+   "checkedAt": "2026-12-21T03:35:12.140Z",
    "complete": true
   },
   {
    "day": 2,
    "dir": "down",
    "date": "2026-12-23",
-   "checkedAt": "2026-12-21T03:05:14.974Z",
+   "checkedAt": "2026-12-21T03:35:10.939Z",
    "complete": true
   },
   {
    "day": 2,
    "dir": "up",
    "date": "2026-12-23",
-   "checkedAt": "2026-12-21T03:05:30.779Z",
+   "checkedAt": "2026-12-21T03:35:15.052Z",
    "complete": true
   },
   {
    "day": 3,
    "dir": "down",
    "date": "2026-12-24",
-   "checkedAt": "2026-12-21T03:05:18.895Z",
+   "checkedAt": "2026-12-21T03:34:49.981Z",
    "complete": true
   },
   {
    "day": 3,
    "dir": "up",
    "date": "2026-12-24",
-   "checkedAt": "2026-12-21T03:05:17.789Z",
+   "checkedAt": "2026-12-21T03:35:07.488Z",
    "complete": true
   }
  ],
@@ -178,7 +178,7 @@
    "departs": "10:54 AM",
    "arrives": "12:02 PM",
    "economy": 12,
-   "first": 18
+   "first": 19
   },
   {
    "date": "2026-12-21",
@@ -379,16 +379,6 @@
    "arrives": "11:18 AM",
    "economy": 0,
    "first": 3
-  },
-  {
-   "date": "2026-12-21",
-   "from": "Miaseny",
-   "to": "Voi",
-   "train": "N1",
-   "departs": "09:14 AM",
-   "arrives": "09:49 AM",
-   "economy": 1,
-   "first": 0
   },
   {
    "date": "2026-12-21",
@@ -609,16 +599,6 @@
    "arrives": "12:36 PM",
    "economy": 217,
    "first": 21
-  },
-  {
-   "date": "2026-12-22",
-   "from": "Mtito Andei",
-   "to": "Nairobi Terminus",
-   "train": "N1",
-   "departs": "11:21 AM",
-   "arrives": "02:10 PM",
-   "economy": 45,
-   "first": 11
   },
   {
    "date": "2026-12-22",
