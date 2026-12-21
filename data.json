@@ -1,18 +1,18 @@
 {
  "source": "live",
- "generatedAt": "2026-12-21T00:06:57.787Z",
+ "generatedAt": "2026-12-21T00:37:53.016Z",
  "chunks": [
   {
    "start": 0,
    "days": 4,
-   "checkedAt": "2026-12-21T00:06:25.405Z",
+   "checkedAt": "2026-12-21T00:36:16.594Z",
    "lo": "2026-12-21",
    "hi": "2026-12-24"
   },
   {
    "start": 4,
    "days": 4,
-   "checkedAt": "2026-12-21T00:06:36.537Z",
+   "checkedAt": "2026-12-21T00:37:32.018Z",
    "lo": "2026-12-25",
    "hi": "2026-12-28"
   },
@@ -99,6 +99,16 @@
    "arrives": "08:18 PM",
    "economy": 435,
    "first": 53
+  },
+  {
+   "route": "MBA-NBO",
+   "date": "2026-12-25",
+   "type": "Express",
+   "train": "A1",
+   "departs": "04:30 PM",
+   "arrives": "10:55 PM",
+   "economy": 657,
+   "first": 0
   },
   {
    "route": "MBA-NBO",
