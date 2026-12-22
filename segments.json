@@ -1,61 +1,61 @@
 {
  "source": "live",
- "generatedAt": "2026-12-21T23:51:33.073Z",
+ "generatedAt": "2026-12-22T00:05:38.388Z",
  "shards": [
   {
    "day": 0,
    "dir": "down",
    "date": "2026-12-22",
-   "checkedAt": "2026-12-21T23:50:32.309Z",
+   "checkedAt": "2026-12-22T00:04:50.223Z",
    "complete": true
   },
   {
    "day": 0,
    "dir": "up",
    "date": "2026-12-22",
-   "checkedAt": "2026-12-21T23:50:45.025Z",
+   "checkedAt": "2026-12-22T00:04:53.614Z",
    "complete": true
   },
   {
    "day": 1,
    "dir": "down",
    "date": "2026-12-23",
-   "checkedAt": "2026-12-21T23:50:33.659Z",
+   "checkedAt": "2026-12-22T00:04:48.618Z",
    "complete": true
   },
   {
    "day": 1,
    "dir": "up",
    "date": "2026-12-23",
-   "checkedAt": "2026-12-21T23:50:28.620Z",
+   "checkedAt": "2026-12-22T00:04:55.950Z",
    "complete": true
   },
   {
    "day": 2,
    "dir": "down",
    "date": "2026-12-24",
-   "checkedAt": "2026-12-21T23:50:21.989Z",
+   "checkedAt": "2026-12-22T00:04:38.892Z",
    "complete": true
   },
   {
    "day": 2,
    "dir": "up",
    "date": "2026-12-24",
-   "checkedAt": "2026-12-21T23:51:02.975Z",
+   "checkedAt": "2026-12-22T00:05:10.070Z",
    "complete": true
   },
   {
    "day": 3,
    "dir": "down",
    "date": "2026-12-25",
-   "checkedAt": "2026-12-21T23:50:39.483Z",
+   "checkedAt": "2026-12-22T00:04:49.480Z",
    "complete": true
   },
   {
    "day": 3,
    "dir": "up",
    "date": "2026-12-25",
-   "checkedAt": "2026-12-21T23:51:11.470Z",
+   "checkedAt": "2026-12-22T00:05:19.955Z",
    "complete": true
   }
  ],
@@ -787,7 +787,7 @@
    "train": "N1",
    "departs": "01:47 PM",
    "arrives": "02:10 PM",
-   "economy": 486,
+   "economy": 485,
    "first": 76
   },
   {
@@ -797,7 +797,7 @@
    "train": "N1",
    "departs": "12:39 PM",
    "arrives": "02:10 PM",
-   "economy": 460,
+   "economy": 459,
    "first": 75
   },
   {
@@ -807,7 +807,7 @@
    "train": "N1",
    "departs": "12:39 PM",
    "arrives": "01:45 PM",
-   "economy": 462,
+   "economy": 461,
    "first": 75
   },
   {
