@@ -1,18 +1,18 @@
 {
  "source": "live",
- "generatedAt": "2026-12-22T16:37:42.460Z",
+ "generatedAt": "2026-12-22T17:08:48.978Z",
  "chunks": [
   {
    "start": 0,
    "days": 4,
-   "checkedAt": "2026-12-22T16:37:24.756Z",
+   "checkedAt": "2026-12-22T17:08:14.189Z",
    "lo": "2026-12-22",
    "hi": "2026-12-25"
   },
   {
    "start": 4,
    "days": 4,
-   "checkedAt": "2026-12-22T16:36:55.619Z",
+   "checkedAt": "2026-12-22T17:08:15.582Z",
    "lo": "2026-12-26",
    "hi": "2026-12-29"
   },
@@ -62,14 +62,14 @@
  ],
  "trains": [
   {
-   "route": "MBA-NBO",
-   "date": "2026-12-23",
-   "type": "Inter-County",
-   "train": "N1",
-   "departs": "08:00 AM",
-   "arrives": "02:10 PM",
-   "economy": 0,
-   "first": 1
+   "route": "NBO-MBA",
+   "date": "2026-12-24",
+   "type": "Express",
+   "train": "E2",
+   "departs": "03:00 PM",
+   "arrives": "08:30 PM",
+   "economy": 15,
+   "first": 0
   },
   {
    "route": "MBA-NBO",
@@ -79,7 +79,7 @@
    "departs": "04:30 PM",
    "arrives": "10:55 PM",
    "economy": 0,
-   "first": 30
+   "first": 20
   },
   {
    "route": "MBA-NBO",
@@ -98,7 +98,7 @@
    "train": "E1",
    "departs": "03:00 PM",
    "arrives": "08:18 PM",
-   "economy": 174,
+   "economy": 165,
    "first": 25
   },
   {
@@ -168,18 +168,8 @@
    "train": "E3",
    "departs": "10:00 PM",
    "arrives": "03:55 AM",
-   "economy": 0,
+   "economy": 1,
    "first": 7
-  },
-  {
-   "route": "NBO-MBA",
-   "date": "2026-12-28",
-   "type": "Express",
-   "train": "E2",
-   "departs": "03:00 PM",
-   "arrives": "08:30 PM",
-   "economy": 0,
-   "first": 1
   },
   {
    "route": "MBA-NBO",
@@ -189,7 +179,17 @@
    "departs": "04:30 PM",
    "arrives": "10:55 PM",
    "economy": 0,
-   "first": 4
+   "first": 3
+  },
+  {
+   "route": "MBA-NBO",
+   "date": "2026-12-29",
+   "type": "Express",
+   "train": "A1",
+   "departs": "04:30 PM",
+   "arrives": "10:55 PM",
+   "economy": 0,
+   "first": 31
   },
   {
    "route": "NBO-MBA",
@@ -199,7 +199,7 @@
    "departs": "09:40 AM",
    "arrives": "03:35 PM",
    "economy": 0,
-   "first": 32
+   "first": 11
   },
   {
    "route": "MBA-NBO",
