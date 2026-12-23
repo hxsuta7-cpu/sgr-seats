@@ -1,9 +1,5 @@
 {
- "attemptedAt": "2026-12-23T17:38:39.037Z",
+ "attemptedAt": "2026-12-23T18:09:09.552Z",
  "ok": true,
- "errors": [
-  "[1up] Voi>Mtito Andei 2026-12-24: page.waitForURL: Timeout 30000ms exceeded.",
-  "[2up] Miaseny>Mtito Andei 2026-12-25: page.waitForURL: Timeout 30000ms exceeded.",
-  "[3up] Mariakani>Voi 2026-12-26: results page unreadable: Book a Train Stations About Us Search Results Book a Train Your Search: FROM : Mariakani TO : Voi DEPARTURE DATE : Sat, "
- ]
+ "errors": []
 }
