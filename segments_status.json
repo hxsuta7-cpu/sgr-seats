@@ -1,8 +1,8 @@
 {
- "attemptedAt": "2026-12-23T06:09:32.875Z",
+ "attemptedAt": "2026-12-23T06:40:54.113Z",
  "ok": true,
  "errors": [
-  "[0up] Mariakani>Nairobi Terminus 2026-12-23: page.waitForURL: Timeout 30000ms exceeded.",
-  "[1up] Athi River>Nairobi Terminus 2026-12-24: page.waitForURL: Timeout 30000ms exceeded."
+  "[2up] Miaseny>Emali 2026-12-25: page.waitForURL: Timeout 30000ms exceeded.",
+  "[3up] Miaseny>Emali 2026-12-26: page.waitForURL: Timeout 30000ms exceeded."
  ]
 }
