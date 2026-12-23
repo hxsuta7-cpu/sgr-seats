@@ -1,12 +1,5 @@
 {
- "attemptedAt": "2026-12-23T10:09:14.876Z",
- "ok": false,
- "errors": [
-  "[0down] Nairobi Terminus>Athi River 2026-12-23: page.goto: net::ERR_CONNECTION_REFUSED at https://metickets.krc.co.ke/",
-  "[0down] Nairobi Terminus>Emali 2026-12-23: page.goto: net::ERR_CONNECTION_REFUSED at https://metickets.krc.co.ke/",
-  "[0down] Nairobi Terminus>Kibwezi 2026-12-23: page.goto: net::ERR_CONNECTION_REFUSED at https://metickets.krc.co.ke/",
-  "[0down] Nairobi Terminus>Mtito Andei 2026-12-23: page.goto: net::ERR_CONNECTION_REFUSED at https://metickets.krc.co.ke/",
-  "[1down] Athi River>Mombasa Terminus 2026-12-24: page.waitForURL: Timeout 30000ms exceeded.",
-  "[3up] Mtito Andei>Athi River 2026-12-26: page.waitForURL: Timeout 30000ms exceeded."
- ]
+ "attemptedAt": "2026-12-23T10:36:57.191Z",
+ "ok": true,
+ "errors": []
 }
