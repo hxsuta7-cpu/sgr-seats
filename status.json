@@ -1,7 +1,12 @@
 {
- "attemptedAt": "2026-12-23T11:39:32.409Z",
+ "attemptedAt": "2026-12-23T11:47:15.944Z",
  "ok": true,
  "failedChunks": [],
- "errors": [],
+ "errors": [
+  "[chunk 20] MBA-NBO 2027-01-12 Express: page.waitForURL: Timeout 30000ms exceeded.",
+  "[chunk 24] NBO-MBA 2027-01-18 Inter-County: page.waitForURL: Timeout 30000ms exceeded.",
+  "[chunk 24] MBA-NBO 2027-01-19 Express: page.waitForURL: Timeout 30000ms exceeded.",
+  "[chunk 28] MBA-NBO 2027-01-20 Express: page.waitForURL: Timeout 30000ms exceeded."
+ ],
  "diag": []
 }
