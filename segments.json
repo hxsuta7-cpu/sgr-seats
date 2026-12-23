@@ -1,61 +1,61 @@
 {
  "source": "live",
- "generatedAt": "2026-12-23T00:36:27.979Z",
+ "generatedAt": "2026-12-23T01:05:55.100Z",
  "shards": [
   {
    "day": 0,
    "dir": "down",
    "date": "2026-12-23",
-   "checkedAt": "2026-12-23T00:34:31.515Z",
+   "checkedAt": "2026-12-23T01:05:20.421Z",
    "complete": true
   },
   {
    "day": 0,
    "dir": "up",
    "date": "2026-12-23",
-   "checkedAt": "2026-12-23T00:34:19.599Z",
+   "checkedAt": "2026-12-23T01:05:26.976Z",
    "complete": true
   },
   {
    "day": 1,
    "dir": "down",
    "date": "2026-12-24",
-   "checkedAt": "2026-12-23T00:34:49.976Z",
+   "checkedAt": "2026-12-23T01:04:53.888Z",
    "complete": true
   },
   {
    "day": 1,
    "dir": "up",
    "date": "2026-12-24",
-   "checkedAt": "2026-12-23T00:34:40.229Z",
+   "checkedAt": "2026-12-23T01:05:38.289Z",
    "complete": true
   },
   {
    "day": 2,
    "dir": "down",
    "date": "2026-12-25",
-   "checkedAt": "2026-12-23T00:34:44.545Z",
+   "checkedAt": "2026-12-23T01:04:53.623Z",
    "complete": true
   },
   {
    "day": 2,
    "dir": "up",
    "date": "2026-12-25",
-   "checkedAt": "2026-12-23T00:35:18.989Z",
+   "checkedAt": "2026-12-23T01:05:19.362Z",
    "complete": true
   },
   {
    "day": 3,
    "dir": "down",
    "date": "2026-12-26",
-   "checkedAt": "2026-12-23T00:34:44.366Z",
+   "checkedAt": "2026-12-23T01:04:56.631Z",
    "complete": true
   },
   {
    "day": 3,
    "dir": "up",
    "date": "2026-12-26",
-   "checkedAt": "2026-12-23T00:36:09.254Z",
+   "checkedAt": "2026-12-23T01:04:52.869Z",
    "complete": true
   }
  ],
@@ -109,16 +109,6 @@
    "arrives": "02:00 PM",
    "economy": 92,
    "first": 5
-  },
-  {
-   "date": "2026-12-23",
-   "from": "Athi River",
-   "to": "Nairobi Terminus",
-   "train": "N1",
-   "departs": "01:47 PM",
-   "arrives": "02:10 PM",
-   "economy": 277,
-   "first": 2
   },
   {
    "date": "2026-12-23",
@@ -1189,16 +1179,6 @@
    "arrives": "02:00 PM",
    "economy": 77,
    "first": 5
-  },
-  {
-   "date": "2026-12-26",
-   "from": "Athi River",
-   "to": "Nairobi Terminus",
-   "train": "N1",
-   "departs": "01:47 PM",
-   "arrives": "02:10 PM",
-   "economy": 52,
-   "first": 30
   },
   {
    "date": "2026-12-26",
