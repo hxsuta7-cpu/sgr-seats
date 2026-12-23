@@ -1,7 +1,7 @@
 {
- "attemptedAt": "2026-12-23T11:39:27.649Z",
+ "attemptedAt": "2026-12-23T12:08:46.276Z",
  "ok": true,
  "errors": [
-  "[2down] Emali>Mariakani 2026-12-25: page.waitForURL: Timeout 30000ms exceeded."
+  "[2down] Voi>Mombasa Terminus 2026-12-25: page.waitForURL: Timeout 30000ms exceeded."
  ]
 }
