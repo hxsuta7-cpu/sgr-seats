@@ -1,5 +1,7 @@
 {
- "attemptedAt": "2026-12-23T05:06:47.056Z",
+ "attemptedAt": "2026-12-23T05:37:16.742Z",
  "ok": true,
- "errors": []
+ "errors": [
+  "[1up] Mariakani>Emali 2026-12-24: page.waitForURL: Timeout 30000ms exceeded."
+ ]
 }
