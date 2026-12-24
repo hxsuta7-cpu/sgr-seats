@@ -1,7 +1,5 @@
 {
- "attemptedAt": "2026-12-24T12:37:33.486Z",
+ "attemptedAt": "2026-12-24T13:11:18.664Z",
  "ok": true,
- "errors": [
-  "[0down] Athi River>Mtito Andei 2026-12-24: page.waitForURL: Timeout 30000ms exceeded."
- ]
+ "errors": []
 }
