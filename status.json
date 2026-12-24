@@ -1,24 +1,9 @@
 {
- "attemptedAt": "2026-12-24T17:38:24.989Z",
- "ok": false,
- "failedChunks": [
-  "2026-12-24 to 2026-12-27"
- ],
+ "attemptedAt": "2026-12-24T18:11:14.322Z",
+ "ok": true,
+ "failedChunks": [],
  "errors": [
-  "[chunk 0] MBA-NBO 2026-12-24 Inter-County: page.goto: net::ERR_CONNECTION_REFUSED at https://metickets.krc.co.ke/",
-  "[chunk 0] MBA-NBO 2026-12-24 Express: page.goto: net::ERR_CONNECTION_REFUSED at https://metickets.krc.co.ke/",
-  "[chunk 0] NBO-MBA 2026-12-24 Inter-County: page.goto: net::ERR_CONNECTION_REFUSED at https://metickets.krc.co.ke/",
-  "[chunk 0] NBO-MBA 2026-12-24 Express: page.goto: net::ERR_CONNECTION_REFUSED at https://metickets.krc.co.ke/",
-  "[chunk 4] NBO-MBA 2026-12-29 Express: page.waitForURL: Timeout 30000ms exceeded."
+  "[chunk 0] NBO-MBA 2026-12-25 Inter-County: page.waitForURL: Timeout 30000ms exceeded."
  ],
- "diag": [
-  {
-   "chunk": 0,
-   "firstError": "MBA-NBO 2026-12-24 Inter-County: page.goto: net::ERR_CONNECTION_REFUSED at https://metickets.krc.co.ke/",
-   "samples": [],
-   "url": "chrome-error://chromewebdata/",
-   "title": "",
-   "body": ""
-  }
- ]
+ "diag": []
 }
