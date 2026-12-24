@@ -1,9 +1,5 @@
 {
- "attemptedAt": "2026-12-24T08:47:11.378Z",
+ "attemptedAt": "2026-12-24T09:06:45.692Z",
  "ok": true,
- "errors": [
-  "[2down] Nairobi Terminus>Mtito Andei 2026-12-26: page.waitForURL: Timeout 30000ms exceeded.",
-  "[2up] Mtito Andei>Kibwezi 2026-12-26: page.waitForURL: Timeout 30000ms exceeded.",
-  "[3down] Kibwezi>Miaseny 2026-12-27: page.waitForURL: Timeout 30000ms exceeded."
- ]
+ "errors": []
 }
