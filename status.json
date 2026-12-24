@@ -1,9 +1,7 @@
 {
- "attemptedAt": "2026-12-24T06:20:46.423Z",
- "ok": false,
- "failedChunks": [
-  "2026-12-24 to 2026-12-27"
- ],
+ "attemptedAt": "2026-12-24T06:39:01.093Z",
+ "ok": true,
+ "failedChunks": [],
  "errors": [],
  "diag": []
 }
