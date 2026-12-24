@@ -1,5 +1,7 @@
 {
- "attemptedAt": "2026-12-24T04:37:05.800Z",
- "ok": true,
- "errors": []
+ "attemptedAt": "2026-12-24T05:20:49.558Z",
+ "ok": false,
+ "errors": [
+  "[3up] Mombasa Terminus>Mtito Andei 2026-12-27: page.waitForURL: Timeout 30000ms exceeded."
+ ]
 }
