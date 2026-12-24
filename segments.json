@@ -1,61 +1,61 @@
 {
  "source": "live",
- "generatedAt": "2026-12-24T22:36:07.574Z",
+ "generatedAt": "2026-12-24T23:06:31.498Z",
  "shards": [
   {
    "day": 0,
    "dir": "down",
    "date": "2026-12-25",
-   "checkedAt": "2026-12-24T22:34:49.282Z",
+   "checkedAt": "2026-12-24T23:05:09.697Z",
    "complete": true
   },
   {
    "day": 0,
    "dir": "up",
    "date": "2026-12-25",
-   "checkedAt": "2026-12-24T22:35:46.032Z",
+   "checkedAt": "2026-12-24T23:04:40.093Z",
    "complete": true
   },
   {
    "day": 1,
    "dir": "down",
    "date": "2026-12-26",
-   "checkedAt": "2026-12-24T22:34:47.491Z",
+   "checkedAt": "2026-12-24T23:04:57.309Z",
    "complete": true
   },
   {
    "day": 1,
    "dir": "up",
    "date": "2026-12-26",
-   "checkedAt": "2026-12-24T22:34:50.580Z",
+   "checkedAt": "2026-12-24T23:06:03.237Z",
    "complete": true
   },
   {
    "day": 2,
    "dir": "down",
    "date": "2026-12-27",
-   "checkedAt": "2026-12-24T22:34:37.144Z",
+   "checkedAt": "2026-12-24T23:05:18.916Z",
    "complete": true
   },
   {
    "day": 2,
    "dir": "up",
    "date": "2026-12-27",
-   "checkedAt": "2026-12-24T22:35:26.147Z",
+   "checkedAt": "2026-12-24T23:06:02.426Z",
    "complete": true
   },
   {
    "day": 3,
    "dir": "down",
    "date": "2026-12-28",
-   "checkedAt": "2026-12-24T22:34:36.727Z",
+   "checkedAt": "2026-12-24T23:05:46.954Z",
    "complete": true
   },
   {
    "day": 3,
    "dir": "up",
    "date": "2026-12-28",
-   "checkedAt": "2026-12-24T22:34:29.878Z",
+   "checkedAt": "2026-12-24T23:06:06.290Z",
    "complete": true
   }
  ],
@@ -837,7 +837,7 @@
    "train": "N1",
    "departs": "01:47 PM",
    "arrives": "02:10 PM",
-   "economy": 39,
+   "economy": 40,
    "first": 13
   },
   {
@@ -847,7 +847,7 @@
    "train": "N1",
    "departs": "12:39 PM",
    "arrives": "02:10 PM",
-   "economy": 8,
+   "economy": 9,
    "first": 1
   },
   {
@@ -857,7 +857,7 @@
    "train": "N1",
    "departs": "12:39 PM",
    "arrives": "01:45 PM",
-   "economy": 10,
+   "economy": 11,
    "first": 2
   },
   {
