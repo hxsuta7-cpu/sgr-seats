@@ -1,61 +1,61 @@
 {
  "source": "live",
- "generatedAt": "2026-12-25T02:38:29.441Z",
+ "generatedAt": "2026-12-25T03:05:58.486Z",
  "shards": [
   {
    "day": 0,
    "dir": "down",
    "date": "2026-12-25",
-   "checkedAt": "2026-12-25T02:34:38.426Z",
+   "checkedAt": "2026-12-25T03:05:26.324Z",
    "complete": true
   },
   {
    "day": 0,
    "dir": "up",
    "date": "2026-12-25",
-   "checkedAt": "2026-12-25T02:35:24.930Z",
+   "checkedAt": "2026-12-25T03:05:22.614Z",
    "complete": true
   },
   {
    "day": 1,
    "dir": "down",
    "date": "2026-12-26",
-   "checkedAt": "2026-12-25T02:34:38.584Z",
+   "checkedAt": "2026-12-25T03:04:45.743Z",
    "complete": true
   },
   {
    "day": 1,
    "dir": "up",
    "date": "2026-12-26",
-   "checkedAt": "2026-12-25T02:35:43.725Z",
+   "checkedAt": "2026-12-25T03:05:19.558Z",
    "complete": true
   },
   {
    "day": 2,
    "dir": "down",
    "date": "2026-12-27",
-   "checkedAt": "2026-12-25T02:38:11.501Z",
+   "checkedAt": "2026-12-25T03:05:26.562Z",
    "complete": true
   },
   {
    "day": 2,
    "dir": "up",
    "date": "2026-12-27",
-   "checkedAt": "2026-12-25T02:35:26.047Z",
+   "checkedAt": "2026-12-25T03:05:06.435Z",
    "complete": true
   },
   {
    "day": 3,
    "dir": "down",
    "date": "2026-12-28",
-   "checkedAt": "2026-12-25T02:35:20.800Z",
+   "checkedAt": "2026-12-25T03:04:43.030Z",
    "complete": true
   },
   {
    "day": 3,
    "dir": "up",
    "date": "2026-12-28",
-   "checkedAt": "2026-12-25T02:34:34.220Z",
+   "checkedAt": "2026-12-25T03:05:32.652Z",
    "complete": true
   }
  ],
@@ -309,16 +309,6 @@
    "arrives": "02:00 PM",
    "economy": 36,
    "first": 30
-  },
-  {
-   "date": "2026-12-25",
-   "from": "Mtito Andei",
-   "to": "Voi",
-   "train": "N2",
-   "departs": "10:54 AM",
-   "arrives": "12:02 PM",
-   "economy": 126,
-   "first": 41
   },
   {
    "date": "2026-12-25",
