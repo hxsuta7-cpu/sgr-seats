@@ -1,18 +1,18 @@
 {
  "source": "live",
- "generatedAt": "2026-12-25T15:08:21.792Z",
+ "generatedAt": "2026-12-25T15:37:19.691Z",
  "chunks": [
   {
    "start": 0,
    "days": 4,
-   "checkedAt": "2026-12-25T15:07:00.925Z",
+   "checkedAt": "2026-12-25T15:37:00.045Z",
    "lo": "2026-12-25",
    "hi": "2026-12-28"
   },
   {
    "start": 4,
    "days": 4,
-   "checkedAt": "2026-12-25T15:08:03.739Z",
+   "checkedAt": "2026-12-25T15:36:31.455Z",
    "lo": "2026-12-29",
    "hi": "2027-01-01"
   },
@@ -71,13 +71,13 @@
    "first": 129
   },
   {
-   "route": "NBO-MBA",
-   "date": "2026-12-29",
-   "type": "Inter-County",
-   "train": "N2",
-   "departs": "08:00 AM",
-   "arrives": "02:00 PM",
-   "economy": 2,
+   "route": "MBA-NBO",
+   "date": "2026-12-28",
+   "type": "Express",
+   "train": "A1",
+   "departs": "04:30 PM",
+   "arrives": "10:55 PM",
+   "economy": 1,
    "first": 0
   },
   {
@@ -87,18 +87,28 @@
    "train": "E1",
    "departs": "03:00 PM",
    "arrives": "08:18 PM",
-   "economy": 3,
+   "economy": 1,
+   "first": 0
+  },
+  {
+   "route": "MBA-NBO",
+   "date": "2026-12-31",
+   "type": "Express",
+   "train": "A1",
+   "departs": "04:30 PM",
+   "arrives": "10:55 PM",
+   "economy": 2,
    "first": 0
   },
   {
    "route": "NBO-MBA",
    "date": "2026-12-31",
-   "type": "Express",
-   "train": "A2",
-   "departs": "09:40 AM",
-   "arrives": "03:35 PM",
+   "type": "Inter-County",
+   "train": "N2",
+   "departs": "08:00 AM",
+   "arrives": "02:00 PM",
    "economy": 0,
-   "first": 1
+   "first": 4
   },
   {
    "route": "MBA-NBO",
@@ -107,7 +117,7 @@
    "train": "E3",
    "departs": "10:00 PM",
    "arrives": "03:55 AM",
-   "economy": 255,
+   "economy": 246,
    "first": 88
   },
   {
@@ -117,8 +127,8 @@
    "train": "E4",
    "departs": "10:00 PM",
    "arrives": "03:45 AM",
-   "economy": 476,
-   "first": 190
+   "economy": 475,
+   "first": 189
   },
   {
    "route": "MBA-NBO",
@@ -147,7 +157,7 @@
    "train": "N2",
    "departs": "08:00 AM",
    "arrives": "02:00 PM",
-   "economy": 495,
+   "economy": 492,
    "first": 0
   },
   {
@@ -157,8 +167,8 @@
    "train": "A2",
    "departs": "09:40 AM",
    "arrives": "03:35 PM",
-   "economy": 608,
-   "first": 73
+   "economy": 598,
+   "first": 58
   },
   {
    "route": "NBO-MBA",
