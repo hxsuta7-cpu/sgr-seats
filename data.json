@@ -1,6 +1,6 @@
 {
  "source": "live",
- "generatedAt": "2026-12-25T03:07:18.334Z",
+ "generatedAt": "2026-12-25T03:07:25.029Z",
  "chunks": [
   {
    "start": 0,
@@ -19,42 +19,42 @@
   {
    "start": 8,
    "days": 4,
-   "checkedAt": "2026-12-25T01:06:12.943Z",
+   "checkedAt": "2026-12-25T03:06:08.825Z",
    "lo": "2027-01-02",
    "hi": "2027-01-05"
   },
   {
    "start": 12,
    "days": 4,
-   "checkedAt": "2026-12-25T01:06:05.648Z",
+   "checkedAt": "2026-12-25T03:05:34.513Z",
    "lo": "2027-01-06",
    "hi": "2027-01-09"
   },
   {
    "start": 16,
    "days": 4,
-   "checkedAt": "2026-12-25T01:05:34.175Z",
+   "checkedAt": "2026-12-25T03:05:24.029Z",
    "lo": "2027-01-10",
    "hi": "2027-01-13"
   },
   {
    "start": 20,
    "days": 4,
-   "checkedAt": "2026-12-25T01:05:55.979Z",
+   "checkedAt": "2026-12-25T03:05:50.608Z",
    "lo": "2027-01-14",
    "hi": "2027-01-17"
   },
   {
    "start": 24,
    "days": 4,
-   "checkedAt": "2026-12-25T01:05:49.167Z",
+   "checkedAt": "2026-12-25T03:05:55.775Z",
    "lo": "2027-01-18",
    "hi": "2027-01-21"
   },
   {
    "start": 28,
    "days": 4,
-   "checkedAt": "2026-12-25T01:05:56.745Z",
+   "checkedAt": "2026-12-25T03:06:45.947Z",
    "lo": "2027-01-22",
    "hi": "2027-01-25"
   }
@@ -197,7 +197,7 @@
    "train": "E4",
    "departs": "10:00 PM",
    "arrives": "03:45 AM",
-   "economy": 442,
+   "economy": 436,
    "first": 140
   },
   {
@@ -237,7 +237,7 @@
    "train": "N2",
    "departs": "08:00 AM",
    "arrives": "02:00 PM",
-   "economy": 454,
+   "economy": 451,
    "first": 0
   },
   {
@@ -297,7 +297,7 @@
    "train": "E1",
    "departs": "03:00 PM",
    "arrives": "08:18 PM",
-   "economy": 123,
+   "economy": 119,
    "first": 0
   },
   {
@@ -327,7 +327,7 @@
    "train": "E3",
    "departs": "10:00 PM",
    "arrives": "03:55 AM",
-   "economy": 641,
+   "economy": 636,
    "first": 136
   },
   {
@@ -1307,7 +1307,7 @@
    "train": "N2",
    "departs": "08:00 AM",
    "arrives": "02:00 PM",
-   "economy": 810,
+   "economy": 809,
    "first": 126
   },
   {
