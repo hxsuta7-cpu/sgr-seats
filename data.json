@@ -1,18 +1,18 @@
 {
  "source": "live",
- "generatedAt": "2026-12-25T15:57:43.500Z",
+ "generatedAt": "2026-12-25T16:07:40.296Z",
  "chunks": [
   {
    "start": 0,
    "days": 4,
-   "checkedAt": "2026-12-25T15:37:00.045Z",
+   "checkedAt": "2026-12-25T16:07:25.393Z",
    "lo": "2026-12-25",
    "hi": "2026-12-28"
   },
   {
    "start": 4,
    "days": 4,
-   "checkedAt": "2026-12-25T15:36:31.455Z",
+   "checkedAt": "2026-12-25T16:07:24.345Z",
    "lo": "2026-12-29",
    "hi": "2027-01-01"
   },
@@ -67,28 +67,18 @@
    "train": "E3",
    "departs": "10:00 PM",
    "arrives": "03:55 AM",
-   "economy": 271,
+   "economy": 265,
    "first": 129
   },
   {
-   "route": "MBA-NBO",
-   "date": "2026-12-28",
+   "route": "NBO-MBA",
+   "date": "2026-12-25",
    "type": "Express",
-   "train": "A1",
-   "departs": "04:30 PM",
-   "arrives": "10:55 PM",
-   "economy": 1,
-   "first": 0
-  },
-  {
-   "route": "MBA-NBO",
-   "date": "2026-12-31",
-   "type": "Express",
-   "train": "E1",
-   "departs": "03:00 PM",
-   "arrives": "08:18 PM",
-   "economy": 1,
-   "first": 0
+   "train": "E4",
+   "departs": "10:00 PM",
+   "arrives": "03:45 AM",
+   "economy": 0,
+   "first": 7
   },
   {
    "route": "MBA-NBO",
@@ -97,7 +87,7 @@
    "train": "A1",
    "departs": "04:30 PM",
    "arrives": "10:55 PM",
-   "economy": 2,
+   "economy": 1,
    "first": 0
   },
   {
@@ -108,7 +98,7 @@
    "departs": "08:00 AM",
    "arrives": "02:00 PM",
    "economy": 0,
-   "first": 4
+   "first": 2
   },
   {
    "route": "MBA-NBO",
@@ -117,7 +107,7 @@
    "train": "E3",
    "departs": "10:00 PM",
    "arrives": "03:55 AM",
-   "economy": 246,
+   "economy": 245,
    "first": 88
   },
   {
@@ -127,8 +117,8 @@
    "train": "E4",
    "departs": "10:00 PM",
    "arrives": "03:45 AM",
-   "economy": 475,
-   "first": 189
+   "economy": 476,
+   "first": 182
   },
   {
    "route": "MBA-NBO",
@@ -148,7 +138,7 @@
    "departs": "03:00 PM",
    "arrives": "08:30 PM",
    "economy": 485,
-   "first": 34
+   "first": 33
   },
   {
    "route": "NBO-MBA",
@@ -168,7 +158,7 @@
    "departs": "09:40 AM",
    "arrives": "03:35 PM",
    "economy": 598,
-   "first": 58
+   "first": 67
   },
   {
    "route": "NBO-MBA",
