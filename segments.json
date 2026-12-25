@@ -1,61 +1,61 @@
 {
  "source": "live",
- "generatedAt": "2026-12-25T11:36:12.061Z",
+ "generatedAt": "2026-12-25T12:06:44.924Z",
  "shards": [
   {
    "day": 0,
    "dir": "down",
    "date": "2026-12-25",
-   "checkedAt": "2026-12-25T11:35:45.805Z",
+   "checkedAt": "2026-12-25T12:06:05.911Z",
    "complete": true
   },
   {
    "day": 0,
    "dir": "up",
    "date": "2026-12-25",
-   "checkedAt": "2026-12-25T11:35:18.145Z",
+   "checkedAt": "2026-12-25T12:04:50.295Z",
    "complete": true
   },
   {
    "day": 1,
    "dir": "down",
    "date": "2026-12-26",
-   "checkedAt": "2026-12-25T11:35:01.494Z",
+   "checkedAt": "2026-12-25T12:05:23.517Z",
    "complete": true
   },
   {
    "day": 1,
    "dir": "up",
    "date": "2026-12-26",
-   "checkedAt": "2026-12-25T11:35:54.786Z",
+   "checkedAt": "2026-12-25T12:06:01.579Z",
    "complete": true
   },
   {
    "day": 2,
    "dir": "down",
    "date": "2026-12-27",
-   "checkedAt": "2026-12-25T11:34:47.443Z",
+   "checkedAt": "2026-12-25T12:05:24.833Z",
    "complete": true
   },
   {
    "day": 2,
    "dir": "up",
    "date": "2026-12-27",
-   "checkedAt": "2026-12-25T11:35:19.609Z",
+   "checkedAt": "2026-12-25T12:06:27.466Z",
    "complete": true
   },
   {
    "day": 3,
    "dir": "down",
    "date": "2026-12-28",
-   "checkedAt": "2026-12-25T11:35:15.459Z",
+   "checkedAt": "2026-12-25T12:04:31.187Z",
    "complete": true
   },
   {
    "day": 3,
    "dir": "up",
    "date": "2026-12-28",
-   "checkedAt": "2026-12-25T11:35:21.750Z",
+   "checkedAt": "2026-12-25T12:05:09.144Z",
    "complete": true
   }
  ],
@@ -68,6 +68,26 @@
    "departs": "09:31 AM",
    "arrives": "10:14 AM",
    "economy": 11,
+   "first": 0
+  },
+  {
+   "date": "2026-12-26",
+   "from": "Emali",
+   "to": "Voi",
+   "train": "N2",
+   "departs": "09:31 AM",
+   "arrives": "12:02 PM",
+   "economy": 1,
+   "first": 0
+  },
+  {
+   "date": "2026-12-26",
+   "from": "Emali",
+   "to": "Miaseny",
+   "train": "N2",
+   "departs": "09:31 AM",
+   "arrives": "12:41 PM",
+   "economy": 1,
    "first": 0
   },
   {
@@ -99,16 +119,6 @@
    "arrives": "12:02 PM",
    "economy": 8,
    "first": 4
-  },
-  {
-   "date": "2026-12-26",
-   "from": "Voi",
-   "to": "Miaseny",
-   "train": "N2",
-   "departs": "12:08 PM",
-   "arrives": "12:41 PM",
-   "economy": 1,
-   "first": 0
   },
   {
    "date": "2026-12-26",
