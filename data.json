@@ -1,18 +1,18 @@
 {
  "source": "live",
- "generatedAt": "2026-12-25T21:28:10.731Z",
+ "generatedAt": "2026-12-25T21:37:35.242Z",
  "chunks": [
   {
    "start": 0,
    "days": 4,
-   "checkedAt": "2026-12-25T21:07:23.234Z",
+   "checkedAt": "2026-12-25T21:37:15.202Z",
    "lo": "2026-12-26",
    "hi": "2026-12-29"
   },
   {
    "start": 4,
    "days": 4,
-   "checkedAt": "2026-12-25T21:08:44.241Z",
+   "checkedAt": "2026-12-25T21:36:30.316Z",
    "lo": "2026-12-30",
    "hi": "2027-01-02"
   },
@@ -61,16 +61,6 @@
  ],
  "trains": [
   {
-   "route": "MBA-NBO",
-   "date": "2026-12-26",
-   "type": "Express",
-   "train": "E1",
-   "departs": "03:00 PM",
-   "arrives": "08:18 PM",
-   "economy": 7,
-   "first": 0
-  },
-  {
    "route": "NBO-MBA",
    "date": "2026-12-26",
    "type": "Express",
@@ -78,7 +68,7 @@
    "departs": "03:00 PM",
    "arrives": "08:30 PM",
    "economy": 0,
-   "first": 17
+   "first": 13
   },
   {
    "route": "MBA-NBO",
@@ -101,16 +91,6 @@
    "first": 8
   },
   {
-   "route": "NBO-MBA",
-   "date": "2026-12-26",
-   "type": "Inter-County",
-   "train": "N2",
-   "departs": "08:00 AM",
-   "arrives": "02:00 PM",
-   "economy": 0,
-   "first": 1
-  },
-  {
    "route": "MBA-NBO",
    "date": "2026-12-26",
    "type": "Express",
@@ -118,7 +98,7 @@
    "departs": "10:00 PM",
    "arrives": "03:55 AM",
    "economy": 0,
-   "first": 9
+   "first": 7
   },
   {
    "route": "NBO-MBA",
@@ -128,7 +108,7 @@
    "departs": "10:00 PM",
    "arrives": "03:45 AM",
    "economy": 0,
-   "first": 5
+   "first": 4
   },
   {
    "route": "MBA-NBO",
@@ -137,7 +117,7 @@
    "train": "E3",
    "departs": "10:00 PM",
    "arrives": "03:55 AM",
-   "economy": 199,
+   "economy": 191,
    "first": 79
   },
   {
@@ -147,7 +127,7 @@
    "train": "E4",
    "departs": "10:00 PM",
    "arrives": "03:45 AM",
-   "economy": 450,
+   "economy": 451,
    "first": 182
   },
   {
@@ -177,7 +157,7 @@
    "train": "A2",
    "departs": "09:40 AM",
    "arrives": "03:35 PM",
-   "economy": 590,
+   "economy": 577,
    "first": 69
   },
   {
