@@ -1,61 +1,61 @@
 {
  "source": "live",
- "generatedAt": "2026-12-25T23:06:18.241Z",
+ "generatedAt": "2026-12-25T23:37:01.309Z",
  "shards": [
   {
    "day": 0,
    "dir": "down",
    "date": "2026-12-26",
-   "checkedAt": "2026-12-25T23:04:40.609Z",
+   "checkedAt": "2026-12-25T23:35:12.253Z",
    "complete": true
   },
   {
    "day": 0,
    "dir": "up",
    "date": "2026-12-26",
-   "checkedAt": "2026-12-25T23:06:00.398Z",
+   "checkedAt": "2026-12-25T23:35:49.663Z",
    "complete": true
   },
   {
    "day": 1,
    "dir": "down",
    "date": "2026-12-27",
-   "checkedAt": "2026-12-25T23:04:54.701Z",
+   "checkedAt": "2026-12-25T23:34:48.412Z",
    "complete": true
   },
   {
    "day": 1,
    "dir": "up",
    "date": "2026-12-27",
-   "checkedAt": "2026-12-25T23:04:38.691Z",
+   "checkedAt": "2026-12-25T23:36:42.445Z",
    "complete": true
   },
   {
    "day": 2,
    "dir": "down",
    "date": "2026-12-28",
-   "checkedAt": "2026-12-25T23:04:32.799Z",
+   "checkedAt": "2026-12-25T23:35:11.582Z",
    "complete": true
   },
   {
    "day": 2,
    "dir": "up",
    "date": "2026-12-28",
-   "checkedAt": "2026-12-25T23:05:29.626Z",
+   "checkedAt": "2026-12-25T23:35:22.977Z",
    "complete": true
   },
   {
    "day": 3,
    "dir": "down",
    "date": "2026-12-29",
-   "checkedAt": "2026-12-25T23:04:45.747Z",
+   "checkedAt": "2026-12-25T23:34:39.173Z",
    "complete": true
   },
   {
    "day": 3,
    "dir": "up",
    "date": "2026-12-29",
-   "checkedAt": "2026-12-25T23:04:44.402Z",
+   "checkedAt": "2026-12-25T23:35:20.737Z",
    "complete": true
   }
  ],
@@ -237,7 +237,7 @@
    "train": "N2",
    "departs": "10:18 AM",
    "arrives": "10:50 AM",
-   "economy": 3,
+   "economy": 2,
    "first": 5
   },
   {
@@ -247,7 +247,7 @@
    "train": "N2",
    "departs": "10:18 AM",
    "arrives": "12:02 PM",
-   "economy": 2,
+   "economy": 1,
    "first": 5
   },
   {
@@ -287,7 +287,7 @@
    "train": "N2",
    "departs": "10:54 AM",
    "arrives": "12:02 PM",
-   "economy": 8,
+   "economy": 7,
    "first": 13
   },
   {
