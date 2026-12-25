@@ -1,5 +1,10 @@
 {
- "attemptedAt": "2026-12-25T13:37:01.119Z",
- "ok": true,
- "errors": []
+ "attemptedAt": "2026-12-25T14:06:40.107Z",
+ "ok": false,
+ "errors": [
+  "[2up] Athi River>Nairobi Terminus 2026-12-27: page.goto: net::ERR_CONNECTION_REFUSED at https://metickets.krc.co.ke/",
+  "[2up] Emali>Nairobi Terminus 2026-12-27: page.goto: Timeout 30000ms exceeded.",
+  "[2up] Emali>Athi River 2026-12-27: page.goto: net::ERR_CONNECTION_REFUSED at https://metickets.krc.co.ke/",
+  "[2up] Kibwezi>Nairobi Terminus 2026-12-27: page.goto: net::ERR_CONNECTION_REFUSED at https://metickets.krc.co.ke/"
+ ]
 }
