@@ -1,18 +1,18 @@
 {
  "source": "live",
- "generatedAt": "2026-12-26T21:08:17.561Z",
+ "generatedAt": "2026-12-26T21:37:10.977Z",
  "chunks": [
   {
    "start": 0,
    "days": 4,
-   "checkedAt": "2026-12-26T21:07:54.975Z",
+   "checkedAt": "2026-12-26T21:36:42.160Z",
    "lo": "2026-12-27",
    "hi": "2026-12-30"
   },
   {
    "start": 4,
    "days": 4,
-   "checkedAt": "2026-12-26T21:07:03.212Z",
+   "checkedAt": "2026-12-26T21:36:52.557Z",
    "lo": "2026-12-31",
    "hi": "2027-01-03"
   },
@@ -78,17 +78,17 @@
    "departs": "08:00 AM",
    "arrives": "02:10 PM",
    "economy": 0,
-   "first": 12
+   "first": 15
   },
   {
-   "route": "MBA-NBO",
-   "date": "2026-12-28",
+   "route": "NBO-MBA",
+   "date": "2026-12-27",
    "type": "Express",
-   "train": "E3",
+   "train": "E4",
    "departs": "10:00 PM",
-   "arrives": "03:55 AM",
+   "arrives": "03:45 AM",
    "economy": 0,
-   "first": 3
+   "first": 1
   },
   {
    "route": "NBO-MBA",
@@ -97,8 +97,8 @@
    "train": "E4",
    "departs": "10:00 PM",
    "arrives": "03:45 AM",
-   "economy": 0,
-   "first": 1
+   "economy": 2,
+   "first": 0
   },
   {
    "route": "MBA-NBO",
@@ -108,7 +108,7 @@
    "departs": "08:00 AM",
    "arrives": "02:10 PM",
    "economy": 0,
-   "first": 2
+   "first": 1
   },
   {
    "route": "MBA-NBO",
@@ -127,7 +127,7 @@
    "train": "E4",
    "departs": "10:00 PM",
    "arrives": "03:45 AM",
-   "economy": 317,
+   "economy": 315,
    "first": 175
   },
   {
@@ -188,7 +188,7 @@
    "departs": "08:00 AM",
    "arrives": "02:00 PM",
    "economy": 24,
-   "first": 22
+   "first": 21
   },
   {
    "route": "NBO-MBA",
@@ -211,6 +211,16 @@
    "first": 187
   },
   {
+   "route": "MBA-NBO",
+   "date": "2027-01-03",
+   "type": "Express",
+   "train": "E3",
+   "departs": "10:00 PM",
+   "arrives": "03:55 AM",
+   "economy": 1,
+   "first": 0
+  },
+  {
    "route": "NBO-MBA",
    "date": "2027-01-03",
    "type": "Express",
@@ -218,7 +228,7 @@
    "departs": "10:00 PM",
    "arrives": "03:45 AM",
    "economy": 145,
-   "first": 106
+   "first": 107
   },
   {
    "route": "NBO-MBA",
