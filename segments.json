@@ -1,61 +1,61 @@
 {
  "source": "live",
- "generatedAt": "2026-12-26T02:36:25.699Z",
+ "generatedAt": "2026-12-26T03:07:12.096Z",
  "shards": [
   {
    "day": 0,
    "dir": "down",
    "date": "2026-12-26",
-   "checkedAt": "2026-12-26T02:36:10.217Z",
+   "checkedAt": "2026-12-26T03:05:11.133Z",
    "complete": true
   },
   {
    "day": 0,
    "dir": "up",
    "date": "2026-12-26",
-   "checkedAt": "2026-12-26T02:35:31.170Z",
+   "checkedAt": "2026-12-26T03:06:54.151Z",
    "complete": true
   },
   {
    "day": 1,
    "dir": "down",
    "date": "2026-12-27",
-   "checkedAt": "2026-12-26T02:34:46.169Z",
+   "checkedAt": "2026-12-26T03:04:56.549Z",
    "complete": true
   },
   {
    "day": 1,
    "dir": "up",
    "date": "2026-12-27",
-   "checkedAt": "2026-12-26T02:34:39.421Z",
+   "checkedAt": "2026-12-26T03:05:54.094Z",
    "complete": true
   },
   {
    "day": 2,
    "dir": "down",
    "date": "2026-12-28",
-   "checkedAt": "2026-12-26T02:35:24.814Z",
+   "checkedAt": "2026-12-26T03:04:34.357Z",
    "complete": true
   },
   {
    "day": 2,
    "dir": "up",
    "date": "2026-12-28",
-   "checkedAt": "2026-12-26T02:35:28.026Z",
+   "checkedAt": "2026-12-26T03:05:17.424Z",
    "complete": true
   },
   {
    "day": 3,
    "dir": "down",
    "date": "2026-12-29",
-   "checkedAt": "2026-12-26T02:34:44.473Z",
+   "checkedAt": "2026-12-26T03:04:42.113Z",
    "complete": true
   },
   {
    "day": 3,
    "dir": "up",
    "date": "2026-12-29",
-   "checkedAt": "2026-12-26T02:35:50.923Z",
+   "checkedAt": "2026-12-26T03:05:02.826Z",
    "complete": true
   }
  ],
@@ -749,16 +749,6 @@
    "arrives": "02:00 PM",
    "economy": 49,
    "first": 55
-  },
-  {
-   "date": "2026-12-27",
-   "from": "Athi River",
-   "to": "Nairobi Terminus",
-   "train": "N1",
-   "departs": "01:47 PM",
-   "arrives": "02:10 PM",
-   "economy": 25,
-   "first": 0
   },
   {
    "date": "2026-12-27",
