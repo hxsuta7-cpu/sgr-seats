@@ -1,8 +1,7 @@
 {
- "attemptedAt": "2026-12-26T08:09:17.957Z",
+ "attemptedAt": "2026-12-26T08:35:54.786Z",
  "ok": true,
  "errors": [
-  "[2up] Mombasa Terminus>Kibwezi 2026-12-28: page.waitForURL: Timeout 30000ms exceeded.",
-  "[3up] Athi River>Nairobi Terminus 2026-12-29: page.waitForURL: Timeout 30000ms exceeded."
+  "[2up] Emali>Athi River 2026-12-28: page.waitForURL: Timeout 30000ms exceeded."
  ]
 }
