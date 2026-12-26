@@ -1,61 +1,61 @@
 {
  "source": "live",
- "generatedAt": "2026-12-26T21:35:43.731Z",
+ "generatedAt": "2026-12-26T22:05:48.008Z",
  "shards": [
   {
    "day": 0,
    "dir": "down",
    "date": "2026-12-27",
-   "checkedAt": "2026-12-26T21:35:00.198Z",
+   "checkedAt": "2026-12-26T22:05:09.780Z",
    "complete": true
   },
   {
    "day": 0,
    "dir": "up",
    "date": "2026-12-27",
-   "checkedAt": "2026-12-26T21:34:50.657Z",
+   "checkedAt": "2026-12-26T22:05:17.873Z",
    "complete": true
   },
   {
    "day": 1,
    "dir": "down",
    "date": "2026-12-28",
-   "checkedAt": "2026-12-26T21:34:48.945Z",
+   "checkedAt": "2026-12-26T22:05:06.387Z",
    "complete": true
   },
   {
    "day": 1,
    "dir": "up",
    "date": "2026-12-28",
-   "checkedAt": "2026-12-26T21:34:41.262Z",
+   "checkedAt": "2026-12-26T22:05:25.714Z",
    "complete": true
   },
   {
    "day": 2,
    "dir": "down",
    "date": "2026-12-29",
-   "checkedAt": "2026-12-26T21:34:41.132Z",
+   "checkedAt": "2026-12-26T22:04:58.897Z",
    "complete": true
   },
   {
    "day": 2,
    "dir": "up",
    "date": "2026-12-29",
-   "checkedAt": "2026-12-26T21:35:24.085Z",
+   "checkedAt": "2026-12-26T22:04:40.612Z",
    "complete": true
   },
   {
    "day": 3,
    "dir": "down",
    "date": "2026-12-30",
-   "checkedAt": "2026-12-26T21:34:49.956Z",
+   "checkedAt": "2026-12-26T22:05:10.704Z",
    "complete": true
   },
   {
    "day": 3,
    "dir": "up",
    "date": "2026-12-30",
-   "checkedAt": "2026-12-26T21:35:24.130Z",
+   "checkedAt": "2026-12-26T22:05:22.086Z",
    "complete": true
   }
  ],
@@ -278,27 +278,7 @@
    "departs": "12:08 PM",
    "arrives": "12:41 PM",
    "economy": 1,
-   "first": 1
-  },
-  {
-   "date": "2026-12-27",
-   "from": "Voi",
-   "to": "Mariakani",
-   "train": "N2",
-   "departs": "12:08 PM",
-   "arrives": "01:27 PM",
-   "economy": 0,
-   "first": 1
-  },
-  {
-   "date": "2026-12-27",
-   "from": "Voi",
-   "to": "Mombasa Terminus",
-   "train": "N2",
-   "departs": "12:08 PM",
-   "arrives": "02:00 PM",
-   "economy": 0,
-   "first": 1
+   "first": 0
   },
   {
    "date": "2026-12-27",
@@ -308,7 +288,7 @@
    "departs": "12:43 PM",
    "arrives": "01:27 PM",
    "economy": 1,
-   "first": 1
+   "first": 0
   },
   {
    "date": "2026-12-27",
@@ -318,7 +298,7 @@
    "departs": "12:43 PM",
    "arrives": "02:00 PM",
    "economy": 1,
-   "first": 1
+   "first": 0
   },
   {
    "date": "2026-12-27",
@@ -328,7 +308,7 @@
    "departs": "01:30 PM",
    "arrives": "02:00 PM",
    "economy": 50,
-   "first": 61
+   "first": 60
   },
   {
    "date": "2026-12-27",
@@ -1002,16 +982,6 @@
   },
   {
    "date": "2026-12-29",
-   "from": "Athi River",
-   "to": "Nairobi Terminus",
-   "train": "N1",
-   "departs": "01:47 PM",
-   "arrives": "02:10 PM",
-   "economy": 47,
-   "first": 3
-  },
-  {
-   "date": "2026-12-29",
    "from": "Kibwezi",
    "to": "Emali",
    "train": "N1",
@@ -1218,7 +1188,7 @@
    "departs": "01:47 PM",
    "arrives": "02:10 PM",
    "economy": 46,
-   "first": 6
+   "first": 5
   },
   {
    "date": "2026-12-30",
@@ -1228,7 +1198,7 @@
    "departs": "12:39 PM",
    "arrives": "02:10 PM",
    "economy": 0,
-   "first": 3
+   "first": 2
   },
   {
    "date": "2026-12-30",
@@ -1238,7 +1208,7 @@
    "departs": "12:39 PM",
    "arrives": "01:45 PM",
    "economy": 0,
-   "first": 3
+   "first": 2
   },
   {
    "date": "2026-12-30",
@@ -1248,7 +1218,7 @@
    "departs": "11:53 AM",
    "arrives": "02:10 PM",
    "economy": 0,
-   "first": 3
+   "first": 2
   },
   {
    "date": "2026-12-30",
@@ -1258,7 +1228,7 @@
    "departs": "11:53 AM",
    "arrives": "01:45 PM",
    "economy": 0,
-   "first": 3
+   "first": 2
   },
   {
    "date": "2026-12-30",
@@ -1268,7 +1238,7 @@
    "departs": "11:53 AM",
    "arrives": "12:36 PM",
    "economy": 15,
-   "first": 10
+   "first": 9
   },
   {
    "date": "2026-12-30",
@@ -1278,7 +1248,7 @@
    "departs": "11:21 AM",
    "arrives": "02:10 PM",
    "economy": 0,
-   "first": 2
+   "first": 1
   },
   {
    "date": "2026-12-30",
@@ -1288,7 +1258,7 @@
    "departs": "11:21 AM",
    "arrives": "01:45 PM",
    "economy": 0,
-   "first": 2
+   "first": 1
   },
   {
    "date": "2026-12-30",
