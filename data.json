@@ -1,18 +1,18 @@
 {
  "source": "live",
- "generatedAt": "2026-12-26T01:06:48.018Z",
+ "generatedAt": "2026-12-26T01:38:10.336Z",
  "chunks": [
   {
    "start": 0,
    "days": 4,
-   "checkedAt": "2026-12-26T01:06:30.301Z",
+   "checkedAt": "2026-12-26T01:37:51.966Z",
    "lo": "2026-12-26",
    "hi": "2026-12-29"
   },
   {
    "start": 4,
    "days": 4,
-   "checkedAt": "2026-12-26T01:06:18.296Z",
+   "checkedAt": "2026-12-26T01:36:56.375Z",
    "lo": "2026-12-30",
    "hi": "2027-01-02"
   },
@@ -88,7 +88,7 @@
    "departs": "08:00 AM",
    "arrives": "02:10 PM",
    "economy": 0,
-   "first": 4
+   "first": 3
   },
   {
    "route": "MBA-NBO",
@@ -108,7 +108,7 @@
    "departs": "10:00 PM",
    "arrives": "03:45 AM",
    "economy": 0,
-   "first": 1
+   "first": 2
   },
   {
    "route": "MBA-NBO",
