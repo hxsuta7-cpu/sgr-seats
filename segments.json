@@ -1,61 +1,61 @@
 {
  "source": "live",
- "generatedAt": "2026-12-26T22:36:23.915Z",
+ "generatedAt": "2026-12-26T23:05:45.093Z",
  "shards": [
   {
    "day": 0,
    "dir": "down",
    "date": "2026-12-27",
-   "checkedAt": "2026-12-26T22:35:12.644Z",
+   "checkedAt": "2026-12-26T23:04:51.361Z",
    "complete": true
   },
   {
    "day": 0,
    "dir": "up",
    "date": "2026-12-27",
-   "checkedAt": "2026-12-26T22:35:38.060Z",
+   "checkedAt": "2026-12-26T23:05:10.555Z",
    "complete": true
   },
   {
    "day": 1,
    "dir": "down",
    "date": "2026-12-28",
-   "checkedAt": "2026-12-26T22:34:51.939Z",
+   "checkedAt": "2026-12-26T23:04:55.225Z",
    "complete": true
   },
   {
    "day": 1,
    "dir": "up",
    "date": "2026-12-28",
-   "checkedAt": "2026-12-26T22:35:17.577Z",
+   "checkedAt": "2026-12-26T23:05:19.848Z",
    "complete": true
   },
   {
    "day": 2,
    "dir": "down",
    "date": "2026-12-29",
-   "checkedAt": "2026-12-26T22:34:48.251Z",
+   "checkedAt": "2026-12-26T23:04:54.037Z",
    "complete": true
   },
   {
    "day": 2,
    "dir": "up",
    "date": "2026-12-29",
-   "checkedAt": "2026-12-26T22:36:05.086Z",
+   "checkedAt": "2026-12-26T23:05:25.501Z",
    "complete": true
   },
   {
    "day": 3,
    "dir": "down",
    "date": "2026-12-30",
-   "checkedAt": "2026-12-26T22:35:39.248Z",
+   "checkedAt": "2026-12-26T23:04:55.455Z",
    "complete": true
   },
   {
    "day": 3,
    "dir": "up",
    "date": "2026-12-30",
-   "checkedAt": "2026-12-26T22:35:26.223Z",
+   "checkedAt": "2026-12-26T23:05:12.309Z",
    "complete": true
   }
  ],
@@ -1249,16 +1249,6 @@
    "arrives": "12:36 PM",
    "economy": 15,
    "first": 9
-  },
-  {
-   "date": "2026-12-30",
-   "from": "Mtito Andei",
-   "to": "Nairobi Terminus",
-   "train": "N1",
-   "departs": "11:21 AM",
-   "arrives": "02:10 PM",
-   "economy": 0,
-   "first": 1
   },
   {
    "date": "2026-12-30",
