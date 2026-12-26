@@ -1,6 +1,6 @@
 {
  "source": "live",
- "generatedAt": "2026-12-26T11:09:19.927Z",
+ "generatedAt": "2026-12-26T11:16:42.753Z",
  "chunks": [
   {
    "start": 0,
@@ -19,42 +19,42 @@
   {
    "start": 8,
    "days": 4,
-   "checkedAt": "2026-12-26T11:09:02.097Z",
+   "checkedAt": "2026-12-26T11:16:21.115Z",
    "lo": "2027-01-03",
    "hi": "2027-01-06"
   },
   {
    "start": 12,
    "days": 4,
-   "checkedAt": "2026-12-26T11:06:56.912Z",
+   "checkedAt": "2026-12-26T11:15:40.877Z",
    "lo": "2027-01-07",
    "hi": "2027-01-10"
   },
   {
    "start": 16,
    "days": 4,
-   "checkedAt": "2026-12-26T11:06:37.330Z",
+   "checkedAt": "2026-12-26T11:14:57.382Z",
    "lo": "2027-01-11",
    "hi": "2027-01-14"
   },
   {
    "start": 20,
    "days": 4,
-   "checkedAt": "2026-12-26T11:06:05.837Z",
+   "checkedAt": "2026-12-26T11:15:58.943Z",
    "lo": "2027-01-15",
    "hi": "2027-01-18"
   },
   {
    "start": 24,
    "days": 4,
-   "checkedAt": "2026-12-26T11:06:30.067Z",
+   "checkedAt": "2026-12-26T11:15:05.922Z",
    "lo": "2027-01-19",
    "hi": "2027-01-22"
   },
   {
    "start": 28,
    "days": 4,
-   "checkedAt": "2026-12-26T11:06:30.950Z",
+   "checkedAt": "2026-12-26T11:14:43.229Z",
    "lo": "2027-01-23",
    "hi": "2027-01-26"
   }
@@ -219,6 +219,16 @@
    "arrives": "03:35 PM",
    "economy": 82,
    "first": 0
+  },
+  {
+   "route": "NBO-MBA",
+   "date": "2027-01-03",
+   "type": "Express",
+   "train": "E4",
+   "departs": "10:00 PM",
+   "arrives": "03:45 AM",
+   "economy": 215,
+   "first": 112
   },
   {
    "route": "NBO-MBA",
@@ -547,7 +557,7 @@
    "train": "E1",
    "departs": "03:00 PM",
    "arrives": "08:18 PM",
-   "economy": 722,
+   "economy": 721,
    "first": 101
   },
   {
@@ -837,7 +847,7 @@
    "train": "E4",
    "departs": "10:00 PM",
    "arrives": "03:45 AM",
-   "economy": 852,
+   "economy": 848,
    "first": 186
   },
   {
@@ -1267,7 +1277,7 @@
    "train": "E1",
    "departs": "03:00 PM",
    "arrives": "08:18 PM",
-   "economy": 816,
+   "economy": 814,
    "first": 143
   },
   {
