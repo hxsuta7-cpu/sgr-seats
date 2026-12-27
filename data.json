@@ -1,18 +1,18 @@
 {
  "source": "live",
- "generatedAt": "2026-12-27T02:07:00.992Z",
+ "generatedAt": "2026-12-27T02:37:52.268Z",
  "chunks": [
   {
    "start": 0,
    "days": 4,
-   "checkedAt": "2026-12-27T02:06:43.929Z",
+   "checkedAt": "2026-12-27T02:37:32.130Z",
    "lo": "2026-12-27",
    "hi": "2026-12-30"
   },
   {
    "start": 4,
    "days": 4,
-   "checkedAt": "2026-12-27T02:06:13.461Z",
+   "checkedAt": "2026-12-27T02:36:19.340Z",
    "lo": "2026-12-31",
    "hi": "2027-01-03"
   },
@@ -69,16 +69,6 @@
    "arrives": "02:10 PM",
    "economy": 0,
    "first": 14
-  },
-  {
-   "route": "MBA-NBO",
-   "date": "2026-12-30",
-   "type": "Inter-County",
-   "train": "N1",
-   "departs": "08:00 AM",
-   "arrives": "02:10 PM",
-   "economy": 0,
-   "first": 1
   },
   {
    "route": "MBA-NBO",
