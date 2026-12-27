@@ -1,61 +1,61 @@
 {
  "source": "live",
- "generatedAt": "2026-12-27T00:06:05.382Z",
+ "generatedAt": "2026-12-27T00:36:31.020Z",
  "shards": [
   {
    "day": 0,
    "dir": "down",
    "date": "2026-12-27",
-   "checkedAt": "2026-12-27T00:05:29.387Z",
+   "checkedAt": "2026-12-27T00:35:00.642Z",
    "complete": true
   },
   {
    "day": 0,
    "dir": "up",
    "date": "2026-12-27",
-   "checkedAt": "2026-12-27T00:05:36.585Z",
+   "checkedAt": "2026-12-27T00:35:33.990Z",
    "complete": true
   },
   {
    "day": 1,
    "dir": "down",
    "date": "2026-12-28",
-   "checkedAt": "2026-12-27T00:05:27.443Z",
+   "checkedAt": "2026-12-27T00:34:53.761Z",
    "complete": true
   },
   {
    "day": 1,
    "dir": "up",
    "date": "2026-12-28",
-   "checkedAt": "2026-12-27T00:05:34.552Z",
+   "checkedAt": "2026-12-27T00:34:55.305Z",
    "complete": true
   },
   {
    "day": 2,
    "dir": "down",
    "date": "2026-12-29",
-   "checkedAt": "2026-12-27T00:05:01.811Z",
+   "checkedAt": "2026-12-27T00:34:41.209Z",
    "complete": true
   },
   {
    "day": 2,
    "dir": "up",
    "date": "2026-12-29",
-   "checkedAt": "2026-12-27T00:05:22.705Z",
+   "checkedAt": "2026-12-27T00:35:20.298Z",
    "complete": true
   },
   {
    "day": 3,
    "dir": "down",
    "date": "2026-12-30",
-   "checkedAt": "2026-12-27T00:05:48.714Z",
+   "checkedAt": "2026-12-27T00:34:50.350Z",
    "complete": true
   },
   {
    "day": 3,
    "dir": "up",
    "date": "2026-12-30",
-   "checkedAt": "2026-12-27T00:05:21.586Z",
+   "checkedAt": "2026-12-27T00:36:14.774Z",
    "complete": true
   }
  ],
@@ -647,7 +647,7 @@
    "train": "N1",
    "departs": "08:00 AM",
    "arrives": "09:49 AM",
-   "economy": 1,
+   "economy": 0,
    "first": 22
   },
   {
@@ -1279,16 +1279,6 @@
    "arrives": "12:36 PM",
    "economy": 0,
    "first": 4
-  },
-  {
-   "date": "2026-12-30",
-   "from": "Mtito Andei",
-   "to": "Kibwezi",
-   "train": "N1",
-   "departs": "11:21 AM",
-   "arrives": "11:51 AM",
-   "economy": 0,
-   "first": 5
   },
   {
    "date": "2026-12-30",
