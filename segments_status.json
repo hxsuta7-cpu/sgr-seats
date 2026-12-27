@@ -1,5 +1,7 @@
 {
- "attemptedAt": "2026-12-27T12:36:35.014Z",
+ "attemptedAt": "2026-12-27T13:07:37.176Z",
  "ok": true,
- "errors": []
+ "errors": [
+  "[3up] Mariakani>Kibwezi 2026-12-30: page.waitForURL: Timeout 30000ms exceeded."
+ ]
 }
