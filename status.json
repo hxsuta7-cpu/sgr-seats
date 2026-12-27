@@ -1,9 +1,7 @@
 {
- "attemptedAt": "2026-12-27T11:08:21.719Z",
+ "attemptedAt": "2026-12-27T11:10:20.963Z",
  "ok": true,
  "failedChunks": [],
- "errors": [
-  "[chunk 24] NBO-MBA 2027-01-22 Inter-County: page.waitForURL: Timeout 30000ms exceeded."
- ],
+ "errors": [],
  "diag": []
 }
