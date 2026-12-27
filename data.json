@@ -1,18 +1,18 @@
 {
  "source": "live",
- "generatedAt": "2026-12-27T03:37:25.275Z",
+ "generatedAt": "2026-12-27T04:07:21.079Z",
  "chunks": [
   {
    "start": 0,
    "days": 4,
-   "checkedAt": "2026-12-27T03:36:37.457Z",
+   "checkedAt": "2026-12-27T04:06:55.478Z",
    "lo": "2026-12-27",
    "hi": "2026-12-30"
   },
   {
    "start": 4,
    "days": 4,
-   "checkedAt": "2026-12-27T03:37:07.473Z",
+   "checkedAt": "2026-12-27T04:07:04.696Z",
    "lo": "2026-12-31",
    "hi": "2027-01-03"
   },
@@ -78,7 +78,7 @@
    "departs": "10:00 PM",
    "arrives": "03:55 AM",
    "economy": 0,
-   "first": 63
+   "first": 62
   },
   {
    "route": "NBO-MBA",
@@ -88,7 +88,7 @@
    "departs": "10:00 PM",
    "arrives": "03:45 AM",
    "economy": 315,
-   "first": 175
+   "first": 174
   },
   {
    "route": "NBO-MBA",
@@ -117,7 +117,7 @@
    "train": "A2",
    "departs": "09:40 AM",
    "arrives": "03:35 PM",
-   "economy": 506,
+   "economy": 505,
    "first": 65
   },
   {
@@ -157,7 +157,7 @@
    "train": "E4",
    "departs": "10:00 PM",
    "arrives": "03:45 AM",
-   "economy": 385,
+   "economy": 383,
    "first": 183
   },
   {
