@@ -1,61 +1,61 @@
 {
  "source": "live",
- "generatedAt": "2026-12-27T10:05:40.135Z",
+ "generatedAt": "2026-12-27T10:13:50.519Z",
  "shards": [
   {
    "day": 0,
    "dir": "down",
    "date": "2026-12-27",
-   "checkedAt": "2026-12-27T10:04:03.170Z",
+   "checkedAt": "2026-12-27T10:11:48.837Z",
    "complete": true
   },
   {
    "day": 0,
    "dir": "up",
    "date": "2026-12-27",
-   "checkedAt": "2026-12-27T10:05:19.506Z",
+   "checkedAt": "2026-12-27T10:12:30.363Z",
    "complete": true
   },
   {
    "day": 1,
    "dir": "down",
    "date": "2026-12-28",
-   "checkedAt": "2026-12-27T10:03:51.552Z",
+   "checkedAt": "2026-12-27T10:10:40.469Z",
    "complete": true
   },
   {
    "day": 1,
    "dir": "up",
    "date": "2026-12-28",
-   "checkedAt": "2026-12-27T10:04:40.821Z",
+   "checkedAt": "2026-12-27T10:11:03.112Z",
    "complete": true
   },
   {
    "day": 2,
    "dir": "down",
    "date": "2026-12-29",
-   "checkedAt": "2026-12-27T10:04:01.604Z",
+   "checkedAt": "2026-12-27T10:11:09.780Z",
    "complete": true
   },
   {
    "day": 2,
    "dir": "up",
    "date": "2026-12-29",
-   "checkedAt": "2026-12-27T10:04:47.262Z",
+   "checkedAt": "2026-12-27T10:12:55.713Z",
    "complete": true
   },
   {
    "day": 3,
    "dir": "down",
    "date": "2026-12-30",
-   "checkedAt": "2026-12-27T10:05:05.343Z",
+   "checkedAt": "2026-12-27T10:13:31.863Z",
    "complete": true
   },
   {
    "day": 3,
    "dir": "up",
    "date": "2026-12-30",
-   "checkedAt": "2026-12-27T10:05:12.050Z",
+   "checkedAt": "2026-12-27T10:11:04.698Z",
    "complete": true
   }
  ],
@@ -213,31 +213,11 @@
   {
    "date": "2026-12-28",
    "from": "Miaseny",
-   "to": "Mtito Andei",
-   "train": "N1",
-   "departs": "09:14 AM",
-   "arrives": "11:18 AM",
-   "economy": 1,
-   "first": 0
-  },
-  {
-   "date": "2026-12-28",
-   "from": "Miaseny",
    "to": "Voi",
    "train": "N1",
    "departs": "09:14 AM",
    "arrives": "09:49 AM",
    "economy": 5,
-   "first": 0
-  },
-  {
-   "date": "2026-12-28",
-   "from": "Mariakani",
-   "to": "Mtito Andei",
-   "train": "N1",
-   "departs": "08:28 AM",
-   "arrives": "11:18 AM",
-   "economy": 1,
    "first": 0
   },
   {

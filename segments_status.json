@@ -1,5 +1,8 @@
 {
- "attemptedAt": "2026-12-27T10:05:40.134Z",
+ "attemptedAt": "2026-12-27T10:13:50.519Z",
  "ok": true,
- "errors": []
+ "errors": [
+  "[0down] Athi River>Emali 2026-12-27: page.waitForURL: Timeout 30000ms exceeded.",
+  "[2up] Miaseny>Athi River 2026-12-29: page.waitForURL: Timeout 30000ms exceeded."
+ ]
 }
