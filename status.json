@@ -1,17 +1,7 @@
 {
- "attemptedAt": "2026-12-29T05:56:52.517Z",
+ "attemptedAt": "2026-12-29T06:12:52.371Z",
  "ok": true,
  "failedChunks": [],
- "errors": [
-  "[chunk 8] MBA-NBO 2027-01-07 Inter-County: page.waitForURL: Timeout 30000ms exceeded.",
-  "[chunk 8] NBO-MBA 2027-01-09 Inter-County: page.waitForURL: Timeout 30000ms exceeded.",
-  "[chunk 12] NBO-MBA 2027-01-12 Express: page.goto: Timeout 30000ms exceeded.",
-  "[chunk 16] MBA-NBO 2027-01-16 Express: page.waitForURL: Timeout 30000ms exceeded.",
-  "[chunk 16] NBO-MBA 2027-01-16 Inter-County: page.waitForURL: Timeout 30000ms exceeded.",
-  "[chunk 20] NBO-MBA 2027-01-20 Express: page.goto: Timeout 30000ms exceeded.",
-  "[chunk 20] NBO-MBA 2027-01-21 Express: page.waitForURL: Timeout 30000ms exceeded.",
-  "[chunk 24] NBO-MBA 2027-01-25 Inter-County: page.waitForURL: Timeout 30000ms exceeded.",
-  "[chunk 28] MBA-NBO 2027-01-29 Inter-County: page.waitForURL: Timeout 30000ms exceeded."
- ],
+ "errors": [],
  "diag": []
 }
