@@ -1,18 +1,18 @@
 {
  "source": "live",
- "generatedAt": "2026-12-29T19:38:51.903Z",
+ "generatedAt": "2026-12-29T19:56:54.929Z",
  "chunks": [
   {
    "start": 0,
    "days": 4,
-   "checkedAt": "2026-12-29T19:38:32.330Z",
+   "checkedAt": "2026-12-29T19:56:16.511Z",
    "lo": "2026-12-29",
    "hi": "2027-01-01"
   },
   {
    "start": 4,
    "days": 4,
-   "checkedAt": "2026-12-29T19:36:12.214Z",
+   "checkedAt": "2026-12-29T19:56:34.987Z",
    "lo": "2027-01-02",
    "hi": "2027-01-05"
   },
@@ -61,16 +61,6 @@
  ],
  "trains": [
   {
-   "route": "MBA-NBO",
-   "date": "2026-12-31",
-   "type": "Express",
-   "train": "E3",
-   "departs": "10:00 PM",
-   "arrives": "03:55 AM",
-   "economy": 0,
-   "first": 3
-  },
-  {
    "route": "NBO-MBA",
    "date": "2026-12-31",
    "type": "Express",
@@ -107,8 +97,18 @@
    "train": "N2",
    "departs": "08:00 AM",
    "arrives": "02:00 PM",
-   "economy": 90,
+   "economy": 89,
    "first": 0
+  },
+  {
+   "route": "NBO-MBA",
+   "date": "2027-01-01",
+   "type": "Express",
+   "train": "A2",
+   "departs": "09:40 AM",
+   "arrives": "03:35 PM",
+   "economy": 306,
+   "first": 30
   },
   {
    "route": "NBO-MBA",
@@ -128,7 +128,7 @@
    "departs": "10:00 PM",
    "arrives": "03:45 AM",
    "economy": 0,
-   "first": 158
+   "first": 153
   },
   {
    "route": "NBO-MBA",
@@ -147,7 +147,7 @@
    "train": "E2",
    "departs": "03:00 PM",
    "arrives": "08:30 PM",
-   "economy": 271,
+   "economy": 272,
    "first": 29
   },
   {
@@ -164,20 +164,10 @@
    "route": "NBO-MBA",
    "date": "2027-01-04",
    "type": "Express",
-   "train": "A2",
-   "departs": "09:40 AM",
-   "arrives": "03:35 PM",
-   "economy": 472,
-   "first": 57
-  },
-  {
-   "route": "NBO-MBA",
-   "date": "2027-01-04",
-   "type": "Express",
    "train": "E4",
    "departs": "10:00 PM",
    "arrives": "03:45 AM",
-   "economy": 596,
+   "economy": 593,
    "first": 181
   },
   {
@@ -187,7 +177,7 @@
    "train": "E2",
    "departs": "03:00 PM",
    "arrives": "08:30 PM",
-   "economy": 544,
+   "economy": 542,
    "first": 58
   },
   {
