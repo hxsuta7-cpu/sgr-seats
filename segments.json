@@ -1,61 +1,61 @@
 {
  "source": "live",
- "generatedAt": "2026-12-28T23:36:05.361Z",
+ "generatedAt": "2026-12-29T00:06:45.481Z",
  "shards": [
   {
    "day": 0,
    "dir": "down",
    "date": "2026-12-29",
-   "checkedAt": "2026-12-28T23:34:35.975Z",
+   "checkedAt": "2026-12-29T00:05:19.792Z",
    "complete": true
   },
   {
    "day": 0,
    "dir": "up",
    "date": "2026-12-29",
-   "checkedAt": "2026-12-28T23:35:50.027Z",
+   "checkedAt": "2026-12-29T00:05:30.321Z",
    "complete": true
   },
   {
    "day": 1,
    "dir": "down",
    "date": "2026-12-30",
-   "checkedAt": "2026-12-28T23:34:39.246Z",
+   "checkedAt": "2026-12-29T00:04:47.340Z",
    "complete": true
   },
   {
    "day": 1,
    "dir": "up",
    "date": "2026-12-30",
-   "checkedAt": "2026-12-28T23:35:22.559Z",
+   "checkedAt": "2026-12-29T00:05:22.098Z",
    "complete": true
   },
   {
    "day": 2,
    "dir": "down",
    "date": "2026-12-31",
-   "checkedAt": "2026-12-28T23:35:46.754Z",
+   "checkedAt": "2026-12-29T00:05:16.229Z",
    "complete": true
   },
   {
    "day": 2,
    "dir": "up",
    "date": "2026-12-31",
-   "checkedAt": "2026-12-28T23:34:40.789Z",
+   "checkedAt": "2026-12-29T00:06:28.977Z",
    "complete": true
   },
   {
    "day": 3,
    "dir": "down",
    "date": "2027-01-01",
-   "checkedAt": "2026-12-28T23:34:49.639Z",
+   "checkedAt": "2026-12-29T00:04:43.284Z",
    "complete": true
   },
   {
    "day": 3,
    "dir": "up",
    "date": "2027-01-01",
-   "checkedAt": "2026-12-28T23:35:20.900Z",
+   "checkedAt": "2026-12-29T00:05:16.417Z",
    "complete": true
   }
  ],
