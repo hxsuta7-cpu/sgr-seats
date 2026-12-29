@@ -1,18 +1,17 @@
 {
- "attemptedAt": "2026-12-29T07:13:49.786Z",
+ "attemptedAt": "2026-12-29T07:42:57.655Z",
  "ok": true,
  "errors": [
-  "[0down] Athi River>Mtito Andei 2026-12-29: page.waitForURL: Timeout 30000ms exceeded.",
-  "[0down] Mtito Andei>Voi 2026-12-29: page.waitForURL: Timeout 30000ms exceeded.",
-  "[0up] Mombasa Terminus>Mtito Andei 2026-12-29: page.waitForURL: Timeout 30000ms exceeded.",
-  "[1down] Nairobi Terminus>Miaseny 2026-12-30: page.waitForURL: Timeout 30000ms exceeded.",
-  "[1up] Mariakani>Mtito Andei 2026-12-30: page.waitForURL: Timeout 30000ms exceeded.",
-  "[2down] Nairobi Terminus>Voi 2026-12-31: page.waitForURL: Timeout 30000ms exceeded.",
-  "[2down] Kibwezi>Mtito Andei 2026-12-31: page.waitForURL: Timeout 30000ms exceeded.",
-  "[2up] Mombasa Terminus>Emali 2026-12-31: page.waitForURL: Timeout 30000ms exceeded.",
-  "[3down] Nairobi Terminus>Kibwezi 2027-01-01: page.waitForURL: Timeout 30000ms exceeded.",
-  "[3down] Emali>Mombasa Terminus 2027-01-01: page.waitForURL: Timeout 30000ms exceeded.",
-  "[3up] Athi River>Nairobi Terminus 2027-01-01: page.waitForURL: Timeout 30000ms exceeded.",
-  "[3up] Mariakani>Emali 2027-01-01: page.waitForURL: Timeout 30000ms exceeded."
+  "[0down] Nairobi Terminus>Kibwezi 2026-12-29: page.waitForURL: Timeout 30000ms exceeded.",
+  "[0up] Kibwezi>Athi River 2026-12-29: page.waitForURL: Timeout 30000ms exceeded.",
+  "[0up] Mariakani>Emali 2026-12-29: page.waitForURL: Timeout 30000ms exceeded.",
+  "[1down] Athi River>Voi 2026-12-30: page.waitForURL: Timeout 30000ms exceeded.",
+  "[1up] Emali>Athi River 2026-12-30: page.goto: Timeout 30000ms exceeded.",
+  "[2down] Nairobi Terminus>Emali 2026-12-31: page.goto: Timeout 30000ms exceeded.",
+  "[2down] Nairobi Terminus>Kibwezi 2026-12-31: page.waitForURL: Timeout 30000ms exceeded.",
+  "[2down] Athi River>Mtito Andei 2026-12-31: page.waitForURL: Timeout 30000ms exceeded.",
+  "[2up] Mtito Andei>Athi River 2026-12-31: page.waitForURL: Timeout 30000ms exceeded.",
+  "[3up] Kibwezi>Nairobi Terminus 2027-01-01: page.goto: Timeout 30000ms exceeded.",
+  "[3up] Mtito Andei>Athi River 2027-01-01: page.waitForURL: Timeout 30000ms exceeded."
  ]
 }
