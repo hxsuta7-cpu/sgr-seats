@@ -1,11 +1,10 @@
 {
- "attemptedAt": "2026-12-29T09:17:32.533Z",
+ "attemptedAt": "2026-12-29T09:46:57.534Z",
  "ok": true,
  "errors": [
-  "[0down] Nairobi Terminus>Emali 2026-12-29: page.waitForURL: Timeout 30000ms exceeded.",
-  "[0up] Miaseny>Emali 2026-12-29: page.waitForURL: Timeout 30000ms exceeded.",
-  "[2up] Mariakani>Emali 2026-12-31: page.waitForURL: Timeout 30000ms exceeded.",
-  "[3down] Athi River>Mombasa Terminus 2027-01-01: page.waitForURL: Timeout 30000ms exceeded.",
-  "[3up] Voi>Emali 2027-01-01: page.waitForURL: Timeout 30000ms exceeded."
+  "[1down] Athi River>Emali 2026-12-30: page.goto: Timeout 30000ms exceeded.",
+  "[1up] Mariakani>Kibwezi 2026-12-30: page.waitForURL: Timeout 30000ms exceeded.",
+  "[2down] Nairobi Terminus>Mariakani 2026-12-31: page.waitForURL: Timeout 30000ms exceeded.",
+  "[2up] Voi>Nairobi Terminus 2026-12-31: page.waitForURL: Timeout 30000ms exceeded."
  ]
 }
