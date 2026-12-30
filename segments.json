@@ -1,61 +1,61 @@
 {
  "source": "live",
- "generatedAt": "2026-12-29T23:35:38.761Z",
+ "generatedAt": "2026-12-30T00:06:12.339Z",
  "shards": [
   {
    "day": 0,
    "dir": "down",
    "date": "2026-12-30",
-   "checkedAt": "2026-12-29T23:34:36.509Z",
+   "checkedAt": "2026-12-30T00:04:49.847Z",
    "complete": true
   },
   {
    "day": 0,
    "dir": "up",
    "date": "2026-12-30",
-   "checkedAt": "2026-12-29T23:35:09.739Z",
+   "checkedAt": "2026-12-30T00:05:15.596Z",
    "complete": true
   },
   {
    "day": 1,
    "dir": "down",
    "date": "2026-12-31",
-   "checkedAt": "2026-12-29T23:34:35.144Z",
+   "checkedAt": "2026-12-30T00:04:50.950Z",
    "complete": true
   },
   {
    "day": 1,
    "dir": "up",
    "date": "2026-12-31",
-   "checkedAt": "2026-12-29T23:35:12.383Z",
+   "checkedAt": "2026-12-30T00:05:19.101Z",
    "complete": true
   },
   {
    "day": 2,
    "dir": "down",
    "date": "2027-01-01",
-   "checkedAt": "2026-12-29T23:34:52.564Z",
+   "checkedAt": "2026-12-30T00:05:12.097Z",
    "complete": true
   },
   {
    "day": 2,
    "dir": "up",
    "date": "2027-01-01",
-   "checkedAt": "2026-12-29T23:35:02.459Z",
+   "checkedAt": "2026-12-30T00:05:36.192Z",
    "complete": true
   },
   {
    "day": 3,
    "dir": "down",
    "date": "2027-01-02",
-   "checkedAt": "2026-12-29T23:34:37.446Z",
+   "checkedAt": "2026-12-30T00:04:52.083Z",
    "complete": true
   },
   {
    "day": 3,
    "dir": "up",
    "date": "2027-01-02",
-   "checkedAt": "2026-12-29T23:35:18.773Z",
+   "checkedAt": "2026-12-30T00:05:22.759Z",
    "complete": true
   }
  ],
@@ -77,7 +77,7 @@
    "train": "N2",
    "departs": "10:18 AM",
    "arrives": "10:50 AM",
-   "economy": 7,
+   "economy": 6,
    "first": 0
   },
   {
@@ -97,7 +97,7 @@
    "train": "N2",
    "departs": "10:54 AM",
    "arrives": "12:02 PM",
-   "economy": 3,
+   "economy": 2,
    "first": 0
   },
   {
@@ -677,7 +677,7 @@
    "train": "N2",
    "departs": "10:18 AM",
    "arrives": "10:50 AM",
-   "economy": 130,
+   "economy": 131,
    "first": 37
   },
   {
@@ -687,7 +687,7 @@
    "train": "N2",
    "departs": "10:18 AM",
    "arrives": "12:02 PM",
-   "economy": 96,
+   "economy": 97,
    "first": 37
   },
   {
@@ -697,7 +697,7 @@
    "train": "N2",
    "departs": "10:18 AM",
    "arrives": "12:41 PM",
-   "economy": 89,
+   "economy": 90,
    "first": 1
   },
   {
@@ -707,7 +707,7 @@
    "train": "N2",
    "departs": "10:18 AM",
    "arrives": "01:27 PM",
-   "economy": 88,
+   "economy": 89,
    "first": 1
   },
   {
@@ -717,7 +717,7 @@
    "train": "N2",
    "departs": "10:18 AM",
    "arrives": "02:00 PM",
-   "economy": 87,
+   "economy": 88,
    "first": 1
   },
   {
@@ -727,7 +727,7 @@
    "train": "N2",
    "departs": "10:54 AM",
    "arrives": "12:02 PM",
-   "economy": 108,
+   "economy": 109,
    "first": 47
   },
   {
@@ -737,7 +737,7 @@
    "train": "N2",
    "departs": "10:54 AM",
    "arrives": "12:41 PM",
-   "economy": 93,
+   "economy": 94,
    "first": 1
   },
   {
@@ -747,7 +747,7 @@
    "train": "N2",
    "departs": "10:54 AM",
    "arrives": "01:27 PM",
-   "economy": 91,
+   "economy": 92,
    "first": 1
   },
   {
@@ -757,7 +757,7 @@
    "train": "N2",
    "departs": "10:54 AM",
    "arrives": "02:00 PM",
-   "economy": 89,
+   "economy": 90,
    "first": 1
   },
   {
@@ -767,7 +767,7 @@
    "train": "N2",
    "departs": "12:08 PM",
    "arrives": "12:41 PM",
-   "economy": 123,
+   "economy": 124,
    "first": 2
   },
   {
@@ -777,7 +777,7 @@
    "train": "N2",
    "departs": "12:08 PM",
    "arrives": "01:27 PM",
-   "economy": 121,
+   "economy": 122,
    "first": 2
   },
   {
@@ -787,7 +787,7 @@
    "train": "N2",
    "departs": "12:08 PM",
    "arrives": "02:00 PM",
-   "economy": 113,
+   "economy": 114,
    "first": 2
   },
   {
@@ -797,7 +797,7 @@
    "train": "N2",
    "departs": "12:43 PM",
    "arrives": "01:27 PM",
-   "economy": 125,
+   "economy": 126,
    "first": 2
   },
   {
@@ -807,7 +807,7 @@
    "train": "N2",
    "departs": "12:43 PM",
    "arrives": "02:00 PM",
-   "economy": 115,
+   "economy": 116,
    "first": 2
   },
   {
@@ -817,7 +817,7 @@
    "train": "N2",
    "departs": "01:30 PM",
    "arrives": "02:00 PM",
-   "economy": 209,
+   "economy": 210,
    "first": 3
   },
   {
