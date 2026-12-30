@@ -1,18 +1,18 @@
 {
  "source": "live",
- "generatedAt": "2026-12-30T01:17:19.943Z",
+ "generatedAt": "2026-12-30T01:40:14.283Z",
  "chunks": [
   {
    "start": 0,
    "days": 4,
-   "checkedAt": "2026-12-30T01:17:02.382Z",
+   "checkedAt": "2026-12-30T01:36:12.598Z",
    "lo": "2026-12-30",
    "hi": "2027-01-02"
   },
   {
    "start": 4,
    "days": 4,
-   "checkedAt": "2026-12-30T01:16:22.231Z",
+   "checkedAt": "2026-12-30T01:39:54.618Z",
    "lo": "2027-01-03",
    "hi": "2027-01-06"
   },
@@ -157,7 +157,7 @@
    "train": "A2",
    "departs": "09:40 AM",
    "arrives": "03:35 PM",
-   "economy": 471,
+   "economy": 469,
    "first": 57
   },
   {
