@@ -1,5 +1,7 @@
 {
- "attemptedAt": "2026-12-30T18:37:34.367Z",
+ "attemptedAt": "2026-12-30T19:07:30.920Z",
  "ok": true,
- "errors": []
+ "errors": [
+  "[1up] Mombasa Terminus>Voi 2026-12-31: page.waitForURL: Timeout 30000ms exceeded."
+ ]
 }
