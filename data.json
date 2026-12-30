@@ -1,18 +1,18 @@
 {
  "source": "live",
- "generatedAt": "2026-12-30T08:08:56.582Z",
+ "generatedAt": "2026-12-30T08:23:13.785Z",
  "chunks": [
   {
    "start": 0,
    "days": 4,
-   "checkedAt": "2026-12-30T08:08:41.439Z",
+   "checkedAt": "2026-12-30T08:22:55.871Z",
    "lo": "2026-12-30",
    "hi": "2027-01-02"
   },
   {
    "start": 4,
    "days": 4,
-   "checkedAt": "2026-12-30T08:08:35.985Z",
+   "checkedAt": "2026-12-30T08:22:30.747Z",
    "lo": "2027-01-03",
    "hi": "2027-01-06"
   },
@@ -68,7 +68,7 @@
    "departs": "10:00 PM",
    "arrives": "03:45 AM",
    "economy": 0,
-   "first": 84
+   "first": 79
   },
   {
    "route": "NBO-MBA",
@@ -77,7 +77,7 @@
    "train": "E2",
    "departs": "03:00 PM",
    "arrives": "08:30 PM",
-   "economy": 132,
+   "economy": 131,
    "first": 0
   },
   {
@@ -87,7 +87,7 @@
    "train": "N2",
    "departs": "08:00 AM",
    "arrives": "02:00 PM",
-   "economy": 20,
+   "economy": 19,
    "first": 0
   },
   {
@@ -97,7 +97,7 @@
    "train": "A2",
    "departs": "09:40 AM",
    "arrives": "03:35 PM",
-   "economy": 252,
+   "economy": 251,
    "first": 13
   },
   {
@@ -128,7 +128,7 @@
    "departs": "10:00 PM",
    "arrives": "03:45 AM",
    "economy": 0,
-   "first": 54
+   "first": 52
   },
   {
    "route": "NBO-MBA",
@@ -137,7 +137,7 @@
    "train": "E2",
    "departs": "03:00 PM",
    "arrives": "08:30 PM",
-   "economy": 227,
+   "economy": 226,
    "first": 22
   },
   {
@@ -157,7 +157,7 @@
    "train": "E4",
    "departs": "10:00 PM",
    "arrives": "03:45 AM",
-   "economy": 581,
+   "economy": 579,
    "first": 177
   },
   {
@@ -168,7 +168,7 @@
    "departs": "03:00 PM",
    "arrives": "08:30 PM",
    "economy": 528,
-   "first": 53
+   "first": 51
   },
   {
    "route": "NBO-MBA",
@@ -177,7 +177,7 @@
    "train": "N2",
    "departs": "08:00 AM",
    "arrives": "02:00 PM",
-   "economy": 479,
+   "economy": 478,
    "first": 0
   },
   {
@@ -217,7 +217,7 @@
    "train": "E3",
    "departs": "10:00 PM",
    "arrives": "03:55 AM",
-   "economy": 81,
+   "economy": 76,
    "first": 41
   },
   {
