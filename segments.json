@@ -1,61 +1,61 @@
 {
  "source": "live",
- "generatedAt": "2026-12-30T00:06:12.339Z",
+ "generatedAt": "2026-12-30T00:37:00.906Z",
  "shards": [
   {
    "day": 0,
    "dir": "down",
    "date": "2026-12-30",
-   "checkedAt": "2026-12-30T00:04:49.847Z",
+   "checkedAt": "2026-12-30T00:35:21.713Z",
    "complete": true
   },
   {
    "day": 0,
    "dir": "up",
    "date": "2026-12-30",
-   "checkedAt": "2026-12-30T00:05:15.596Z",
+   "checkedAt": "2026-12-30T00:34:46.492Z",
    "complete": true
   },
   {
    "day": 1,
    "dir": "down",
    "date": "2026-12-31",
-   "checkedAt": "2026-12-30T00:04:50.950Z",
+   "checkedAt": "2026-12-30T00:36:42.906Z",
    "complete": true
   },
   {
    "day": 1,
    "dir": "up",
    "date": "2026-12-31",
-   "checkedAt": "2026-12-30T00:05:19.101Z",
+   "checkedAt": "2026-12-30T00:35:21.487Z",
    "complete": true
   },
   {
    "day": 2,
    "dir": "down",
    "date": "2027-01-01",
-   "checkedAt": "2026-12-30T00:05:12.097Z",
+   "checkedAt": "2026-12-30T00:34:41.971Z",
    "complete": true
   },
   {
    "day": 2,
    "dir": "up",
    "date": "2027-01-01",
-   "checkedAt": "2026-12-30T00:05:36.192Z",
+   "checkedAt": "2026-12-30T00:35:03.569Z",
    "complete": true
   },
   {
    "day": 3,
    "dir": "down",
    "date": "2027-01-02",
-   "checkedAt": "2026-12-30T00:04:52.083Z",
+   "checkedAt": "2026-12-30T00:35:22.014Z",
    "complete": true
   },
   {
    "day": 3,
    "dir": "up",
    "date": "2027-01-02",
-   "checkedAt": "2026-12-30T00:05:22.759Z",
+   "checkedAt": "2026-12-30T00:35:08.757Z",
    "complete": true
   }
  ],
@@ -78,16 +78,6 @@
    "departs": "10:18 AM",
    "arrives": "10:50 AM",
    "economy": 6,
-   "first": 0
-  },
-  {
-   "date": "2026-12-30",
-   "from": "Kibwezi",
-   "to": "Voi",
-   "train": "N2",
-   "departs": "10:18 AM",
-   "arrives": "12:02 PM",
-   "economy": 1,
    "first": 0
   },
   {
