@@ -1,5 +1,7 @@
 {
- "attemptedAt": "2026-12-31T05:06:43.368Z",
+ "attemptedAt": "2026-12-31T05:37:03.395Z",
  "ok": true,
- "errors": []
+ "errors": [
+  "[3up] Voi>Mtito Andei 2027-01-03: page.waitForURL: Timeout 30000ms exceeded."
+ ]
 }
