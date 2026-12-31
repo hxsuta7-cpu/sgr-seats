@@ -1,61 +1,61 @@
 {
  "source": "live",
- "generatedAt": "2026-12-31T03:36:08.469Z",
+ "generatedAt": "2026-12-31T03:42:04.160Z",
  "shards": [
   {
    "day": 0,
    "dir": "down",
    "date": "2026-12-31",
-   "checkedAt": "2026-12-31T03:34:55.242Z",
+   "checkedAt": "2026-12-31T03:40:43.941Z",
    "complete": true
   },
   {
    "day": 0,
    "dir": "up",
    "date": "2026-12-31",
-   "checkedAt": "2026-12-31T03:34:47.047Z",
+   "checkedAt": "2026-12-31T03:41:24.810Z",
    "complete": true
   },
   {
    "day": 1,
    "dir": "down",
    "date": "2027-01-01",
-   "checkedAt": "2026-12-31T03:34:50.822Z",
+   "checkedAt": "2026-12-31T03:41:42.524Z",
    "complete": true
   },
   {
    "day": 1,
    "dir": "up",
    "date": "2027-01-01",
-   "checkedAt": "2026-12-31T03:35:49.997Z",
+   "checkedAt": "2026-12-31T03:41:15.869Z",
    "complete": true
   },
   {
    "day": 2,
    "dir": "down",
    "date": "2027-01-02",
-   "checkedAt": "2026-12-31T03:34:50.092Z",
+   "checkedAt": "2026-12-31T03:40:49.000Z",
    "complete": true
   },
   {
    "day": 2,
    "dir": "up",
    "date": "2027-01-02",
-   "checkedAt": "2026-12-31T03:35:01.492Z",
+   "checkedAt": "2026-12-31T03:41:28.800Z",
    "complete": true
   },
   {
    "day": 3,
    "dir": "down",
    "date": "2027-01-03",
-   "checkedAt": "2026-12-31T03:35:33.707Z",
+   "checkedAt": "2026-12-31T03:40:39.558Z",
    "complete": true
   },
   {
    "day": 3,
    "dir": "up",
    "date": "2027-01-03",
-   "checkedAt": "2026-12-31T03:35:15.480Z",
+   "checkedAt": "2026-12-31T03:40:48.712Z",
    "complete": true
   }
  ],
@@ -437,7 +437,7 @@
    "train": "N1",
    "departs": "09:55 AM",
    "arrives": "11:18 AM",
-   "economy": 1,
+   "economy": 0,
    "first": 2
   },
   {
@@ -898,7 +898,7 @@
    "departs": "11:53 AM",
    "arrives": "12:36 PM",
    "economy": 7,
-   "first": 20
+   "first": 17
   },
   {
    "date": "2027-01-01",
@@ -928,7 +928,7 @@
    "departs": "11:21 AM",
    "arrives": "12:36 PM",
    "economy": 0,
-   "first": 14
+   "first": 12
   },
   {
    "date": "2027-01-01",
@@ -938,7 +938,7 @@
    "departs": "11:21 AM",
    "arrives": "11:51 AM",
    "economy": 3,
-   "first": 15
+   "first": 10
   },
   {
    "date": "2027-01-01",
@@ -948,7 +948,7 @@
    "departs": "09:55 AM",
    "arrives": "02:10 PM",
    "economy": 0,
-   "first": 14
+   "first": 6
   },
   {
    "date": "2027-01-01",
@@ -958,7 +958,7 @@
    "departs": "09:55 AM",
    "arrives": "01:45 PM",
    "economy": 0,
-   "first": 14
+   "first": 12
   },
   {
    "date": "2027-01-01",
