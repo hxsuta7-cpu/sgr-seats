@@ -1,7 +1,9 @@
 {
- "attemptedAt": "2026-12-31T14:37:28.881Z",
+ "attemptedAt": "2026-12-31T15:07:20.857Z",
  "ok": true,
  "failedChunks": [],
- "errors": [],
+ "errors": [
+  "[chunk 28] MBA-NBO 2027-01-28 Inter-County: results page had no trains and no \"fully booked\" notice: Book a Train Stations About Us Search Results Book a Train Your Search: FROM : Mombasa Terminus TO : Nairobi Terminus DEPARTURE DATE : Thu, Jan 28 2027 Modify S"
+ ],
  "diag": []
 }
