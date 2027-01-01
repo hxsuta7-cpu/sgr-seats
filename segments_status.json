@@ -1,5 +1,7 @@
 {
- "attemptedAt": "2027-01-01T15:09:19.378Z",
+ "attemptedAt": "2027-01-01T15:37:13.353Z",
  "ok": true,
- "errors": []
+ "errors": [
+  "[2down] Miaseny>Mombasa Terminus 2027-01-03: page.waitForURL: Timeout 30000ms exceeded."
+ ]
 }
