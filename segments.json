@@ -1,61 +1,61 @@
 {
  "source": "live",
- "generatedAt": "2027-01-01T18:06:03.705Z",
+ "generatedAt": "2027-01-01T18:13:30.589Z",
  "shards": [
   {
    "day": 0,
    "dir": "down",
    "date": "2027-01-01",
-   "checkedAt": "2027-01-01T18:05:44.841Z",
+   "checkedAt": "2027-01-01T18:11:35.043Z",
    "complete": true
   },
   {
    "day": 0,
    "dir": "up",
    "date": "2027-01-01",
-   "checkedAt": "2027-01-01T18:05:16.091Z",
+   "checkedAt": "2027-01-01T18:11:36.813Z",
    "complete": true
   },
   {
    "day": 1,
    "dir": "down",
    "date": "2027-01-02",
-   "checkedAt": "2027-01-01T18:05:49.489Z",
+   "checkedAt": "2027-01-01T18:10:39.100Z",
    "complete": true
   },
   {
    "day": 1,
    "dir": "up",
    "date": "2027-01-02",
-   "checkedAt": "2027-01-01T18:05:48.397Z",
+   "checkedAt": "2027-01-01T18:11:15.123Z",
    "complete": true
   },
   {
    "day": 2,
    "dir": "down",
    "date": "2027-01-03",
-   "checkedAt": "2027-01-01T18:05:16.466Z",
+   "checkedAt": "2027-01-01T18:10:52.658Z",
    "complete": true
   },
   {
    "day": 2,
    "dir": "up",
    "date": "2027-01-03",
-   "checkedAt": "2027-01-01T18:05:46.753Z",
+   "checkedAt": "2027-01-01T18:12:15.325Z",
    "complete": true
   },
   {
    "day": 3,
    "dir": "down",
    "date": "2027-01-04",
-   "checkedAt": "2027-01-01T18:05:08.163Z",
+   "checkedAt": "2027-01-01T18:11:00.793Z",
    "complete": true
   },
   {
    "day": 3,
    "dir": "up",
    "date": "2027-01-04",
-   "checkedAt": "2027-01-01T18:05:26.810Z",
+   "checkedAt": "2027-01-01T18:13:16.321Z",
    "complete": true
   }
  ],
@@ -277,7 +277,7 @@
    "train": "N2",
    "departs": "08:00 AM",
    "arrives": "09:27 AM",
-   "economy": 257,
+   "economy": 256,
    "first": 36
   },
   {
