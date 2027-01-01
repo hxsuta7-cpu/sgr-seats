@@ -1,5 +1,7 @@
 {
- "attemptedAt": "2027-01-01T18:13:30.589Z",
+ "attemptedAt": "2027-01-01T18:38:18.123Z",
  "ok": true,
- "errors": []
+ "errors": [
+  "[3up] Athi River>Nairobi Terminus 2027-01-04: page.waitForURL: Timeout 30000ms exceeded."
+ ]
 }
