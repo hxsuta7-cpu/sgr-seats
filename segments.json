@@ -1,61 +1,61 @@
 {
  "source": "live",
- "generatedAt": "2027-01-01T01:45:19.174Z",
+ "generatedAt": "2027-01-01T02:06:04.237Z",
  "shards": [
   {
    "day": 0,
    "dir": "down",
    "date": "2027-01-01",
-   "checkedAt": "2027-01-01T01:44:26.961Z",
+   "checkedAt": "2027-01-01T02:05:09.538Z",
    "complete": true
   },
   {
    "day": 0,
    "dir": "up",
    "date": "2027-01-01",
-   "checkedAt": "2027-01-01T01:44:57.990Z",
+   "checkedAt": "2027-01-01T02:05:53.579Z",
    "complete": true
   },
   {
    "day": 1,
    "dir": "down",
    "date": "2027-01-02",
-   "checkedAt": "2027-01-01T01:44:28.480Z",
+   "checkedAt": "2027-01-01T02:05:07.878Z",
    "complete": true
   },
   {
    "day": 1,
    "dir": "up",
    "date": "2027-01-02",
-   "checkedAt": "2027-01-01T01:45:00.938Z",
+   "checkedAt": "2027-01-01T02:04:55.499Z",
    "complete": true
   },
   {
    "day": 2,
    "dir": "down",
    "date": "2027-01-03",
-   "checkedAt": "2027-01-01T01:44:17.292Z",
+   "checkedAt": "2027-01-01T02:04:51.674Z",
    "complete": true
   },
   {
    "day": 2,
    "dir": "up",
    "date": "2027-01-03",
-   "checkedAt": "2027-01-01T01:44:15.426Z",
+   "checkedAt": "2027-01-01T02:05:15.087Z",
    "complete": true
   },
   {
    "day": 3,
    "dir": "down",
    "date": "2027-01-04",
-   "checkedAt": "2027-01-01T01:44:13.831Z",
+   "checkedAt": "2027-01-01T02:05:30.079Z",
    "complete": true
   },
   {
    "day": 3,
    "dir": "up",
    "date": "2027-01-04",
-   "checkedAt": "2027-01-01T01:44:18.594Z",
+   "checkedAt": "2027-01-01T02:05:17.626Z",
    "complete": true
   }
  ],
@@ -767,7 +767,7 @@
    "train": "N2",
    "departs": "08:00 AM",
    "arrives": "09:27 AM",
-   "economy": 286,
+   "economy": 282,
    "first": 69
   },
   {
@@ -837,7 +837,7 @@
    "train": "N2",
    "departs": "08:22 AM",
    "arrives": "09:27 AM",
-   "economy": 287,
+   "economy": 283,
    "first": 72
   },
   {
@@ -1807,7 +1807,7 @@
    "train": "N1",
    "departs": "09:14 AM",
    "arrives": "09:49 AM",
-   "economy": 8,
+   "economy": 9,
    "first": 1
   },
   {
@@ -1817,7 +1817,7 @@
    "train": "N1",
    "departs": "08:28 AM",
    "arrives": "09:49 AM",
-   "economy": 7,
+   "economy": 8,
    "first": 1
   },
   {
@@ -1827,7 +1827,7 @@
    "train": "N1",
    "departs": "08:28 AM",
    "arrives": "09:12 AM",
-   "economy": 10,
+   "economy": 11,
    "first": 1
   },
   {
