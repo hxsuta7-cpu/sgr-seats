@@ -1,18 +1,18 @@
 {
  "source": "live",
- "generatedAt": "2027-01-01T07:36:43.430Z",
+ "generatedAt": "2027-01-01T08:07:21.178Z",
  "chunks": [
   {
    "start": 0,
    "days": 4,
-   "checkedAt": "2027-01-01T07:36:29.866Z",
+   "checkedAt": "2027-01-01T08:07:06.575Z",
    "lo": "2027-01-01",
    "hi": "2027-01-04"
   },
   {
    "start": 4,
    "days": 4,
-   "checkedAt": "2027-01-01T07:35:24.524Z",
+   "checkedAt": "2027-01-01T08:06:26.425Z",
    "lo": "2027-01-05",
    "hi": "2027-01-08"
   },
@@ -61,6 +61,16 @@
  ],
  "trains": [
   {
+   "route": "MBA-NBO",
+   "date": "2027-01-01",
+   "type": "Express",
+   "train": "E1",
+   "departs": "03:00 PM",
+   "arrives": "08:18 PM",
+   "economy": 0,
+   "first": 2
+  },
+  {
    "route": "NBO-MBA",
    "date": "2027-01-01",
    "type": "Express",
@@ -68,7 +78,7 @@
    "departs": "03:00 PM",
    "arrives": "08:30 PM",
    "economy": 0,
-   "first": 32
+   "first": 28
   },
   {
    "route": "NBO-MBA",
@@ -78,17 +88,7 @@
    "departs": "10:00 PM",
    "arrives": "03:45 AM",
    "economy": 0,
-   "first": 88
-  },
-  {
-   "route": "NBO-MBA",
-   "date": "2027-01-02",
-   "type": "Inter-County",
-   "train": "N2",
-   "departs": "08:00 AM",
-   "arrives": "02:00 PM",
-   "economy": 0,
-   "first": 4
+   "first": 87
   },
   {
    "route": "NBO-MBA",
@@ -98,7 +98,7 @@
    "departs": "10:00 PM",
    "arrives": "03:45 AM",
    "economy": 0,
-   "first": 56
+   "first": 59
   },
   {
    "route": "NBO-MBA",
@@ -108,7 +108,7 @@
    "departs": "03:00 PM",
    "arrives": "08:30 PM",
    "economy": 0,
-   "first": 18
+   "first": 17
   },
   {
    "route": "NBO-MBA",
@@ -137,7 +137,7 @@
    "train": "E4",
    "departs": "10:00 PM",
    "arrives": "03:45 AM",
-   "economy": 434,
+   "economy": 426,
    "first": 195
   },
   {
@@ -147,7 +147,7 @@
    "train": "E2",
    "departs": "03:00 PM",
    "arrives": "08:30 PM",
-   "economy": 496,
+   "economy": 493,
    "first": 60
   },
   {
@@ -157,7 +157,7 @@
    "train": "N2",
    "departs": "08:00 AM",
    "arrives": "02:00 PM",
-   "economy": 367,
+   "economy": 362,
    "first": 0
   },
   {
@@ -167,8 +167,8 @@
    "train": "E4",
    "departs": "10:00 PM",
    "arrives": "03:45 AM",
-   "economy": 776,
-   "first": 160
+   "economy": 773,
+   "first": 157
   },
   {
    "route": "NBO-MBA",
@@ -187,7 +187,7 @@
    "train": "N2",
    "departs": "08:00 AM",
    "arrives": "02:00 PM",
-   "economy": 587,
+   "economy": 584,
    "first": 19
   },
   {
@@ -197,7 +197,7 @@
    "train": "E4",
    "departs": "10:00 PM",
    "arrives": "03:45 AM",
-   "economy": 674,
+   "economy": 673,
    "first": 182
   },
   {
@@ -207,7 +207,7 @@
    "train": "E1",
    "departs": "03:00 PM",
    "arrives": "08:18 PM",
-   "economy": 63,
+   "economy": 58,
    "first": 0
   },
   {
@@ -228,7 +228,7 @@
    "departs": "08:00 AM",
    "arrives": "02:10 PM",
    "economy": 0,
-   "first": 65
+   "first": 64
   },
   {
    "route": "MBA-NBO",
@@ -238,7 +238,7 @@
    "departs": "10:00 PM",
    "arrives": "03:55 AM",
    "economy": 667,
-   "first": 131
+   "first": 130
   },
   {
    "route": "NBO-MBA",
@@ -247,7 +247,7 @@
    "train": "E4",
    "departs": "10:00 PM",
    "arrives": "03:45 AM",
-   "economy": 748,
+   "economy": 747,
    "first": 52
   },
   {
@@ -257,7 +257,7 @@
    "train": "E1",
    "departs": "03:00 PM",
    "arrives": "08:18 PM",
-   "economy": 498,
+   "economy": 497,
    "first": 0
   },
   {
@@ -267,7 +267,7 @@
    "train": "E2",
    "departs": "03:00 PM",
    "arrives": "08:30 PM",
-   "economy": 665,
+   "economy": 664,
    "first": 128
   },
   {
@@ -277,7 +277,7 @@
    "train": "N1",
    "departs": "08:00 AM",
    "arrives": "02:10 PM",
-   "economy": 85,
+   "economy": 565,
    "first": 63
   },
   {
@@ -287,8 +287,8 @@
    "train": "N2",
    "departs": "08:00 AM",
    "arrives": "02:00 PM",
-   "economy": 571,
-   "first": 39
+   "economy": 564,
+   "first": 33
   },
   {
    "route": "MBA-NBO",
@@ -297,7 +297,7 @@
    "train": "E3",
    "departs": "10:00 PM",
    "arrives": "03:55 AM",
-   "economy": 736,
+   "economy": 735,
    "first": 48
   },
   {
