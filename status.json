@@ -1,9 +1,7 @@
 {
- "attemptedAt": "2027-01-01T20:22:50.639Z",
+ "attemptedAt": "2027-01-01T20:37:24.161Z",
  "ok": true,
  "failedChunks": [],
- "errors": [
-  "[chunk 0] NBO-MBA 2027-01-02 Express: page.waitForURL: Timeout 30000ms exceeded."
- ],
+ "errors": [],
  "diag": []
 }
