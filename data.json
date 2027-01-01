@@ -1,6 +1,6 @@
 {
  "source": "live",
- "generatedAt": "2027-01-01T04:36:36.775Z",
+ "generatedAt": "2027-01-01T05:07:17.642Z",
  "chunks": [
   {
    "start": 0,
@@ -19,42 +19,42 @@
   {
    "start": 8,
    "days": 4,
-   "checkedAt": "2027-01-01T03:06:10.075Z",
+   "checkedAt": "2027-01-01T05:06:05.614Z",
    "lo": "2027-01-09",
    "hi": "2027-01-12"
   },
   {
    "start": 12,
    "days": 4,
-   "checkedAt": "2027-01-01T03:05:32.254Z",
+   "checkedAt": "2027-01-01T05:06:44.402Z",
    "lo": "2027-01-13",
    "hi": "2027-01-16"
   },
   {
    "start": 16,
    "days": 4,
-   "checkedAt": "2027-01-01T03:06:20.662Z",
+   "checkedAt": "2027-01-01T05:06:16.729Z",
    "lo": "2027-01-17",
    "hi": "2027-01-20"
   },
   {
    "start": 20,
    "days": 4,
-   "checkedAt": "2027-01-01T03:05:39.879Z",
+   "checkedAt": "2027-01-01T05:05:47.894Z",
    "lo": "2027-01-21",
    "hi": "2027-01-24"
   },
   {
    "start": 24,
    "days": 4,
-   "checkedAt": "2027-01-01T03:05:43.037Z",
+   "checkedAt": "2027-01-01T05:05:45.252Z",
    "lo": "2027-01-25",
    "hi": "2027-01-28"
   },
   {
    "start": 28,
    "days": 4,
-   "checkedAt": "2027-01-01T03:06:12.633Z",
+   "checkedAt": "2027-01-01T05:05:49.836Z",
    "lo": "2027-01-29",
    "hi": "2027-02-01"
   }
@@ -327,7 +327,7 @@
    "train": "E1",
    "departs": "03:00 PM",
    "arrives": "08:18 PM",
-   "economy": 471,
+   "economy": 470,
    "first": 0
   },
   {
@@ -387,7 +387,7 @@
    "train": "E2",
    "departs": "03:00 PM",
    "arrives": "08:30 PM",
-   "economy": 769,
+   "economy": 768,
    "first": 121
   },
   {
@@ -427,7 +427,7 @@
    "train": "E1",
    "departs": "03:00 PM",
    "arrives": "08:18 PM",
-   "economy": 687,
+   "economy": 686,
    "first": 55
   },
   {
@@ -667,7 +667,7 @@
    "train": "E1",
    "departs": "03:00 PM",
    "arrives": "08:18 PM",
-   "economy": 799,
+   "economy": 798,
    "first": 150
   },
   {
@@ -1587,7 +1587,7 @@
    "train": "N1",
    "departs": "08:00 AM",
    "arrives": "02:10 PM",
-   "economy": 835,
+   "economy": 833,
    "first": 181
   },
   {
