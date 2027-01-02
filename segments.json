@@ -1,75 +1,65 @@
 {
  "source": "live",
- "generatedAt": "2027-01-02T10:07:45.812Z",
+ "generatedAt": "2027-01-02T10:39:06.046Z",
  "shards": [
   {
    "day": 0,
    "dir": "down",
    "date": "2027-01-02",
-   "checkedAt": "2027-01-02T10:07:31.157Z",
+   "checkedAt": "2027-01-02T10:36:47.459Z",
    "complete": true
   },
   {
    "day": 0,
    "dir": "up",
    "date": "2027-01-02",
-   "checkedAt": "2027-01-02T10:06:37.697Z",
+   "checkedAt": "2027-01-02T10:38:51.712Z",
    "complete": true
   },
   {
    "day": 1,
    "dir": "down",
    "date": "2027-01-03",
-   "checkedAt": "2027-01-02T10:06:16.198Z",
+   "checkedAt": "2027-01-02T10:36:29.897Z",
    "complete": true
   },
   {
    "day": 1,
    "dir": "up",
    "date": "2027-01-03",
-   "checkedAt": "2027-01-02T10:05:07.045Z",
+   "checkedAt": "2027-01-02T10:37:12.196Z",
    "complete": true
   },
   {
    "day": 2,
    "dir": "down",
    "date": "2027-01-04",
-   "checkedAt": "2027-01-02T10:06:39.089Z",
+   "checkedAt": "2027-01-02T10:36:44.549Z",
    "complete": true
   },
   {
    "day": 2,
    "dir": "up",
    "date": "2027-01-04",
-   "checkedAt": "2027-01-02T10:06:42.242Z",
+   "checkedAt": "2027-01-02T10:37:24.385Z",
    "complete": true
   },
   {
    "day": 3,
    "dir": "down",
    "date": "2027-01-05",
-   "checkedAt": "2027-01-02T10:07:33.006Z",
+   "checkedAt": "2027-01-02T10:36:15.608Z",
    "complete": true
   },
   {
    "day": 3,
    "dir": "up",
    "date": "2027-01-05",
-   "checkedAt": "2027-01-02T10:06:06.659Z",
+   "checkedAt": "2027-01-02T10:36:52.977Z",
    "complete": true
   }
  ],
  "segments": [
-  {
-   "date": "2027-01-02",
-   "from": "Mariakani",
-   "to": "Mombasa Terminus",
-   "train": "N2",
-   "departs": "01:30 PM",
-   "arrives": "02:00 PM",
-   "economy": 80,
-   "first": 21
-  },
   {
    "date": "2027-01-02",
    "from": "Athi River",
@@ -87,8 +77,8 @@
    "train": "N2",
    "departs": "08:00 AM",
    "arrives": "09:27 AM",
-   "economy": 236,
-   "first": 36
+   "economy": 235,
+   "first": 38
   },
   {
    "date": "2027-01-03",
@@ -97,7 +87,7 @@
    "train": "N2",
    "departs": "08:00 AM",
    "arrives": "10:14 AM",
-   "economy": 121,
+   "economy": 120,
    "first": 16
   },
   {
@@ -112,13 +102,53 @@
   },
   {
    "date": "2027-01-03",
+   "from": "Nairobi Terminus",
+   "to": "Voi",
+   "train": "N2",
+   "departs": "08:00 AM",
+   "arrives": "12:02 PM",
+   "economy": 0,
+   "first": 1
+  },
+  {
+   "date": "2027-01-03",
+   "from": "Nairobi Terminus",
+   "to": "Miaseny",
+   "train": "N2",
+   "departs": "08:00 AM",
+   "arrives": "12:41 PM",
+   "economy": 0,
+   "first": 1
+  },
+  {
+   "date": "2027-01-03",
+   "from": "Nairobi Terminus",
+   "to": "Mariakani",
+   "train": "N2",
+   "departs": "08:00 AM",
+   "arrives": "01:27 PM",
+   "economy": 0,
+   "first": 1
+  },
+  {
+   "date": "2027-01-03",
+   "from": "Nairobi Terminus",
+   "to": "Mombasa Terminus",
+   "train": "N2",
+   "departs": "08:00 AM",
+   "arrives": "02:00 PM",
+   "economy": 0,
+   "first": 1
+  },
+  {
+   "date": "2027-01-03",
    "from": "Athi River",
    "to": "Emali",
    "train": "N2",
    "departs": "08:22 AM",
    "arrives": "09:27 AM",
-   "economy": 239,
-   "first": 36
+   "economy": 238,
+   "first": 38
   },
   {
    "date": "2027-01-03",
@@ -142,6 +172,46 @@
   },
   {
    "date": "2027-01-03",
+   "from": "Athi River",
+   "to": "Voi",
+   "train": "N2",
+   "departs": "08:22 AM",
+   "arrives": "12:02 PM",
+   "economy": 0,
+   "first": 1
+  },
+  {
+   "date": "2027-01-03",
+   "from": "Athi River",
+   "to": "Miaseny",
+   "train": "N2",
+   "departs": "08:22 AM",
+   "arrives": "12:41 PM",
+   "economy": 0,
+   "first": 1
+  },
+  {
+   "date": "2027-01-03",
+   "from": "Athi River",
+   "to": "Mariakani",
+   "train": "N2",
+   "departs": "08:22 AM",
+   "arrives": "01:27 PM",
+   "economy": 0,
+   "first": 1
+  },
+  {
+   "date": "2027-01-03",
+   "from": "Athi River",
+   "to": "Mombasa Terminus",
+   "train": "N2",
+   "departs": "08:22 AM",
+   "arrives": "02:00 PM",
+   "economy": 0,
+   "first": 1
+  },
+  {
+   "date": "2027-01-03",
    "from": "Emali",
    "to": "Kibwezi",
    "train": "N2",
@@ -162,13 +232,53 @@
   },
   {
    "date": "2027-01-03",
+   "from": "Emali",
+   "to": "Voi",
+   "train": "N2",
+   "departs": "09:31 AM",
+   "arrives": "12:02 PM",
+   "economy": 0,
+   "first": 1
+  },
+  {
+   "date": "2027-01-03",
+   "from": "Emali",
+   "to": "Miaseny",
+   "train": "N2",
+   "departs": "09:31 AM",
+   "arrives": "12:41 PM",
+   "economy": 0,
+   "first": 1
+  },
+  {
+   "date": "2027-01-03",
+   "from": "Emali",
+   "to": "Mariakani",
+   "train": "N2",
+   "departs": "09:31 AM",
+   "arrives": "01:27 PM",
+   "economy": 0,
+   "first": 1
+  },
+  {
+   "date": "2027-01-03",
+   "from": "Emali",
+   "to": "Mombasa Terminus",
+   "train": "N2",
+   "departs": "09:31 AM",
+   "arrives": "02:00 PM",
+   "economy": 0,
+   "first": 1
+  },
+  {
+   "date": "2027-01-03",
    "from": "Kibwezi",
    "to": "Mtito Andei",
    "train": "N2",
    "departs": "10:18 AM",
    "arrives": "10:50 AM",
    "economy": 22,
-   "first": 15
+   "first": 16
   },
   {
    "date": "2027-01-03",
@@ -178,7 +288,37 @@
    "departs": "10:18 AM",
    "arrives": "12:02 PM",
    "economy": 0,
-   "first": 3
+   "first": 4
+  },
+  {
+   "date": "2027-01-03",
+   "from": "Kibwezi",
+   "to": "Miaseny",
+   "train": "N2",
+   "departs": "10:18 AM",
+   "arrives": "12:41 PM",
+   "economy": 0,
+   "first": 1
+  },
+  {
+   "date": "2027-01-03",
+   "from": "Kibwezi",
+   "to": "Mariakani",
+   "train": "N2",
+   "departs": "10:18 AM",
+   "arrives": "01:27 PM",
+   "economy": 0,
+   "first": 1
+  },
+  {
+   "date": "2027-01-03",
+   "from": "Kibwezi",
+   "to": "Mombasa Terminus",
+   "train": "N2",
+   "departs": "10:18 AM",
+   "arrives": "02:00 PM",
+   "economy": 0,
+   "first": 1
   },
   {
    "date": "2027-01-03",
@@ -188,7 +328,87 @@
    "departs": "10:54 AM",
    "arrives": "12:02 PM",
    "economy": 0,
+   "first": 4
+  },
+  {
+   "date": "2027-01-03",
+   "from": "Mtito Andei",
+   "to": "Miaseny",
+   "train": "N2",
+   "departs": "10:54 AM",
+   "arrives": "12:41 PM",
+   "economy": 0,
+   "first": 1
+  },
+  {
+   "date": "2027-01-03",
+   "from": "Mtito Andei",
+   "to": "Mariakani",
+   "train": "N2",
+   "departs": "10:54 AM",
+   "arrives": "01:27 PM",
+   "economy": 0,
+   "first": 1
+  },
+  {
+   "date": "2027-01-03",
+   "from": "Mtito Andei",
+   "to": "Mombasa Terminus",
+   "train": "N2",
+   "departs": "10:54 AM",
+   "arrives": "02:00 PM",
+   "economy": 0,
+   "first": 1
+  },
+  {
+   "date": "2027-01-03",
+   "from": "Voi",
+   "to": "Miaseny",
+   "train": "N2",
+   "departs": "12:08 PM",
+   "arrives": "12:41 PM",
+   "economy": 0,
+   "first": 1
+  },
+  {
+   "date": "2027-01-03",
+   "from": "Voi",
+   "to": "Mariakani",
+   "train": "N2",
+   "departs": "12:08 PM",
+   "arrives": "01:27 PM",
+   "economy": 0,
+   "first": 1
+  },
+  {
+   "date": "2027-01-03",
+   "from": "Voi",
+   "to": "Mombasa Terminus",
+   "train": "N2",
+   "departs": "12:08 PM",
+   "arrives": "02:00 PM",
+   "economy": 0,
+   "first": 1
+  },
+  {
+   "date": "2027-01-03",
+   "from": "Miaseny",
+   "to": "Mariakani",
+   "train": "N2",
+   "departs": "12:43 PM",
+   "arrives": "01:27 PM",
+   "economy": 0,
    "first": 3
+  },
+  {
+   "date": "2027-01-03",
+   "from": "Miaseny",
+   "to": "Mombasa Terminus",
+   "train": "N2",
+   "departs": "12:43 PM",
+   "arrives": "02:00 PM",
+   "economy": 0,
+   "first": 1
   },
   {
    "date": "2027-01-03",
@@ -198,7 +418,7 @@
    "departs": "01:30 PM",
    "arrives": "02:00 PM",
    "economy": 145,
-   "first": 24
+   "first": 27
   },
   {
    "date": "2027-01-03",
@@ -427,77 +647,17 @@
    "train": "N1",
    "departs": "01:47 PM",
    "arrives": "02:10 PM",
-   "economy": 66,
+   "economy": 64,
    "first": 1
   },
   {
    "date": "2027-01-04",
-   "from": "Emali",
-   "to": "Nairobi Terminus",
-   "train": "N1",
-   "departs": "12:39 PM",
-   "arrives": "02:10 PM",
-   "economy": 2,
-   "first": 0
-  },
-  {
-   "date": "2027-01-04",
-   "from": "Emali",
-   "to": "Athi River",
-   "train": "N1",
-   "departs": "12:39 PM",
-   "arrives": "01:45 PM",
-   "economy": 2,
-   "first": 0
-  },
-  {
-   "date": "2027-01-04",
-   "from": "Kibwezi",
-   "to": "Nairobi Terminus",
-   "train": "N1",
-   "departs": "11:53 AM",
-   "arrives": "02:10 PM",
-   "economy": 2,
-   "first": 0
-  },
-  {
-   "date": "2027-01-04",
-   "from": "Kibwezi",
-   "to": "Athi River",
-   "train": "N1",
-   "departs": "11:53 AM",
-   "arrives": "01:45 PM",
-   "economy": 2,
-   "first": 0
-  },
-  {
-   "date": "2027-01-04",
    "from": "Kibwezi",
    "to": "Emali",
    "train": "N1",
    "departs": "11:53 AM",
    "arrives": "12:36 PM",
-   "economy": 6,
-   "first": 0
-  },
-  {
-   "date": "2027-01-04",
-   "from": "Mtito Andei",
-   "to": "Nairobi Terminus",
-   "train": "N1",
-   "departs": "11:21 AM",
-   "arrives": "02:10 PM",
-   "economy": 1,
-   "first": 0
-  },
-  {
-   "date": "2027-01-04",
-   "from": "Mtito Andei",
-   "to": "Athi River",
-   "train": "N1",
-   "departs": "11:21 AM",
-   "arrives": "01:45 PM",
-   "economy": 1,
+   "economy": 5,
    "first": 0
   },
   {
@@ -507,7 +667,7 @@
    "train": "N1",
    "departs": "11:21 AM",
    "arrives": "12:36 PM",
-   "economy": 3,
+   "economy": 2,
    "first": 0
   },
   {
@@ -517,17 +677,7 @@
    "train": "N1",
    "departs": "11:21 AM",
    "arrives": "11:51 AM",
-   "economy": 7,
-   "first": 0
-  },
-  {
-   "date": "2027-01-04",
-   "from": "Voi",
-   "to": "Athi River",
-   "train": "N1",
-   "departs": "09:55 AM",
-   "arrives": "01:45 PM",
-   "economy": 1,
+   "economy": 6,
    "first": 0
   },
   {
@@ -539,6 +689,16 @@
    "arrives": "09:49 AM",
    "economy": 0,
    "first": 1
+  },
+  {
+   "date": "2027-01-04",
+   "from": "Mariakani",
+   "to": "Nairobi Terminus",
+   "train": "N1",
+   "departs": "08:28 AM",
+   "arrives": "02:10 PM",
+   "economy": 1,
+   "first": 0
   },
   {
    "date": "2027-01-04",
@@ -561,13 +721,23 @@
    "first": 1
   },
   {
+   "date": "2027-01-04",
+   "from": "Mombasa Terminus",
+   "to": "Nairobi Terminus",
+   "train": "N1",
+   "departs": "08:00 AM",
+   "arrives": "02:10 PM",
+   "economy": 1,
+   "first": 0
+  },
+  {
    "date": "2027-01-05",
    "from": "Nairobi Terminus",
    "to": "Emali",
    "train": "N2",
    "departs": "08:00 AM",
    "arrives": "09:27 AM",
-   "economy": 297,
+   "economy": 294,
    "first": 69
   },
   {
@@ -577,7 +747,7 @@
    "train": "N2",
    "departs": "08:00 AM",
    "arrives": "10:14 AM",
-   "economy": 188,
+   "economy": 185,
    "first": 19
   },
   {
@@ -587,7 +757,7 @@
    "train": "N2",
    "departs": "08:00 AM",
    "arrives": "10:50 AM",
-   "economy": 188,
+   "economy": 185,
    "first": 17
   },
   {
@@ -597,7 +767,7 @@
    "train": "N2",
    "departs": "08:00 AM",
    "arrives": "12:02 PM",
-   "economy": 188,
+   "economy": 185,
    "first": 15
   },
   {
@@ -607,7 +777,7 @@
    "train": "N2",
    "departs": "08:00 AM",
    "arrives": "12:41 PM",
-   "economy": 186,
+   "economy": 185,
    "first": 1
   },
   {
@@ -617,7 +787,7 @@
    "train": "N2",
    "departs": "08:00 AM",
    "arrives": "01:27 PM",
-   "economy": 186,
+   "economy": 185,
    "first": 1
   },
   {
@@ -627,7 +797,7 @@
    "train": "N2",
    "departs": "08:00 AM",
    "arrives": "02:00 PM",
-   "economy": 186,
+   "economy": 185,
    "first": 0
   },
   {
@@ -637,7 +807,7 @@
    "train": "N2",
    "departs": "08:22 AM",
    "arrives": "09:27 AM",
-   "economy": 300,
+   "economy": 297,
    "first": 69
   },
   {
@@ -647,7 +817,7 @@
    "train": "N2",
    "departs": "08:22 AM",
    "arrives": "10:14 AM",
-   "economy": 190,
+   "economy": 187,
    "first": 19
   },
   {
@@ -657,7 +827,7 @@
    "train": "N2",
    "departs": "08:22 AM",
    "arrives": "10:50 AM",
-   "economy": 190,
+   "economy": 187,
    "first": 17
   },
   {
@@ -667,7 +837,7 @@
    "train": "N2",
    "departs": "08:22 AM",
    "arrives": "12:02 PM",
-   "economy": 189,
+   "economy": 186,
    "first": 15
   },
   {
@@ -677,7 +847,7 @@
    "train": "N2",
    "departs": "08:22 AM",
    "arrives": "12:41 PM",
-   "economy": 187,
+   "economy": 186,
    "first": 1
   },
   {
@@ -687,7 +857,7 @@
    "train": "N2",
    "departs": "08:22 AM",
    "arrives": "01:27 PM",
-   "economy": 187,
+   "economy": 186,
    "first": 1
   },
   {
@@ -697,7 +867,7 @@
    "train": "N2",
    "departs": "08:22 AM",
    "arrives": "02:00 PM",
-   "economy": 186,
+   "economy": 185,
    "first": 0
   },
   {
@@ -707,7 +877,7 @@
    "train": "N2",
    "departs": "09:31 AM",
    "arrives": "10:14 AM",
-   "economy": 190,
+   "economy": 187,
    "first": 26
   },
   {
@@ -717,7 +887,7 @@
    "train": "N2",
    "departs": "09:31 AM",
    "arrives": "10:50 AM",
-   "economy": 190,
+   "economy": 188,
    "first": 21
   },
   {
@@ -727,7 +897,7 @@
    "train": "N2",
    "departs": "09:31 AM",
    "arrives": "12:02 PM",
-   "economy": 189,
+   "economy": 187,
    "first": 19
   },
   {
@@ -767,7 +937,7 @@
    "train": "N2",
    "departs": "10:18 AM",
    "arrives": "10:50 AM",
-   "economy": 229,
+   "economy": 230,
    "first": 22
   },
   {
@@ -777,7 +947,7 @@
    "train": "N2",
    "departs": "10:18 AM",
    "arrives": "12:02 PM",
-   "economy": 218,
+   "economy": 219,
    "first": 20
   },
   {
@@ -787,7 +957,7 @@
    "train": "N2",
    "departs": "10:18 AM",
    "arrives": "12:41 PM",
-   "economy": 207,
+   "economy": 208,
    "first": 1
   },
   {
@@ -797,7 +967,7 @@
    "train": "N2",
    "departs": "10:18 AM",
    "arrives": "01:27 PM",
-   "economy": 207,
+   "economy": 208,
    "first": 1
   },
   {
@@ -857,7 +1027,7 @@
    "train": "N2",
    "departs": "12:08 PM",
    "arrives": "12:41 PM",
-   "economy": 296,
+   "economy": 295,
    "first": 1
   },
   {
@@ -867,7 +1037,7 @@
    "train": "N2",
    "departs": "12:08 PM",
    "arrives": "01:27 PM",
-   "economy": 292,
+   "economy": 291,
    "first": 1
   },
   {
@@ -877,7 +1047,7 @@
    "train": "N2",
    "departs": "12:08 PM",
    "arrives": "02:00 PM",
-   "economy": 279,
+   "economy": 278,
    "first": 0
   },
   {
@@ -887,7 +1057,7 @@
    "train": "N2",
    "departs": "12:43 PM",
    "arrives": "01:27 PM",
-   "economy": 301,
+   "economy": 300,
    "first": 2
   },
   {
@@ -897,7 +1067,7 @@
    "train": "N2",
    "departs": "12:43 PM",
    "arrives": "02:00 PM",
-   "economy": 287,
+   "economy": 286,
    "first": 1
   },
   {
@@ -907,7 +1077,7 @@
    "train": "N2",
    "departs": "01:30 PM",
    "arrives": "02:00 PM",
-   "economy": 356,
+   "economy": 355,
    "first": 9
   },
   {
@@ -917,7 +1087,7 @@
    "train": "N1",
    "departs": "01:47 PM",
    "arrives": "02:10 PM",
-   "economy": 234,
+   "economy": 235,
    "first": 11
   },
   {
@@ -927,7 +1097,7 @@
    "train": "N1",
    "departs": "12:39 PM",
    "arrives": "02:10 PM",
-   "economy": 96,
+   "economy": 97,
    "first": 7
   },
   {
@@ -937,7 +1107,7 @@
    "train": "N1",
    "departs": "12:39 PM",
    "arrives": "01:45 PM",
-   "economy": 101,
+   "economy": 102,
    "first": 8
   },
   {
@@ -947,7 +1117,7 @@
    "train": "N1",
    "departs": "11:53 AM",
    "arrives": "02:10 PM",
-   "economy": 56,
+   "economy": 57,
    "first": 5
   },
   {
@@ -957,7 +1127,7 @@
    "train": "N1",
    "departs": "11:53 AM",
    "arrives": "01:45 PM",
-   "economy": 59,
+   "economy": 60,
    "first": 6
   },
   {
@@ -967,7 +1137,7 @@
    "train": "N1",
    "departs": "11:53 AM",
    "arrives": "12:36 PM",
-   "economy": 95,
+   "economy": 96,
    "first": 11
   },
   {
@@ -983,30 +1153,10 @@
   {
    "date": "2027-01-05",
    "from": "Miaseny",
-   "to": "Mtito Andei",
-   "train": "N1",
-   "departs": "09:14 AM",
-   "arrives": "11:18 AM",
-   "economy": 0,
-   "first": 1
-  },
-  {
-   "date": "2027-01-05",
-   "from": "Miaseny",
    "to": "Voi",
    "train": "N1",
    "departs": "09:14 AM",
    "arrives": "09:49 AM",
-   "economy": 0,
-   "first": 8
-  },
-  {
-   "date": "2027-01-05",
-   "from": "Mariakani",
-   "to": "Mtito Andei",
-   "train": "N1",
-   "departs": "08:28 AM",
-   "arrives": "11:18 AM",
    "economy": 0,
    "first": 1
   },
@@ -1018,7 +1168,7 @@
    "departs": "08:28 AM",
    "arrives": "09:49 AM",
    "economy": 0,
-   "first": 8
+   "first": 1
   },
   {
    "date": "2027-01-05",
@@ -1028,27 +1178,7 @@
    "departs": "08:28 AM",
    "arrives": "09:12 AM",
    "economy": 2,
-   "first": 9
-  },
-  {
-   "date": "2027-01-05",
-   "from": "Mombasa Terminus",
-   "to": "Mtito Andei",
-   "train": "N1",
-   "departs": "08:00 AM",
-   "arrives": "11:18 AM",
-   "economy": 0,
-   "first": 1
-  },
-  {
-   "date": "2027-01-05",
-   "from": "Mombasa Terminus",
-   "to": "Voi",
-   "train": "N1",
-   "departs": "08:00 AM",
-   "arrives": "09:49 AM",
-   "economy": 0,
-   "first": 7
+   "first": 2
   },
   {
    "date": "2027-01-05",
@@ -1058,7 +1188,7 @@
    "departs": "08:00 AM",
    "arrives": "09:12 AM",
    "economy": 2,
-   "first": 8
+   "first": 1
   }
  ]
 }
