@@ -1,18 +1,18 @@
 {
  "source": "live",
- "generatedAt": "2027-01-02T07:11:20.592Z",
+ "generatedAt": "2027-01-02T07:37:32.507Z",
  "chunks": [
   {
    "start": 0,
    "days": 4,
-   "checkedAt": "2027-01-02T07:11:05.697Z",
+   "checkedAt": "2027-01-02T07:37:19.120Z",
    "lo": "2027-01-02",
    "hi": "2027-01-05"
   },
   {
    "start": 4,
    "days": 4,
-   "checkedAt": "2027-01-02T07:06:58.553Z",
+   "checkedAt": "2027-01-02T07:36:15.779Z",
    "lo": "2027-01-06",
    "hi": "2027-01-09"
   },
@@ -61,14 +61,44 @@
  ],
  "trains": [
   {
+   "route": "MBA-NBO",
+   "date": "2027-01-02",
+   "type": "Express",
+   "train": "E3",
+   "departs": "10:00 PM",
+   "arrives": "03:55 AM",
+   "economy": 1,
+   "first": 0
+  },
+  {
+   "route": "NBO-MBA",
+   "date": "2027-01-03",
+   "type": "Express",
+   "train": "A2",
+   "departs": "09:40 AM",
+   "arrives": "03:35 PM",
+   "economy": 0,
+   "first": 3
+  },
+  {
+   "route": "NBO-MBA",
+   "date": "2027-01-04",
+   "type": "Express",
+   "train": "E4",
+   "departs": "10:00 PM",
+   "arrives": "03:45 AM",
+   "economy": 222,
+   "first": 170
+  },
+  {
    "route": "NBO-MBA",
    "date": "2027-01-05",
    "type": "Express",
    "train": "E2",
    "departs": "03:00 PM",
    "arrives": "08:30 PM",
-   "economy": 377,
-   "first": 51
+   "economy": 374,
+   "first": 50
   },
   {
    "route": "NBO-MBA",
@@ -77,7 +107,7 @@
    "train": "N2",
    "departs": "08:00 AM",
    "arrives": "02:00 PM",
-   "economy": 221,
+   "economy": 212,
    "first": 0
   },
   {
@@ -87,7 +117,7 @@
    "train": "E4",
    "departs": "10:00 PM",
    "arrives": "03:45 AM",
-   "economy": 723,
+   "economy": 722,
    "first": 139
   },
   {
@@ -98,7 +128,7 @@
    "departs": "03:00 PM",
    "arrives": "08:30 PM",
    "economy": 596,
-   "first": 52
+   "first": 47
   },
   {
    "route": "NBO-MBA",
@@ -117,7 +147,7 @@
    "train": "E4",
    "departs": "10:00 PM",
    "arrives": "03:45 AM",
-   "economy": 657,
+   "economy": 651,
    "first": 179
   },
   {
@@ -138,7 +168,7 @@
    "departs": "08:00 AM",
    "arrives": "02:10 PM",
    "economy": 0,
-   "first": 17
+   "first": 16
   },
   {
    "route": "MBA-NBO",
@@ -147,7 +177,7 @@
    "train": "E3",
    "departs": "10:00 PM",
    "arrives": "03:55 AM",
-   "economy": 559,
+   "economy": 551,
    "first": 113
   },
   {
@@ -167,7 +197,7 @@
    "train": "E1",
    "departs": "03:00 PM",
    "arrives": "08:18 PM",
-   "economy": 414,
+   "economy": 406,
    "first": 0
   },
   {
@@ -187,7 +217,7 @@
    "train": "N1",
    "departs": "08:00 AM",
    "arrives": "02:10 PM",
-   "economy": 488,
+   "economy": 485,
    "first": 57
   },
   {
@@ -198,7 +228,7 @@
    "departs": "08:00 AM",
    "arrives": "02:00 PM",
    "economy": 545,
-   "first": 36
+   "first": 35
   },
   {
    "route": "MBA-NBO",
@@ -257,7 +287,7 @@
    "train": "N2",
    "departs": "08:00 AM",
    "arrives": "02:00 PM",
-   "economy": 751,
+   "economy": 748,
    "first": 114
   },
   {
