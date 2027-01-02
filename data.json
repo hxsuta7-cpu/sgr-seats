@@ -1,18 +1,18 @@
 {
  "source": "live",
- "generatedAt": "2027-01-02T05:08:53.387Z",
+ "generatedAt": "2027-01-02T05:09:16.762Z",
  "chunks": [
   {
    "start": 0,
    "days": 4,
-   "checkedAt": "2027-01-02T04:37:29.405Z",
+   "checkedAt": "2027-01-02T05:09:00.851Z",
    "lo": "2027-01-02",
    "hi": "2027-01-05"
   },
   {
    "start": 4,
    "days": 4,
-   "checkedAt": "2027-01-02T04:37:34.962Z",
+   "checkedAt": "2027-01-02T05:07:13.265Z",
    "lo": "2027-01-06",
    "hi": "2027-01-09"
   },
@@ -63,21 +63,11 @@
   {
    "route": "NBO-MBA",
    "date": "2027-01-04",
-   "type": "Inter-County",
-   "train": "N2",
-   "departs": "08:00 AM",
-   "arrives": "02:00 PM",
-   "economy": 1,
-   "first": 0
-  },
-  {
-   "route": "NBO-MBA",
-   "date": "2027-01-04",
    "type": "Express",
    "train": "E4",
    "departs": "10:00 PM",
    "arrives": "03:45 AM",
-   "economy": 260,
+   "economy": 257,
    "first": 174
   },
   {
@@ -87,7 +77,7 @@
    "train": "E2",
    "departs": "03:00 PM",
    "arrives": "08:30 PM",
-   "economy": 392,
+   "economy": 391,
    "first": 49
   },
   {
@@ -107,7 +97,7 @@
    "train": "E4",
    "departs": "10:00 PM",
    "arrives": "03:45 AM",
-   "economy": 730,
+   "economy": 729,
    "first": 143
   },
   {
@@ -127,7 +117,7 @@
    "train": "N2",
    "departs": "08:00 AM",
    "arrives": "02:00 PM",
-   "economy": 545,
+   "economy": 544,
    "first": 13
   },
   {
@@ -158,7 +148,7 @@
    "departs": "08:00 AM",
    "arrives": "02:10 PM",
    "economy": 0,
-   "first": 24
+   "first": 19
   },
   {
    "route": "MBA-NBO",
@@ -207,7 +197,7 @@
    "train": "N1",
    "departs": "08:00 AM",
    "arrives": "02:10 PM",
-   "economy": 513,
+   "economy": 512,
    "first": 57
   },
   {
@@ -227,7 +217,7 @@
    "train": "E3",
    "departs": "10:00 PM",
    "arrives": "03:55 AM",
-   "economy": 724,
+   "economy": 723,
    "first": 35
   },
   {
@@ -287,7 +277,7 @@
    "train": "E3",
    "departs": "10:00 PM",
    "arrives": "03:55 AM",
-   "economy": 678,
+   "economy": 676,
    "first": 118
   },
   {
